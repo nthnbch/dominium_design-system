@@ -1,0 +1,201 @@
+/**
+ * Dominium Design Tokens — Ultra Edition
+ *
+ * CSS Custom Properties for Web, Browser Extensions, and any HTML environment.
+ * Auto dark mode via prefers-color-scheme + explicit .dark class override.
+ * prefers-reduced-motion support built in.
+ *
+ * Platform mapping:
+ *   Web / PWA:              these vars directly
+ *   Browser Extension:      inject this file into content scripts / popup
+ *   Electron / Tauri:       import as normal CSS
+ *   React Native:           use tokens.ts > tokens.native.*
+ *   Android (Compose):      generate via style-dictionary from tokens.ts
+ *   iOS (SwiftUI):          generate via style-dictionary from tokens.ts
+ *   watchOS:                use tokens.ts > tokens.breakpoints.watch
+ */
+
+/* ──────────────────────────── LAYER DEFINITION ──────────────────────────── */
+@layer dominium-tokens, dominium-base, dominium-components, dominium-utilities;
+
+@layer dominium-tokens {
+
+:root {
+  /* 🎨 Primary Palette (Material Blue based) */
+  --d-primary-50: #fafafa;
+  --d-primary-100: #f4f4f4;
+  --d-primary-200: #e5e5e5;
+  --d-primary-300: #d4d4d4;
+  --d-primary-400: #a3a3a3;
+  --d-primary-500: #737373;
+  --d-primary-600: #171717;
+  --d-primary-700: #0a0a0a;
+  --d-primary-800: #262626;
+  --d-primary-900: #1a1a1a;
+
+  /* 🔘 Neutral Palette (Greyscale ramp) */
+  --d-neutral-50: #fafafa;
+  --d-neutral-100: #f4f4f4;
+  --d-neutral-200: #e5e5e5;
+  --d-neutral-300: #d4d4d4;
+  --d-neutral-400: #a3a3a3;
+  --d-neutral-500: #737373;
+  --d-neutral-600: #525252;
+  --d-neutral-700: #2e2e2e;
+  --d-neutral-800: #1a1a1a;
+  --d-neutral-900: #0d0d0d;
+
+  /* 🚦 Semantic Feedback */
+  --d-success: #10b981;
+  --d-warning: #f59e0b;
+  --d-danger:  #ef4444;
+  --d-info:    #ffffff;
+
+  /* 🏛️ Modern Themes - LIGHT */
+  --d-bg: var(--d-neutral-50);
+  --d-fg: var(--d-neutral-900);
+  --d-border: var(--d-neutral-200);
+  --d-card-bg: #ffffff;
+  --d-card-border: var(--d-neutral-200);
+  --d-input-bg: var(--d-neutral-50);
+  --d-input-border: var(--d-neutral-300);
+  --d-glass-bg: rgba(255, 255, 255, 0.7);
+  --d-glass-border: rgba(255, 255, 255, 0.1);
+  --d-muted-fg: var(--d-neutral-500);
+  --d-subtle-bg: var(--d-neutral-100);
+
+  /* φ — le nombre d'or, source de toutes les proportions */
+  --d-phi: 1.618033988749895;
+  --d-phi-inv: 0.618;
+
+  /* 📏 Espacements : suite de Fibonacci (le rapport entre deux termes tend vers φ) */
+  --d-space-0: 0px;   --d-space-1: 3px;   --d-space-2: 5px;   --d-space-3: 8px;
+  --d-space-4: 13px;  --d-space-5: 21px;  --d-space-6: 34px;  --d-space-8: 55px;
+  --d-space-10: 89px; --d-space-12: 144px; --d-space-16: 233px; --d-space-20: 377px;
+
+  /* 📐 Rayons : Fibonacci */
+  --d-radius-sm: 5px;
+  --d-radius-md: 8px;
+  --d-radius-lg: 13px;
+  --d-radius-xl: 13px;
+  --d-radius-2xl: 21px;
+  --d-radius-3xl: 34px;
+  --d-radius-full: 9999px;
+
+  /* ✨ Shadows */
+  --d-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --d-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --d-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --d-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --d-shadow-primary: 0 10px 15px -3px rgba(0, 0, 0, 0.18);
+
+  /* 📝 Typography Scale */
+  --d-font-display: 'UnifrakturCook', 'UnifrakturMaguntia', serif;
+  --d-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --d-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  
+  /* Échelle typographique d'or : 1rem × φ^(n/4) (tous les 4 crans, ×φ) */
+  --d-text-hero:     2.618rem;  --d-weight-hero: 800;     /* φ²  ≈ 42px */
+  --d-text-section:  1.618rem;  --d-weight-section: 800;  /* φ   ≈ 26px */
+  --d-text-card:     1.272rem;  --d-weight-card: 700;     /* √φ  ≈ 20px */
+  --d-text-body:     0.887rem;  --d-weight-body: 400;
+  --d-text-label:    0.887rem;  --d-weight-label: 600;
+  --d-text-caption:  0.786rem;  --d-weight-caption: 700;
+  --d-leading-body:  1.618;     /* interlignage du texte courant = φ */
+  --d-leading-title: 1.15;
+
+  /* Mise en page : colonnes 1 : φ, menu latéral Fibonacci */
+  --d-columns-golden: 1fr 1.618fr;
+  --d-sidebar-width: 233px;
+
+  /* ⚡ Motion */
+  --d-duration-instant:  0ms;
+  --d-duration-fast:     100ms;
+  --d-duration-normal:   200ms;
+  --d-duration-moderate: 300ms;
+  --d-duration-slow:     400ms;
+  --d-duration-lazy:     600ms;
+  --d-ease-in:     cubic-bezier(0.4, 0, 1, 1);
+  --d-ease-out:    cubic-bezier(0, 0, 0.2, 1);
+  --d-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --d-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* 🔢 Z-Index */
+  --d-z-base:      0;
+  --d-z-raised:    10;
+  --d-z-dropdown:  100;
+  --d-z-sticky:    200;
+  --d-z-fixed:     300;
+  --d-z-overlay:   400;
+  --d-z-modal:     500;
+  --d-z-toast:     600;
+  --d-z-tooltip:   700;
+  --d-z-max:       9999;
+}
+
+/* ────────────── AUTO DARK MODE (prefers-color-scheme) ────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --d-bg:           #0a0a0a;
+    --d-fg:           #f5f5f5;
+    --d-card-bg:      #141414;
+    --d-card-border:  #2e2e2e;
+    --d-border:       #2e2e2e;
+    --d-input-bg:     #0a0a0a;
+    --d-input-border: #404040;
+    --d-glass-bg:     rgba(15, 23, 42, 0.75);
+    --d-glass-border: rgba(255, 255, 255, 0.08);
+    --d-muted-fg:     #a3a3a3;
+    --d-subtle-bg:    #141414;
+    --d-shadow-sm:    0 1px 3px 0 rgba(0,0,0,0.4), 0 1px 2px -1px rgba(0,0,0,0.4);
+    --d-shadow-md:    0 4px 8px -2px rgba(0,0,0,0.5), 0 2px 4px -2px rgba(0,0,0,0.4);
+    --d-shadow-lg:    0 10px 20px -4px rgba(0,0,0,0.6), 0 4px 8px -4px rgba(0,0,0,0.4);
+    --d-shadow-xl:    0 20px 30px -8px rgba(0,0,0,0.7);
+    --d-shadow-primary: 0 8px 16px -4px rgba(255,255,255,0.12);
+  }
+}
+
+/* ──────────────── EXPLICIT DARK CLASS (Tailwind / React) ─────────── */
+/* 🌙 DARK THEME */
+.dark {
+  /* Page background — deep navy to contrast against cards */
+  --d-bg:           #0a0a0a;   /* slate-900 */
+  --d-fg:           #f5f5f5;   /* slate-50  — primary readable text */
+
+  /* Cards — clearly distinct from page bg */
+  --d-card-bg:      #141414;   /* slate-800 */
+  --d-card-border:  #2e2e2e;   /* slate-700 */
+
+  /* Borders & inputs */
+  --d-border:       #2e2e2e;   /* slate-700 */
+  --d-input-bg:     #0a0a0a;   /* slate-900 */
+  --d-input-border: #404040;   /* slate-600 — more visible */
+
+  /* Glassmorphism */
+  --d-glass-bg:     rgba(15, 23, 42, 0.75);
+  --d-glass-border: rgba(255, 255, 255, 0.08);
+
+  /* Muted text — readable, not invisible */
+  --d-muted-fg:     #a3a3a3;   /* slate-400 */
+  --d-subtle-bg:    #141414;   /* slate-800 */
+
+  /* Shadows — stronger in dark mode */
+  --d-shadow-sm:  0 1px 3px 0 rgba(0,0,0,0.4), 0 1px 2px -1px rgba(0,0,0,0.4);
+  --d-shadow-md:  0 4px 8px -2px rgba(0,0,0,0.5), 0 2px 4px -2px rgba(0,0,0,0.4);
+  --d-shadow-lg:  0 10px 20px -4px rgba(0,0,0,0.6), 0 4px 8px -4px rgba(0,0,0,0.4);
+  --d-shadow-xl:  0 20px 30px -8px rgba(0,0,0,0.7);
+  --d-shadow-primary: 0 8px 16px -4px rgba(255,255,255,0.12);
+}
+
+/* ────────────────────────── REDUCED MOTION ──────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+} /* fin @layer dominium-tokens (fermeture manquante dans la v3.0) */

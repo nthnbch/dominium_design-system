@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dominium design system preview</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+@font-face { font-family: 'Inter'; src: url('../fonts/inter_variable.ttf') format('truetype'); font-weight: 100 900; }
+@font-face { font-family: 'UnifrakturCook'; src: url('../fonts/UnifrakturCook-Bold.ttf') format('truetype'); font-weight: 700; }
+body { margin: 0; background: var(--d-bg); color: var(--d-fg); font: 400 0.887rem/var(--d-leading-body) var(--d-font-sans); padding: var(--d-space-5); }
+h1 { font: 700 2.618rem/1.05 var(--d-font-display); margin: 0 0 var(--d-space-3); }
+h2 { font-size: 1.272rem; margin: var(--d-space-6) 0 var(--d-space-3); }
+.row { display: flex; flex-wrap: wrap; gap: var(--d-space-4); align-items: flex-end; }
+.card { background: var(--d-card-bg); border: 1px solid var(--d-card-border); border-radius: var(--d-radius-2xl); padding: var(--d-space-5); }
+.sw { width: 89px; text-align: center; font-size: 0.786rem; }
+.sw i { display: block; height: 55px; border-radius: var(--d-radius-lg); border: 1px solid var(--d-border); margin-bottom: var(--d-space-2); }
+.muted { color: var(--d-muted-fg); }
+.sp { background: var(--d-fg); height: 21px; }
+.rd { width: 89px; height: 89px; background: var(--d-subtle-bg); border: 1px solid var(--d-border); }
+.cols { display: grid; grid-template-columns: var(--d-columns-golden); gap: var(--d-space-4); }
+.cols div { background: var(--d-subtle-bg); border: 1px solid var(--d-border); border-radius: var(--d-radius-lg); padding: var(--d-space-5); }
+button { font: 600 0.887rem var(--d-font-sans); border: 0; border-radius: var(--d-radius-lg); padding: 0 var(--d-space-5); height: 55px; background: var(--d-fg); color: var(--d-bg); }
+button.danger { background: var(--d-danger); color: #fff; }
+</style>
+</head>
+<body>
+<div class="row" style="justify-content:space-between;align-items:center">
+  <h1>Dominium</h1>
+  <button onclick="document.documentElement.classList.toggle('dark'); document.documentElement.classList.toggle('light')">Toggle light / dark</button>
+</div>
+<p class="muted">Pure black and white, golden ratio. Follows the system theme; the button forces one.</p>
+
+<h2>Palette (greys, no hue)</h2>
+<div class="row" id="grey"></div>
+<h2>Semantic: red only for danger / recording</h2>
+<div class="row"><div class="sw"><i style="background:var(--d-danger)"></i>danger #EF4444</div><button class="danger">Stop recording</button><button>Primary</button></div>
+
+<h2>Type (1rem x phi^(n/4), line-height phi)</h2>
+<div class="card">
+  <div style="font:700 2.618rem/1.05 var(--d-font-display)">Brand title, UnifrakturCook</div>
+  <div style="font:800 2.618rem/1.15 var(--d-font-sans)">Hero 2.618rem</div>
+  <div style="font:800 1.618rem/1.15 var(--d-font-sans)">Section 1.618rem</div>
+  <div style="font:700 1.272rem/1.15 var(--d-font-sans)">Card title 1.272rem</div>
+  <div>Body 0.887rem, line-height 1.618. The quick brown fox jumps over the lazy dog.</div>
+  <div class="muted" style="font-size:0.786rem">Caption 0.786rem</div>
+</div>
+
+<h2>Radii (5 / 13 / 21 / 34)</h2>
+<div class="row">
+  <div class="rd" style="border-radius:var(--d-radius-sm)"></div>
+  <div class="rd" style="border-radius:var(--d-radius-lg)"></div>
+  <div class="rd" style="border-radius:var(--d-radius-2xl)"></div>
+  <div class="rd" style="border-radius:var(--d-radius-3xl)"></div>
+</div>
+
+<h2>Spacing (Fibonacci)</h2>
+<div id="space"></div>
+
+<h2>Columns 1 : phi</h2>
+<div class="cols"><div>1</div><div>1.618</div></div>
+
+<script>
+const greys = {50:'#fafafa',100:'#f4f4f4',200:'#e5e5e5',300:'#d4d4d4',400:'#a3a3a3',500:'#737373',600:'#525252',700:'#2e2e2e',800:'#1a1a1a',900:'#0d0d0d'};
+document.getElementById('grey').innerHTML = Object.entries(greys).map(([k,v]) => `<div class="sw"><i style="background:var(--d-neutral-${k})"></i>${k}<br>${v}</div>`).join('');
+document.getElementById('space').innerHTML = [3,5,8,13,21,34,55,89,144,233].map(n => `<div class="row" style="align-items:center;margin-bottom:5px"><span style="width:55px">${n}</span><div class="sp" style="width:${n}px"></div></div>`).join('');
+</script>
+</body>
+</html>
