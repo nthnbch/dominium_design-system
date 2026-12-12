@@ -15,12 +15,23 @@ object Dimens {
     val s6 = 34.dp
     val s7 = 55.dp
     val s8 = 89.dp
+    val s9 = 144.dp
+    val s10 = 233.dp
 
-    /** Icon glyph size and its touch target (34 × φ ≈ 55). */
+    /** Radii: 5 (small), 13 (buttons, fields), 21 (cards), 34 (large blocks). */
+    val radiusSm = s2
+    val radiusMd = s4
+    val radiusLg = s5
+    val radiusXl = s6
+
+    /** Icon glyph size and its touch target (34 × φ ≈ 55, above the 48 dp minimum). */
     val icon = s6
     val iconTarget = s7
 
-    /** Main record button. */
+    /** Main action button (e.g. record) and its glyph. */
     val fabMain = s8
     val fabMainIcon = s7
+
+    /** Side menu / navigation drawer width on large screens. */
+    val sidebar = s10
 }

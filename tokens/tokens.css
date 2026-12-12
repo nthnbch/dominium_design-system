@@ -21,7 +21,10 @@
 @layer dominium-tokens {
 
 :root {
-  /* 🎨 Primary Palette (Material Blue based) */
+  color-scheme: light dark;
+
+  /* Legacy "primary" ramp, kept for compatibility with existing Dominium code.
+     It is NOT monotonic (600-900 are shuffled): use --d-neutral-* in new code. */
   --d-primary-50: #fafafa;
   --d-primary-100: #f4f4f4;
   --d-primary-200: #e5e5e5;
@@ -33,7 +36,8 @@
   --d-primary-800: #262626;
   --d-primary-900: #1a1a1a;
 
-  /* 🔘 Neutral Palette (Greyscale ramp) */
+  /* 🔘 Neutral Palette (pure grey ramp, zero hue) */
+  --d-neutral-0: #ffffff;
   --d-neutral-50: #fafafa;
   --d-neutral-100: #f4f4f4;
   --d-neutral-200: #e5e5e5;
@@ -44,12 +48,18 @@
   --d-neutral-700: #2e2e2e;
   --d-neutral-800: #1a1a1a;
   --d-neutral-900: #0d0d0d;
+  --d-neutral-950: #050505;
+  --d-neutral-1000: #000000;
 
-  /* 🚦 Semantic Feedback */
-  --d-success: #10b981;
-  --d-warning: #f59e0b;
-  --d-danger:  #ef4444;
-  --d-info:    #ffffff;
+  /* 🚦 Semantic. Red is the only hue of the system: danger, destructive, recording.
+     success / warning are legacy, avoid them in new apps. */
+  --d-danger:       #ef4444;
+  --d-danger-light: #fee2e2;
+  --d-danger-dark:  #7f1d1d;
+  --d-on-danger:    #ffffff;
+  --d-info:         #525252;
+  --d-success:      #10b981; /* legacy */
+  --d-warning:      #f59e0b; /* legacy */
 
   /* 🏛️ Modern Themes - LIGHT */
   --d-bg: var(--d-neutral-50);
@@ -60,9 +70,12 @@
   --d-input-bg: var(--d-neutral-50);
   --d-input-border: var(--d-neutral-300);
   --d-glass-bg: rgba(255, 255, 255, 0.7);
-  --d-glass-border: rgba(255, 255, 255, 0.1);
+  --d-glass-border: rgba(0, 0, 0, 0.06);
   --d-muted-fg: var(--d-neutral-500);
   --d-subtle-bg: var(--d-neutral-100);
+  /* Primary actions invert: black on light, near-white on dark */
+  --d-accent-bg: var(--d-neutral-900);
+  --d-accent-fg: #ffffff;
 
   /* φ — le nombre d'or, source de toutes les proportions */
   --d-phi: 1.618033988749895;
@@ -74,6 +87,8 @@
   --d-space-10: 89px; --d-space-12: 144px; --d-space-16: 233px; --d-space-20: 377px;
 
   /* 📐 Rayons : Fibonacci */
+  --d-radius-none: 0px;
+  --d-radius-xs: 3px;
   --d-radius-sm: 5px;
   --d-radius-md: 8px;
   --d-radius-lg: 13px;
@@ -93,7 +108,7 @@
   --d-font-display: 'UnifrakturCook', 'UnifrakturMaguntia', serif;
   --d-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --d-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-  
+
   /* Échelle typographique d'or : 1rem × φ^(n/4) (tous les 4 crans, ×φ) */
   --d-text-hero:     2.618rem;  --d-weight-hero: 800;     /* φ²  ≈ 42px */
   --d-text-section:  1.618rem;  --d-weight-section: 800;  /* φ   ≈ 26px */
@@ -103,6 +118,25 @@
   --d-text-caption:  0.786rem;  --d-weight-caption: 700;
   --d-leading-body:  1.618;     /* interlignage du texte courant = φ */
   --d-leading-title: 1.15;
+
+  /* Échelle complète (mêmes noms que tokens.ts > typography.fontSize) */
+  --d-text-2xs:  0.618rem;  /* φ^-1  */
+  --d-text-xs:   0.786rem;
+  --d-text-sm:   0.887rem;
+  --d-text-base: 1rem;
+  --d-text-lg:   1.128rem;
+  --d-text-xl:   1.272rem;  /* √φ   */
+  --d-text-2xl:  1.435rem;
+  --d-text-3xl:  1.618rem;  /* φ    */
+  --d-text-4xl:  2.058rem;  /* φ√φ  */
+  --d-text-5xl:  2.618rem;  /* φ²   */
+  --d-text-6xl:  3.33rem;
+  --d-text-7xl:  4.236rem;  /* φ³   */
+  --d-text-8xl:  5.388rem;
+  --d-leading-none:    1;
+  --d-leading-display: 1.05;
+  --d-leading-snug:    1.272;
+  --d-leading-golden:  1.618;
 
   /* Mise en page : colonnes 1 : φ, menu latéral Fibonacci */
   --d-columns-golden: 1fr 1.618fr;
@@ -130,12 +164,14 @@
   --d-z-modal:     500;
   --d-z-toast:     600;
   --d-z-tooltip:   700;
+  --d-z-spotlight: 800;
   --d-z-max:       9999;
 }
 
 /* ────────────── AUTO DARK MODE (prefers-color-scheme) ────────────── */
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
+    color-scheme: dark;
     --d-bg:           #0a0a0a;
     --d-fg:           #f5f5f5;
     --d-card-bg:      #141414;
@@ -143,10 +179,12 @@
     --d-border:       #2e2e2e;
     --d-input-bg:     #0a0a0a;
     --d-input-border: #404040;
-    --d-glass-bg:     rgba(15, 23, 42, 0.75);
+    --d-glass-bg:     rgba(10, 10, 10, 0.75);
     --d-glass-border: rgba(255, 255, 255, 0.08);
     --d-muted-fg:     #a3a3a3;
     --d-subtle-bg:    #141414;
+    --d-accent-bg:    #f5f5f5;
+    --d-accent-fg:    #0a0a0a;
     --d-shadow-sm:    0 1px 3px 0 rgba(0,0,0,0.4), 0 1px 2px -1px rgba(0,0,0,0.4);
     --d-shadow-md:    0 4px 8px -2px rgba(0,0,0,0.5), 0 2px 4px -2px rgba(0,0,0,0.4);
     --d-shadow-lg:    0 10px 20px -4px rgba(0,0,0,0.6), 0 4px 8px -4px rgba(0,0,0,0.4);
@@ -155,29 +193,39 @@
   }
 }
 
-/* ──────────────── EXPLICIT DARK CLASS (Tailwind / React) ─────────── */
-/* 🌙 DARK THEME */
-.dark {
-  /* Page background — deep navy to contrast against cards */
-  --d-bg:           #0a0a0a;   /* slate-900 */
-  --d-fg:           #f5f5f5;   /* slate-50  — primary readable text */
+/* ──────────────── EXPLICIT THEME CLASSES (Tailwind / React) ─────────── */
+/* .light on <html> forces light (the media query above is skipped);
+   .dark forces dark, on <html> or on any subtree. */
+.light { color-scheme: light; }
 
-  /* Cards — clearly distinct from page bg */
-  --d-card-bg:      #141414;   /* slate-800 */
-  --d-card-border:  #2e2e2e;   /* slate-700 */
+/* 🌙 DARK THEME (keep in sync with the media query above) */
+.dark {
+  color-scheme: dark;
+
+  /* Page background, near-black so cards stand out */
+  --d-bg:           #0a0a0a;
+  --d-fg:           #f5f5f5;   /* primary readable text */
+
+  /* Cards, clearly distinct from page bg */
+  --d-card-bg:      #141414;
+  --d-card-border:  #2e2e2e;
 
   /* Borders & inputs */
-  --d-border:       #2e2e2e;   /* slate-700 */
-  --d-input-bg:     #0a0a0a;   /* slate-900 */
-  --d-input-border: #404040;   /* slate-600 — more visible */
+  --d-border:       #2e2e2e;
+  --d-input-bg:     #0a0a0a;
+  --d-input-border: #404040;   /* more visible than --d-border */
 
-  /* Glassmorphism */
-  --d-glass-bg:     rgba(15, 23, 42, 0.75);
+  /* Glassmorphism (neutral, no slate tint) */
+  --d-glass-bg:     rgba(10, 10, 10, 0.75);
   --d-glass-border: rgba(255, 255, 255, 0.08);
 
-  /* Muted text — readable, not invisible */
-  --d-muted-fg:     #a3a3a3;   /* slate-400 */
-  --d-subtle-bg:    #141414;   /* slate-800 */
+  /* Muted text, readable (7.8:1 on --d-bg) */
+  --d-muted-fg:     #a3a3a3;
+  --d-subtle-bg:    #141414;
+
+  /* Primary actions invert */
+  --d-accent-bg:    #f5f5f5;
+  --d-accent-fg:    #0a0a0a;
 
   /* Shadows — stronger in dark mode */
   --d-shadow-sm:  0 1px 3px 0 rgba(0,0,0,0.4), 0 1px 2px -1px rgba(0,0,0,0.4);
@@ -198,4 +246,4 @@
 }
 
 
-} /* fin @layer dominium-tokens (fermeture manquante dans la v3.0) */
+} /* fin @layer dominium-tokens */

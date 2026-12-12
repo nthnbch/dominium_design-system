@@ -6,7 +6,7 @@
 - The only color is **red `#EF4444`**, reserved for danger, destructive actions and "recording / live" states.
 - Light mode: background `#FAFAFA`, cards `#FFFFFF`, text `#0D0D0D`, muted `#737373`, borders `#E5E5E5`.
 - Dark mode: background `#0A0A0A`, cards `#141414`, text `#F5F5F5`, muted `#A3A3A3`, borders `#2E2E2E`, input borders `#404040`.
-- Primary buttons invert: black on light, near-white on dark.
+- Primary buttons invert: black on light, near-white on dark (`--d-accent-bg` / `--d-accent-fg`).
 - Do not tint greys with a hue, and do not use Material dynamic color (turn it off, see `dynamicColor = false` in `tokens/android/Theme.kt`).
 
 Grey ramp (`--d-neutral-*`): 50 `#FAFAFA`, 100 `#F4F4F4`, 200 `#E5E5E5`, 300 `#D4D4D4`, 400 `#A3A3A3`, 500 `#737373`, 600 `#525252`, 700 `#2E2E2E`, 800 `#1A1A1A`, 900 `#0D0D0D`.
@@ -45,7 +45,7 @@ Short and quiet: 100-300 ms, `cubic-bezier(0.4, 0, 0.2, 1)`. Respect `prefers-re
 
 ## 6. Checklist before shipping a screen
 
-- [ ] No hard-coded color, size or radius: tokens only (`--d-*`, `DominiumColors`, `Dimens`, theme shapes).
+- [ ] No hard-coded color, size or radius: tokens only (`--d-*`, `DominiumColors`, `Dimens`, theme shapes, `DominiumColor` / `Dominium.*` on iOS).
 - [ ] Reviewed in **light and dark**.
 - [ ] Contrast at least 4.5:1 for text (muted `#737373` on `#FAFAFA` passes; do not go lighter for text).
 - [ ] Red used only for danger or recording.
