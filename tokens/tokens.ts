@@ -5,11 +5,11 @@
  * Web, React Native, iOS (SwiftUI), Android (Compose), macOS, Browser Extensions, watchOS
  *
  * Usage:
- *   import { tokens } from '../theme/tokens';
+ *   import { tokens } from './tokens';   // adjust the path to where you copied it
  *
  * Cross-platform mapping notes:
  *   - CSS:          use tokens.css (--d-* variables)
- *   - React/Web:    use tokens.colors.primary[500] etc.
+ *   - React/Web:    use tokens.colors.neutral[500] etc. (avoid the legacy `primary` ramp)
  *   - React Native: use tokens.native.* (px numbers, no rem)
  *   - Android:      export as R.color.d_primary_500 via style-dictionary
  *   - iOS:          export as DominiumColors.primary500 via style-dictionary
@@ -18,6 +18,10 @@
 
 // ─── Color Palette ────────────────────────────────────────────────────────────
 
+/**
+ * @deprecated Legacy ramp kept for compatibility with existing Dominium code. It is not
+ * monotonic (600 #171717 is darker than 800 #262626): use `neutral` in new code.
+ */
 const primary = {
   50:  '#fafafa',
   100: '#f4f4f4',
@@ -32,7 +36,8 @@ const primary = {
   950: '#000000',
 } as const;
 
-/** Échelle grise pure (zéro teinte) — remplace slate/gray/blue/indigo/sky de Tailwind : le design est noir & blanc. */
+/** Échelle grise pure (zéro teinte) — remplace slate/gray/blue/indigo/sky de Tailwind : le design est noir & blanc.
+ *  Same values as `neutral` 50-950, without 0 / 850 / 1000. */
 export const mono = {
   50:  '#fafafa',
   100: '#f4f4f4',
@@ -64,6 +69,7 @@ const neutral = {
   1000:'#000000',
 } as const;
 
+/** Red (`danger`) is the only hue of the system. `success*` / `warning*` are legacy: avoid them in new apps. */
 const semantic = {
   success:        '#10b981',
   successLight:   '#d1fae5',
@@ -79,6 +85,7 @@ const semantic = {
   infoDark:       '#0d0d0d',
 } as const;
 
+/** @deprecated Legacy hues from the Tailwind era. They break the black & white rule: do not use in new apps. */
 const extended = {
   violet:  { light: '#ede9fe', DEFAULT: '#7c3aed', dark: '#4c1d95' },
   orange:  { light: '#ffedd5', DEFAULT: '#ea580c', dark: '#7c2d12' },
@@ -167,7 +174,10 @@ const typography = {
 
 // ─── Spacing ──────────────────────────────────────────────────────────────────
 
-/** 4px base grid — maps directly to Tailwind spacing & React Native StyleSheet */
+/**
+ * @deprecated Legacy 4px Tailwind grid. New code uses the Fibonacci scale:
+ * `spacingGolden` here, `--d-space-*` in CSS, `native.spacing` in React Native.
+ */
 const spacing = {
   0:    '0px',
   px:   '1px',
@@ -197,7 +207,7 @@ const spacing = {
 
 /** Espacements de Fibonacci — p-f21, gap-f13, mt-f34… (rapport entre deux termes consécutifs → φ) */
 const spacingGolden = {
-  f3: '3px', f5: '5px', f8: '8px', f13: '13px', f21: '21px', f34: '34px', f55: '55px', f89: '89px', f144: '144px',
+  f3: '3px', f5: '5px', f8: '8px', f13: '13px', f21: '21px', f34: '34px', f55: '55px', f89: '89px', f144: '144px', f233: '233px', f377: '377px',
 } as const;
 
 // ─── Radius ───────────────────────────────────────────────────────────────────
@@ -319,10 +329,11 @@ const native = {
     full: 999,
   },
   spacing: {
-    0: 0, 1: 3, 2: 5, 3: 8, 4: 13, 5: 21, 6: 34, 8: 55, 10: 89, 12: 144,
+    // same keys as the CSS --d-space-* variables
+    0: 0, 1: 3, 2: 5, 3: 8, 4: 13, 5: 21, 6: 34, 8: 55, 10: 89, 12: 144, 16: 233, 20: 377,
   },
   fontSize: {
-    '2xs': 10, xs: 13, sm: 14, base: 16, lg: 18, xl: 20, '2xl': 23, '3xl': 26, '4xl': 33, '5xl': 42, '6xl': 53, '7xl': 68,
+    '2xs': 10, xs: 13, sm: 14, base: 16, lg: 18, xl: 20, '2xl': 23, '3xl': 26, '4xl': 33, '5xl': 42, '6xl': 53, '7xl': 68, '8xl': 86,
   },
 } as const;
 
@@ -331,6 +342,7 @@ const native = {
 export const tokens = {
   colors: {
     primary,
+    mono,
     neutral,
     semantic,
     extended,

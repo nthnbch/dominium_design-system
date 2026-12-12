@@ -72,10 +72,10 @@ private val DarkColors = darkColorScheme(
     surface = DominiumColors.darkBg,
     onSurface = DominiumColors.darkFg,
     surfaceVariant = DominiumColors.darkCard,
-    onSurfaceVariant = DominiumColors.neutral400,
+    onSurfaceVariant = DominiumColors.darkMuted,
     surfaceTint = DominiumColors.darkFg,
     outline = DominiumColors.darkInputBorder,
-    outlineVariant = DominiumColors.neutral700,
+    outlineVariant = DominiumColors.darkBorder,
     surfaceContainerLowest = DominiumColors.darkBg,
     surfaceContainerLow = DominiumColors.darkBg,
     surfaceContainer = DominiumColors.darkCard,
@@ -104,7 +104,7 @@ private val AppTypography = Typography(
     titleLarge = TextStyle(fontFamily = InterFamily, fontSize = 21.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold),
     titleMedium = TextStyle(fontFamily = InterFamily, fontSize = 16.sp, lineHeight = 21.sp, fontWeight = FontWeight.SemiBold),
     titleSmall = TextStyle(fontFamily = InterFamily, fontSize = 13.sp, lineHeight = 21.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp),
-    bodyLarge = TextStyle(fontFamily = InterFamily, fontSize = 16.sp, lineHeight = 24.sp),
+    bodyLarge = TextStyle(fontFamily = InterFamily, fontSize = 16.sp, lineHeight = 26.sp), // 16 × φ
     bodyMedium = TextStyle(fontFamily = InterFamily, fontSize = 13.sp, lineHeight = 21.sp),
     bodySmall = TextStyle(fontFamily = InterFamily, fontSize = 13.sp, lineHeight = 18.sp),
     labelLarge = TextStyle(fontFamily = InterFamily, fontSize = 16.sp, lineHeight = 21.sp, fontWeight = FontWeight.SemiBold),
@@ -114,11 +114,15 @@ private val AppTypography = Typography(
 
 /** Dominium radii: 5 / 13 (buttons, fields) / 21 (cards) / 34 (large blocks). */
 private val AppShapes = Shapes(
-    extraSmall = RoundedCornerShape(Dimens.s2),
-    small = RoundedCornerShape(Dimens.s4),
-    medium = RoundedCornerShape(Dimens.s5),
-    large = RoundedCornerShape(Dimens.s6),
+    extraSmall = RoundedCornerShape(Dimens.radiusSm),
+    small = RoundedCornerShape(Dimens.radiusMd),
+    medium = RoundedCornerShape(Dimens.radiusLg),
+    large = RoundedCornerShape(Dimens.radiusXl),
+    extraLarge = RoundedCornerShape(Dimens.radiusXl),
 )
+
+/** Brand title (app name on the home or top bar). The only place UnifrakturCook is used. */
+val BrandTitle = TextStyle(fontFamily = BrandFamily, fontSize = 34.sp, lineHeight = 36.sp)
 
 @Composable
 fun AppTheme(

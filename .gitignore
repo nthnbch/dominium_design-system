@@ -1,0 +1,16 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Tooling
+node_modules/
+__pycache__/
+*.pyc
+
+# Never commit signing material (see docs/app-principles.md)
+*.jks
+*.keystore
+keystore.properties

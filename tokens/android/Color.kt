@@ -4,7 +4,7 @@ import androidx.compose.ui.graphics.Color
 
 /**
  * Dominium design system palette: pure black & white greys (no hue), with red reserved for
- * destructive / recording states. Values mirror the `--d-*` tokens of @dominium/ui-kit.
+ * destructive / recording states. Values mirror the `--d-*` tokens of `tokens/tokens.css`.
  */
 object DominiumColors {
     val neutral0 = Color(0xFFFFFFFF)
@@ -18,13 +18,17 @@ object DominiumColors {
     val neutral700 = Color(0xFF2E2E2E)
     val neutral800 = Color(0xFF1A1A1A)
     val neutral900 = Color(0xFF0D0D0D)
+    val neutral1000 = Color(0xFF000000)
 
+    /** Near-black used for primary actions in light mode (`--d-primary-700`). */
     val primary700 = Color(0xFF0A0A0A)
 
     val darkBg = Color(0xFF0A0A0A)
     val darkFg = Color(0xFFF5F5F5)
     val darkCard = Color(0xFF141414)
+    val darkBorder = Color(0xFF2E2E2E)
     val darkInputBorder = Color(0xFF404040)
+    val darkMuted = Color(0xFFA3A3A3)
 
     val danger = Color(0xFFEF4444)
     val dangerLight = Color(0xFFFEE2E2)
