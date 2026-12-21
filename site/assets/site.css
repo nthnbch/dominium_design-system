@@ -367,3 +367,8 @@ h2:hover .anchor, h3:hover .anchor, .anchor:focus-visible { opacity: 1; }
 .site-pager__t { overflow-wrap: anywhere; }
 .builder .d-segmented { flex-wrap: wrap; border-radius: var(--d-radius-card); }
 @media (max-width: 609px) { .site-pager { grid-template-columns: minmax(0, 1fr); } .site-pager__next { text-align: left; } }
+/* Reserve device sizes before JS runs (no layout shift) */
+.device__viewport[data-w="1280"] { aspect-ratio: 1280 / 840; }
+.devices__phones .device__viewport { max-width: 380px; }
+.device__viewport[data-w="416"] { aspect-ratio: 416 / 870; }
+.device__viewport[data-w="438"] { aspect-ratio: 438 / 941; }

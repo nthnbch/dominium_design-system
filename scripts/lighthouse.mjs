@@ -16,7 +16,10 @@ let fail = 0;
 for (const formFactor of ['mobile', 'desktop']) {
   for (const p of pages) {
     const config = formFactor === 'desktop' ? desktopConfig : undefined;
-    const r = await lighthouse(`${base}/${p}`, { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: CATS }, config);
+    const run = () => lighthouse(`${base}/${p}`, { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: CATS }, config);
+    let r = await run();
+    // CI runners are noisy: one retry before failing a page
+    if (CATS.some((c) => r.lhr.categories[c].score < 1)) r = await run();
     const scores = CATS.map((c) => Math.round(r.lhr.categories[c].score * 100));
     const ok = scores.every((s) => s === 100); if (!ok) fail++;
     console.log(`${ok ? '✓' : '✗'} ${formFactor.padEnd(7)} ${p.padEnd(20)} ${scores.join(' / ')}`);

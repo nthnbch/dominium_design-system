@@ -18,13 +18,11 @@
 
   const fit = () => document.querySelectorAll('.device__viewport').forEach((vp) => {
     const w = Number(vp.dataset.w); const h = Number(vp.dataset.h);
-    const max = vp.closest('.devices__phones') ? Math.min(vp.clientWidth, 380) : vp.clientWidth;
-    const k = Math.min(1, max / w);
+    const k = Math.min(1, vp.clientWidth / w);
     const frame = vp.querySelector('.device__frame');
     frame.style.width = `${w}px`;
     frame.style.height = `${h}px`;
-    frame.style.transform = `translateX(${(vp.clientWidth - w * k) / 2}px) scale(${k})`;
-    vp.style.height = `${Math.ceil(h * k)}px`;
+    frame.style.transform = `scale(${k})`;
   });
   new ResizeObserver(fit).observe(document.querySelector('.devices'));
   fit(); load();
