@@ -83,3 +83,20 @@ export const backgroundColorXML = (variant) => `<?xml version="1.0" encoding="ut
 /** Legacy / store raster sizes. */
 export const ANDROID_DENSITIES = { mdpi: 48, hdpi: 72, xhdpi: 96, xxhdpi: 144, xxxhdpi: 192 };
 export const WEB_SIZES = { 'favicon-32.png': 32, 'apple-touch-icon.png': 180, 'icon-192.png': 192, 'icon-512.png': 512 };
+
+/**
+ * macOS app icon (Big Sur+ grid): rounded square of 80 % of the canvas (radius 22.5 % of the body),
+ * soft drop shadow, hairline so a black icon stays visible on a dark Dock. Glyph = 1/φ of the body.
+ */
+export function macosSVG(glyph, variant = 'dark', size = 1024) {
+  const v = VARIANTS[variant];
+  const body = size * 0.8; const o = size * 0.1; const r = r2(body * 0.225);
+  const f = fit(glyph, body, GLYPH_RATIO);
+  const hair = variant === 'dark' ? '#2E2E2E' : '#D4D4D4';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><defs><filter id="s" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="${r2(size * 0.012)}" stdDeviation="${r2(size * 0.012)}" flood-color="#000" flood-opacity="0.3"/></filter></defs><rect x="${o}" y="${o}" width="${body}" height="${body}" rx="${r}" fill="${v.bg}" filter="url(#s)"/><rect x="${o + 0.5}" y="${o + 0.5}" width="${body - 1}" height="${body - 1}" rx="${r}" fill="none" stroke="${hair}" stroke-width="${r2(Math.max(1, size * 0.004))}"/><path transform="matrix(${f.k} 0 0 ${f.k} ${r2(f.tx + o)} ${r2(f.ty + o)})" fill="${v.fg}" d="${glyph.d}"/></svg>`;
+}
+
+/** Menu-bar template image (macOS): black glyph on transparent, system tints it. */
+export const templateSVG = (glyph, size = 44) => iconSVG({ glyph, size, variant: 'light', shape: 'none', ratio: 0.9 }).replace(/fill="#000000"/, 'fill="#000000"');
+
+export const MACOS_ICONSET = [16, 32, 128, 256, 512];

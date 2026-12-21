@@ -61,4 +61,19 @@ put('web/manifest-icons.json', JSON.stringify([
   { src: 'maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
 ], null, 2));
 
+// macOS: .iconset (+ .icns with iconutil on macOS), Dock-style PNG, menu-bar template
+const mac = I.macosSVG(glyph, variant, 1024);
+put('svg/icon-macos.svg', mac);
+for (const s of I.MACOS_ICONSET) {
+  put(`macos/AppIcon.iconset/icon_${s}x${s}.png`, png(mac, s));
+  put(`macos/AppIcon.iconset/icon_${s}x${s}@2x.png`, png(mac, s * 2));
+}
+put('macos/AppIcon-1024.png', png(mac, 1024));
+put('macos/MenuBarTemplate.png', png(I.templateSVG(glyph, 44), 44));
+put('macos/MenuBarTemplate@1x.png', png(I.templateSVG(glyph, 22), 22));
+if (process.platform === 'darwin') {
+  const { execFileSync } = await import('node:child_process');
+  try { execFileSync('iconutil', ['-c', 'icns', join(out, 'macos/AppIcon.iconset'), '-o', join(out, 'macos/AppIcon.icns')]); } catch (e) { console.warn('iconutil failed:', e.message); }
+}
+
 console.log(`Icon "${letter}" (${I.VARIANTS[variant].label}) -> ${out}`);

@@ -131,6 +131,8 @@ ${Object.entries(legacySpace).map(([k, v]) => `  --d-space-${k}: ${v}px;`).join(
   --d-text-hero: var(--d-step-8); --d-text-section: var(--d-step-4); --d-text-card: var(--d-step-2);
   --d-text-body: var(--d-step--1); --d-text-label: var(--d-step--1); --d-text-caption: var(--d-step--2);
   --d-leading-title: 1.15;
+  --d-weight-hero: 800; --d-weight-section: 800; --d-weight-card: 700;
+  --d-weight-body: 400; --d-weight-label: 600; --d-weight-caption: 700;
   --d-sidebar-width: var(--d-size-sidebar);
   --d-shadow-sm: var(--d-shadow-1); --d-shadow-md: var(--d-shadow-2);
   --d-shadow-lg: var(--d-shadow-3); --d-shadow-xl: var(--d-shadow-4);
