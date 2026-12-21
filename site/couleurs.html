@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Couleurs · Dominium Design System</title>
+<meta name="description" content="Palette Dominium : gris sans teinte, un seul rouge, jetons sémantiques clair et sombre avec contrastes WCAG vérifiés.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAFA">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0A">
+<meta property="og:title" content="Couleurs · Dominium Design System">
+<meta property="og:description" content="Palette Dominium : gris sans teinte, un seul rouge, jetons sémantiques clair et sombre avec contrastes WCAG vérifiés.">
+<meta property="og:image" content="assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/dominium.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+<script src="assets/site.js" defer></script>
+
+<!-- /@head --></head>
+<body>
+<!-- @sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0" class="d-sr-only">
+<!-- Dominium UI icons. 24 × 24 grid, 2 px padding, stroke φ (1.618), round caps and joins, no fill. Use with class="d-icon". -->
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h5v-6h4v6h5V9"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h3M11 12h9M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 12.5a10 10 0 0 1 4-2.3M19 12.5a10 10 0 0 0-2.4-1.7M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5M12 20h.01"/></symbol>
+<symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+<symbol id="i-spiral" viewBox="0 0 24 24"><path d="M12.5 12.5a1.5 1.5 0 0 1-1.5-1.5 2.5 2.5 0 0 1 2.5-2.5 4 4 0 0 1 4 4 6.5 6.5 0 0 1-6.5 6.5A10 10 0 0 1 1 9"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+</svg>
+<!-- /@sprite -->
+<!-- @header -->
+<a class="d-skip-link" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <button class="d-btn d-btn--ghost d-btn--icon site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>
+    <svg class="d-icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="d-sr-only">Menu</span>
+  </button>
+  <a class="site-logo" href="index.html" aria-label="Dominium Design System, accueil">
+    <span class="d-brand" aria-hidden="true">Dominium</span>
+    <span class="site-logo__ds" aria-hidden="true">Design System</span>
+  </a>
+  <span class="d-tag site-version">v2.0.0</span>
+  <div class="site-theme d-segmented" role="radiogroup" aria-label="Thème">
+    <label><input type="radio" name="site-theme" value="system" checked><span><svg class="d-icon" aria-hidden="true"><use href="#i-monitor"/></svg><span class="d-sr-only">Système</span></span></label>
+    <label><input type="radio" name="site-theme" value="light"><span><svg class="d-icon" aria-hidden="true"><use href="#i-sun"/></svg><span class="d-sr-only">Clair</span></span></label>
+    <label><input type="radio" name="site-theme" value="dark"><span><svg class="d-icon" aria-hidden="true"><use href="#i-moon"/></svg><span class="d-sr-only">Sombre</span></span></label>
+  </div>
+</header>
+<!-- /@header -->
+<div class="site-layout">
+<!-- @nav -->
+<nav class="site-nav" id="site-nav" aria-label="Sections">
+  <p class="site-nav__group">Démarrer</p>
+  <ul>
+    <li><a href="index.html">Vue d’ensemble</a></li>
+    <li><a href="principes.html">Principes clefs</a></li>
+    <li><a href="ressources.html">Ressources</a></li>
+  </ul>
+  <p class="site-nav__group">Fondations</p>
+  <ul>
+    <li><a href="couleurs.html" aria-current="page">Couleurs</a></li>
+    <li><a href="typographie.html">Typographie</a></li>
+    <li><a href="proportions.html">Nombre d’or</a></li>
+    <li><a href="iconographie.html">Iconographie</a></li>
+  </ul>
+  <p class="site-nav__group">Marque</p>
+  <ul>
+    <li><a href="marque.html">Marque et icônes d’app</a></li>
+  </ul>
+  <p class="site-nav__group">Composants</p>
+  <ul>
+    <li><a href="composants.html">Composants</a></li>
+    <li><a href="apercu.html">Aperçu multi-plateforme</a></li>
+  </ul>
+  <p class="site-nav__group">Qualité</p>
+  <ul>
+    <li><a href="accessibilite.html">Accessibilité</a></li>
+    <li><a href="securite.html">Sécurité et vie privée</a></li>
+    <li><a href="contenu.html">Rédaction et langues</a></li>
+  </ul>
+  <p class="site-nav__group">Gouvernance</p>
+  <ul>
+    <li><a href="gouvernance.html">Gouvernance</a></li>
+  </ul>
+</nav>
+<!-- /@nav -->
+<div class="site-main">
+<main id="main" tabindex="-1">
+<header class="page-head">
+  <p class="overline">Fondations</p>
+  <h1>Couleurs</h1>
+  <p class="lead">Quinze gris sans la moindre teinte et un seul rouge. Les apps n’utilisent jamais ces valeurs directement : elles passent par les jetons sémantiques, qui changent avec le thème.</p>
+</header>
+
+<section class="section" aria-labelledby="gris">
+  <h2 id="gris">Les gris</h2>
+  <p class="prose">Rampe neutre de <code>#FFFFFF</code> à <code>#000000</code>, rouge, vert et bleu toujours égaux. Pas de « slate », pas de gris bleuté : un gris teinté se voit à côté d’un noir pur.</p>
+  <div class="swatches">
+    <div class="swatch"><span class="swatch__chip c-neutral-0"></span>neutral 0<code>#FFFFFF</code></div>
+    <div class="swatch"><span class="swatch__chip c-neutral-50"></span>neutral 50<code>#FAFAFA</code></div>
+    <div class="swatch"><span class="swatch__chip c-neutral-100"></span>neutral 100<code>#F4F4F4</code></div>
+    <div class="swatch"><span class="swatch__chip c-neutral-200"></span>neutral 200<code>#E5E5E5</code></div>
+    <div class="swatch"><span class="swatch__chip c-neutral-300"></span>neutral 300<code>#D4D4D4</code></div>
+    <div class="swatch"><span class="swatch__chip c-neutral-400"></span>neutral 400<code>#A3A3A3</code></div>
+    <div class="swatch"><span class="swatch__chip c-neutral-500"></span>neutral 500<code>#737373</code></div>
+    <div class="swatch"><span class="swatch__chip c-neutral-600"></span>neutral 600<code>#525252</code></div>
+    <div class="swatch"><span class="swatch__chip c-neutral-650"></span>neutral 650<code>#404040</code></div>
+    <div class="swatch"><span class="swatch__chip c-neutral-700"></span>neutral 700<code>#2E2E2E</code></div>
+    <div class="swatch"><span class="swatch__chip c-neutral-800"></span>neutral 800<code>#1A1A1A</code></div>
+    <div class="swatch"><span class="swatch__chip c-neutral-850"></span>neutral 850<code>#141414</code></div>
+    <div class="swatch"><span class="swatch__chip c-neutral-900"></span>neutral 900<code>#0D0D0D</code></div>
+    <div class="swatch"><span class="swatch__chip c-neutral-950"></span>neutral 950<code>#0A0A0A</code></div>
+    <div class="swatch"><span class="swatch__chip c-neutral-1000"></span>neutral 1000<code>#000000</code></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="rouge">
+  <h2 id="rouge">Le rouge, et seulement lui</h2>
+  <div class="prose">
+    <p>Le rouge signale <strong>un danger</strong> (supprimer, effacer, action irréversible) ou <strong>un état en direct</strong> (enregistrement, micro ouvert). Il n’est jamais décoratif, jamais une couleur d’accent, et toujours accompagné d’un texte ou d’une icône : la couleur seule ne porte pas d’information.</p>
+  </div>
+  <div class="swatches">
+    <div class="swatch"><span class="swatch__chip c-red-100"></span>red 100<code>#FEE2E2</code></div>
+    <div class="swatch"><span class="swatch__chip c-red-400"></span>red 400<code>#F87171</code></div>
+    <div class="swatch"><span class="swatch__chip c-red-500"></span>red 500<code>#EF4444</code></div>
+    <div class="swatch"><span class="swatch__chip c-red-600"></span>red 600<code>#DC2626</code></div>
+    <div class="swatch"><span class="swatch__chip c-red-700"></span>red 700<code>#B91C1C</code></div>
+    <div class="swatch"><span class="swatch__chip c-red-900"></span>red 900<code>#7F1D1D</code></div>
+  </div>
+  <div class="example">
+    <div class="example__stage">
+      <button class="d-btn d-btn--danger" type="button"><svg class="d-icon" aria-hidden="true"><use href="#i-trash"/></svg>Supprimer</button>
+      <span class="d-tag d-tag--danger"><span class="d-live-dot"></span>Enregistrement</span>
+      <span class="d-error"><svg class="d-icon" aria-hidden="true"><use href="#i-alert"/></svg>Le titre est obligatoire.</span>
+    </div>
+    <p class="example__caption">Rouge vif <code>red 500</code> pour le point d’enregistrement (élément graphique, 3 : 1) ; <code>red 600</code> et <code>red 700</code> pour les fonds et textes, car le blanc sur <code>#EF4444</code> n’atteint que 3,76 : 1.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="semantique">
+  <h2 id="semantique">Jetons sémantiques</h2>
+  <p class="prose">Le nom dit le rôle, pas la couleur. Les rapports de contraste ci-dessous sont <strong>calculés en direct</strong> par votre navigateur à partir des jetons, contre le fond le plus défavorable.</p>
+  <div class="theme-pair">
+    <div class="light" data-theme="light">
+      <p class="t-label">Clair</p>
+      <div class="sem-row"><span class="sem-row__chip s-bg"></span><span class="sem-row__name">--d-bg</span><code class="sem-row__ratio">#FAFAFA</code><span class="sem-row__ratio" data-contrast="bg fg"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-surface"></span><span class="sem-row__name">--d-surface</span><code class="sem-row__ratio">#FFFFFF</code><span class="sem-row__ratio" data-contrast="surface fg"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-surface-subtle"></span><span class="sem-row__name">--d-surface-subtle</span><code class="sem-row__ratio">#F4F4F4</code><span class="sem-row__ratio" data-contrast="surface-subtle fg"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-fg"></span><span class="sem-row__name">--d-fg</span><code class="sem-row__ratio">#0D0D0D</code><span class="sem-row__ratio" data-contrast="fg bg"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-fg-muted"></span><span class="sem-row__name">--d-fg-muted</span><code class="sem-row__ratio">#6B6B6B</code><span class="sem-row__ratio" data-contrast="fg-muted surface-subtle"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-border"></span><span class="sem-row__name">--d-border</span><code class="sem-row__ratio">#E5E5E5</code><span class="sem-row__ratio">décoratif</span></div>
+      <div class="sem-row"><span class="sem-row__chip s-border-strong"></span><span class="sem-row__name">--d-border-strong</span><code class="sem-row__ratio">#858585</code><span class="sem-row__ratio" data-contrast="border-strong bg" data-min="3"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-primary"></span><span class="sem-row__name">--d-primary</span><code class="sem-row__ratio">#0A0A0A</code><span class="sem-row__ratio" data-contrast="primary bg" data-min="3"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-on-primary"></span><span class="sem-row__name">--d-on-primary</span><code class="sem-row__ratio">#FFFFFF</code><span class="sem-row__ratio" data-contrast="on-primary primary"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-danger"></span><span class="sem-row__name">--d-danger</span><code class="sem-row__ratio">#B91C1C</code><span class="sem-row__ratio" data-contrast="danger bg"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-danger-fill"></span><span class="sem-row__name">--d-danger-fill</span><code class="sem-row__ratio">#DC2626</code><span class="sem-row__ratio" data-contrast="danger-fill bg" data-min="3"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-on-danger"></span><span class="sem-row__name">--d-on-danger</span><code class="sem-row__ratio">#FFFFFF</code><span class="sem-row__ratio" data-contrast="on-danger danger-fill"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-signal"></span><span class="sem-row__name">--d-signal</span><code class="sem-row__ratio">#EF4444</code><span class="sem-row__ratio" data-contrast="signal bg" data-min="3"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-focus"></span><span class="sem-row__name">--d-focus</span><code class="sem-row__ratio">#0A0A0A</code><span class="sem-row__ratio" data-contrast="focus bg" data-min="3"></span></div>
+    </div>
+    <div class="dark" data-theme="dark">
+      <p class="t-label">Sombre</p>
+      <div class="sem-row"><span class="sem-row__chip s-bg"></span><span class="sem-row__name">--d-bg</span><code class="sem-row__ratio">#0A0A0A</code><span class="sem-row__ratio" data-contrast="bg fg"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-surface"></span><span class="sem-row__name">--d-surface</span><code class="sem-row__ratio">#141414</code><span class="sem-row__ratio" data-contrast="surface fg"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-surface-subtle"></span><span class="sem-row__name">--d-surface-subtle</span><code class="sem-row__ratio">#1A1A1A</code><span class="sem-row__ratio" data-contrast="surface-subtle fg"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-fg"></span><span class="sem-row__name">--d-fg</span><code class="sem-row__ratio">#F5F5F5</code><span class="sem-row__ratio" data-contrast="fg bg"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-fg-muted"></span><span class="sem-row__name">--d-fg-muted</span><code class="sem-row__ratio">#A3A3A3</code><span class="sem-row__ratio" data-contrast="fg-muted surface-subtle"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-border"></span><span class="sem-row__name">--d-border</span><code class="sem-row__ratio">#2E2E2E</code><span class="sem-row__ratio">décoratif</span></div>
+      <div class="sem-row"><span class="sem-row__chip s-border-strong"></span><span class="sem-row__name">--d-border-strong</span><code class="sem-row__ratio">#757575</code><span class="sem-row__ratio" data-contrast="border-strong bg" data-min="3"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-primary"></span><span class="sem-row__name">--d-primary</span><code class="sem-row__ratio">#F5F5F5</code><span class="sem-row__ratio" data-contrast="primary bg" data-min="3"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-on-primary"></span><span class="sem-row__name">--d-on-primary</span><code class="sem-row__ratio">#0A0A0A</code><span class="sem-row__ratio" data-contrast="on-primary primary"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-danger"></span><span class="sem-row__name">--d-danger</span><code class="sem-row__ratio">#F87171</code><span class="sem-row__ratio" data-contrast="danger bg"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-danger-fill"></span><span class="sem-row__name">--d-danger-fill</span><code class="sem-row__ratio">#EF4444</code><span class="sem-row__ratio" data-contrast="danger-fill bg" data-min="3"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-on-danger"></span><span class="sem-row__name">--d-on-danger</span><code class="sem-row__ratio">#0A0A0A</code><span class="sem-row__ratio" data-contrast="on-danger danger-fill"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-signal"></span><span class="sem-row__name">--d-signal</span><code class="sem-row__ratio">#EF4444</code><span class="sem-row__ratio" data-contrast="signal bg" data-min="3"></span></div>
+      <div class="sem-row"><span class="sem-row__chip s-focus"></span><span class="sem-row__name">--d-focus</span><code class="sem-row__ratio">#F5F5F5</code><span class="sem-row__ratio" data-contrast="focus bg" data-min="3"></span></div>
+    </div>
+  </div>
+  <div class="d-table-wrap">
+    <table class="d-table">
+      <caption class="d-sr-only">Jetons de couleur sémantiques, valeurs claire et sombre</caption>
+      <thead><tr><th scope="col">Jeton</th><th scope="col">Rôle</th><th scope="col">Clair</th><th scope="col">Sombre</th></tr></thead>
+      <tbody>
+        <tr><td><code>--d-bg</code></td><td>Fond de page</td><td><code>#FAFAFA</code></td><td><code>#0A0A0A</code></td></tr>
+        <tr><td><code>--d-surface</code></td><td>Cartes, dialogues</td><td><code>#FFFFFF</code></td><td><code>#141414</code></td></tr>
+        <tr><td><code>--d-surface-subtle</code></td><td>Zones en retrait</td><td><code>#F4F4F4</code></td><td><code>#1A1A1A</code></td></tr>
+        <tr><td><code>--d-fg</code></td><td>Texte principal</td><td><code>#0D0D0D</code></td><td><code>#F5F5F5</code></td></tr>
+        <tr><td><code>--d-fg-muted</code></td><td>Texte secondaire</td><td><code>#6B6B6B</code></td><td><code>#A3A3A3</code></td></tr>
+        <tr><td><code>--d-border</code></td><td>Séparateurs (décoratif)</td><td><code>#E5E5E5</code></td><td><code>#2E2E2E</code></td></tr>
+        <tr><td><code>--d-border-strong</code></td><td>Contours de contrôles</td><td><code>#858585</code></td><td><code>#757575</code></td></tr>
+        <tr><td><code>--d-primary</code></td><td>Bouton principal</td><td><code>#0A0A0A</code></td><td><code>#F5F5F5</code></td></tr>
+        <tr><td><code>--d-on-primary</code></td><td>Texte sur bouton principal</td><td><code>#FFFFFF</code></td><td><code>#0A0A0A</code></td></tr>
+        <tr><td><code>--d-danger</code></td><td>Texte de danger</td><td><code>#B91C1C</code></td><td><code>#F87171</code></td></tr>
+        <tr><td><code>--d-danger-fill</code></td><td>Bouton destructif</td><td><code>#DC2626</code></td><td><code>#EF4444</code></td></tr>
+        <tr><td><code>--d-on-danger</code></td><td>Texte sur bouton destructif</td><td><code>#FFFFFF</code></td><td><code>#0A0A0A</code></td></tr>
+        <tr><td><code>--d-signal</code></td><td>Point d’enregistrement</td><td><code>#EF4444</code></td><td><code>#EF4444</code></td></tr>
+        <tr><td><code>--d-focus</code></td><td>Anneau de focus</td><td><code>#0A0A0A</code></td><td><code>#F5F5F5</code></td></tr>
+
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="sombre">
+  <h2 id="sombre">Mode sombre</h2>
+  <div class="prose">
+    <p>Le thème suit le système par défaut, avec un choix explicite clair / sombre / système dans les réglages. Le sombre n’est pas une inversion : le fond est <code>#0A0A0A</code> (pas de noir pur, qui « bave » sur OLED autour du texte blanc), les surfaces montent d’un cran (<code>#141414</code>) au lieu de porter des ombres, le texte est <code>#F5F5F5</code> pour réduire l’éblouissement.</p>
+    <ul>
+      <li>Web : <code>prefers-color-scheme</code>, forçable avec <code>data-theme="dark"</code> ou la classe <code>.dark</code> sur n’importe quel élément.</li>
+      <li>Android : <code>isSystemInDarkTheme()</code>, <code>dynamicColor = false</code>, fond de fenêtre sombre dans <code>values-night</code> pour éviter le flash blanc.</li>
+      <li>iOS : couleurs adaptatives générées dans <code>DominiumTokens.swift</code>.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="regles-couleur">
+  <h2 id="regles-couleur">Règles</h2>
+  <div class="dodont">
+    <div class="dodont__do"><h3><svg class="d-icon" aria-hidden="true"><use href="#i-check"/></svg>À faire</h3><ul><li>Utiliser <code>--d-fg-muted</code> pour le texte secondaire : il passe 4,5 : 1 sur tous les fonds.</li><li>Utiliser <code>--d-border-strong</code> pour tout contour qui identifie un contrôle.</li><li>Vérifier chaque écran dans les deux thèmes.</li></ul></div>
+    <div class="dodont__dont"><h3><svg class="d-icon" aria-hidden="true"><use href="#i-x"/></svg>À éviter</h3><ul><li>Écrire <code>#737373</code> dans un composant : utiliser le jeton.</li><li>Du texte en <code>neutral 400</code> sur fond clair (2,5 : 1).</li><li>Un rouge sans libellé, ou un rouge « pour faire joli ».</li></ul></div>
+  </div>
+</section>
+</main>
+<!-- @footer -->
+<nav class="site-pager" aria-label="Pages précédente et suivante">
+  <a class="d-card" href="ressources.html"><span class="d-card__meta">Précédent</span><span class="site-pager__t">Ressources</span></a>
+  <a class="d-card site-pager__next" href="typographie.html"><span class="d-card__meta">Suivant</span><span class="site-pager__t">Typographie</span></a>
+</nav>
+<footer class="site-footer">
+  <p><span class="d-brand">Dominium</span> Design System v2.0.0. Code MIT, polices SIL OFL 1.1.</p>
+  <p class="d-muted">Aucun cookie, aucun traceur, aucune requête tierce. Cette page fonctionne hors-ligne.</p>
+</footer>
+<!-- /@footer -->
+</div>
+</div>
+</body>
+</html>

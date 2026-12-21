@@ -1,0 +1,58 @@
+/* Demo app shell for the multi-platform preview. Components come from dominium.css. */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.app { display: grid; grid-template-columns: 1fr; height: 100%; }
+.app-main { display: flex; flex-direction: column; min-width: 0; height: 100%; }
+.app-content { position: relative; flex: 1; overflow-y: auto; padding: var(--d-f21); display: block; }
+.app-content > section { display: grid; gap: var(--d-f21); max-width: 987px; margin: 0 auto; }
+.app-content > section[hidden] { display: none; }
+.app-golden { display: grid; gap: var(--d-f21); }
+.app-h2 { font: var(--d-type-title); letter-spacing: var(--d-tracking-title); margin: 0; }
+.overline-demo { font: var(--d-type-overline); letter-spacing: var(--d-tracking-overline); text-transform: uppercase; color: var(--d-fg-muted); margin: 0; }
+.app-section { font: var(--d-type-overline); letter-spacing: var(--d-tracking-overline); text-transform: uppercase; color: var(--d-fg-muted); margin: var(--d-f13) 0 0 var(--d-f8); }
+.app-about { text-align: center; padding: var(--d-f21) 0; }
+.app-about .d-brand { font-size: var(--d-step-2); }
+.app-actions { justify-content: flex-end; }
+.app-fab { position: sticky; bottom: 0; justify-self: end; margin-top: calc(-1 * var(--d-f34)); }
+.app-snack { position: fixed; left: var(--d-f13); right: var(--d-f13); bottom: calc(var(--d-f89) + var(--d-f13)); margin: 0 auto; z-index: var(--d-z-toast); }
+.app-back { display: none; }
+.app-new { display: none; }
+.app-side { display: none; }
+
+/* Android */
+[data-platform='android'] .d-topbar { padding-left: var(--d-f13); }
+[data-platform='android'][data-screen='home'] .d-topbar__title { font: var(--d-type-brand); font-size: var(--d-step-4); }
+
+/* iOS: centred title, no pill indicator, no FAB, stacked dialog actions */
+[data-platform='ios'] .d-topbar { padding-left: var(--d-f8); }
+[data-platform='ios'] .d-topbar__title { text-align: center; font: var(--d-type-label); font-size: var(--d-step-1); }
+[data-platform='ios'][data-screen='home'] .d-topbar__title { font: var(--d-type-brand); font-size: var(--d-step-3); }
+[data-platform='ios'] .d-topbar__actions { min-width: 55px; justify-content: flex-end; }
+[data-platform='ios'] .d-navbar__icon { background: none !important; height: 28px; }
+[data-platform='ios'] .app-fab { display: none; }
+[data-platform='ios'] .d-dialog__actions { flex-direction: column-reverse; }
+[data-platform='ios'] .d-dialog__actions .d-btn { width: 100%; }
+[data-platform='ios'] .d-dialog { text-align: center; }
+[data-platform='ios']:not([data-screen='home']) .app-back { display: inline-flex; }
+[data-platform='android']:not([data-screen='home']) .app-back { display: inline-flex; }
+
+/* Desktop / wide: sidebar, golden columns, header action */
+@media (min-width: 987px) {
+  .app { grid-template-columns: var(--d-size-sidebar) minmax(0, 1fr); }
+  .app-side { display: flex; flex-direction: column; gap: var(--d-f21); padding: var(--d-f21) var(--d-f13); border-right: 1px solid var(--d-border); background: var(--d-surface); }
+  .app-side__brand { font-size: var(--d-step-4); padding: 0 var(--d-f8); margin: 0; }
+  .app-side nav { display: grid; gap: var(--d-f3); }
+  .app-side a { display: flex; align-items: center; gap: var(--d-f13); min-height: var(--d-f34); padding: var(--d-f5) var(--d-f8); border-radius: var(--d-radius-tag); text-decoration: none; color: var(--d-fg-muted); font: var(--d-type-label); }
+  .app-side a:hover { background: var(--d-surface-subtle); color: var(--d-fg); }
+  .app-side a[aria-current='page'] { background: var(--d-primary); color: var(--d-on-primary); }
+  .app-tabbar { display: none; }
+  .app-new { display: inline-flex; }
+  .app-back { display: none !important; }
+  .app-fab { display: none; }
+  .app-golden { grid-template-columns: var(--d-columns-golden); align-items: start; }
+  .app-content { padding: var(--d-f34) var(--d-f55); }
+  .app-form { max-width: 610px; }
+  .app-snack { left: calc(var(--d-size-sidebar) + var(--d-f21)); bottom: var(--d-f21); }
+}
+@media (min-width: 987px) { .d-topbar__title.d-brand { visibility: hidden; } }
+[data-platform='android'] .app-fab { position: fixed; right: var(--d-f21); bottom: calc(var(--d-f89) + var(--d-f21)); margin: 0; z-index: var(--d-z-raised); }

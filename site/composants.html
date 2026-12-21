@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Composants · Dominium Design System</title>
+<meta name="description" content="Boutons, champs, interrupteurs, cartes, listes, bannières, dialogues et barres de navigation Dominium, avec états, code et règles d’accessibilité.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAFA">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0A">
+<meta property="og:title" content="Composants · Dominium Design System">
+<meta property="og:description" content="Boutons, champs, interrupteurs, cartes, listes, bannières, dialogues et barres de navigation Dominium, avec états, code et règles d’accessibilité.">
+<meta property="og:image" content="assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/dominium.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+<script src="assets/site.js" defer></script>
+
+<!-- /@head --></head>
+<body>
+<!-- @sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0" class="d-sr-only">
+<!-- Dominium UI icons. 24 × 24 grid, 2 px padding, stroke φ (1.618), round caps and joins, no fill. Use with class="d-icon". -->
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h5v-6h4v6h5V9"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h3M11 12h9M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 12.5a10 10 0 0 1 4-2.3M19 12.5a10 10 0 0 0-2.4-1.7M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5M12 20h.01"/></symbol>
+<symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+<symbol id="i-spiral" viewBox="0 0 24 24"><path d="M12.5 12.5a1.5 1.5 0 0 1-1.5-1.5 2.5 2.5 0 0 1 2.5-2.5 4 4 0 0 1 4 4 6.5 6.5 0 0 1-6.5 6.5A10 10 0 0 1 1 9"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+</svg>
+<!-- /@sprite -->
+<!-- @header -->
+<a class="d-skip-link" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <button class="d-btn d-btn--ghost d-btn--icon site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>
+    <svg class="d-icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="d-sr-only">Menu</span>
+  </button>
+  <a class="site-logo" href="index.html" aria-label="Dominium Design System, accueil">
+    <span class="d-brand" aria-hidden="true">Dominium</span>
+    <span class="site-logo__ds" aria-hidden="true">Design System</span>
+  </a>
+  <span class="d-tag site-version">v2.0.0</span>
+  <div class="site-theme d-segmented" role="radiogroup" aria-label="Thème">
+    <label><input type="radio" name="site-theme" value="system" checked><span><svg class="d-icon" aria-hidden="true"><use href="#i-monitor"/></svg><span class="d-sr-only">Système</span></span></label>
+    <label><input type="radio" name="site-theme" value="light"><span><svg class="d-icon" aria-hidden="true"><use href="#i-sun"/></svg><span class="d-sr-only">Clair</span></span></label>
+    <label><input type="radio" name="site-theme" value="dark"><span><svg class="d-icon" aria-hidden="true"><use href="#i-moon"/></svg><span class="d-sr-only">Sombre</span></span></label>
+  </div>
+</header>
+<!-- /@header -->
+<div class="site-layout">
+<!-- @nav -->
+<nav class="site-nav" id="site-nav" aria-label="Sections">
+  <p class="site-nav__group">Démarrer</p>
+  <ul>
+    <li><a href="index.html">Vue d’ensemble</a></li>
+    <li><a href="principes.html">Principes clefs</a></li>
+    <li><a href="ressources.html">Ressources</a></li>
+  </ul>
+  <p class="site-nav__group">Fondations</p>
+  <ul>
+    <li><a href="couleurs.html">Couleurs</a></li>
+    <li><a href="typographie.html">Typographie</a></li>
+    <li><a href="proportions.html">Nombre d’or</a></li>
+    <li><a href="iconographie.html">Iconographie</a></li>
+  </ul>
+  <p class="site-nav__group">Marque</p>
+  <ul>
+    <li><a href="marque.html">Marque et icônes d’app</a></li>
+  </ul>
+  <p class="site-nav__group">Composants</p>
+  <ul>
+    <li><a href="composants.html" aria-current="page">Composants</a></li>
+    <li><a href="apercu.html">Aperçu multi-plateforme</a></li>
+  </ul>
+  <p class="site-nav__group">Qualité</p>
+  <ul>
+    <li><a href="accessibilite.html">Accessibilité</a></li>
+    <li><a href="securite.html">Sécurité et vie privée</a></li>
+    <li><a href="contenu.html">Rédaction et langues</a></li>
+  </ul>
+  <p class="site-nav__group">Gouvernance</p>
+  <ul>
+    <li><a href="gouvernance.html">Gouvernance</a></li>
+  </ul>
+</nav>
+<!-- /@nav -->
+<div class="site-main">
+<main id="main" tabindex="-1">
+<header class="page-head">
+  <p class="overline">Composants</p>
+  <h1>Composants</h1>
+  <p class="lead">HTML natif + une feuille CSS, sans framework ni JavaScript obligatoire. Chaque composant existe aussi en Compose (Material 3 thémé) et se transpose en SwiftUI.</p>
+  <nav aria-label="Composants de la page"><ul class="d-cluster toc"><li><a href="#boutons">Boutons</a></li><li><a href="#champs">Champs</a></li><li><a href="#selection">Sélection</a></li><li><a href="#puces">Puces, badges</a></li><li><a href="#cartes">Cartes</a></li><li><a href="#listes">Listes</a></li><li><a href="#retours">Bannières et messages</a></li><li><a href="#dialogues">Dialogues</a></li><li><a href="#navigation">Navigation</a></li><li><a href="#enregistrer">Enregistrement</a></li><li><a href="#vide">État vide</a></li></ul></nav>
+</header>
+
+<section class="section" aria-labelledby="boutons">
+  <h2 id="boutons">Boutons <span class="d-tag d-tag--strong">Stable</span></h2>
+  <p class="prose">Un seul bouton principal par écran ou dialogue. Hauteur 55, rayon 13, libellé en verbe d’action.</p>
+  <div class="example"><div class="example__stage "><button class="d-btn" type="button">Enregistrer</button>
+<button class="d-btn d-btn--secondary" type="button">Annuler</button>
+<button class="d-btn d-btn--ghost" type="button">Plus tard</button>
+<button class="d-btn d-btn--danger" type="button"><svg class="d-icon" aria-hidden="true"><use href="#i-trash"/></svg>Supprimer</button>
+<button class="d-btn d-btn--ghost d-btn--icon" type="button" aria-label="Rechercher"><svg class="d-icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+<button class="d-btn" type="button" aria-busy="true">Envoi…</button>
+<button class="d-btn" type="button" disabled>Indisponible</button>
+<button class="d-btn d-btn--secondary d-btn--sm" type="button">Compact</button></div><p class="example__caption">Principal (inversé selon le thème), secondaire, discret, destructif, icône, chargement, désactivé, compact (pointeur fin uniquement : il remonte à 48 sur écran tactile).</p><div class="code"><pre><code>&lt;button class=&quot;d-btn&quot; type=&quot;button&quot;&gt;Enregistrer&lt;/button&gt;
+&lt;button class=&quot;d-btn d-btn--secondary&quot; type=&quot;button&quot;&gt;Annuler&lt;/button&gt;
+&lt;button class=&quot;d-btn d-btn--ghost&quot; type=&quot;button&quot;&gt;Plus tard&lt;/button&gt;
+&lt;button class=&quot;d-btn d-btn--danger&quot; type=&quot;button&quot;&gt;&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-trash&quot;/&gt;&lt;/svg&gt;Supprimer&lt;/button&gt;
+&lt;button class=&quot;d-btn d-btn--ghost d-btn--icon&quot; type=&quot;button&quot; aria-label=&quot;Rechercher&quot;&gt;&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-search&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;button class=&quot;d-btn&quot; type=&quot;button&quot; aria-busy=&quot;true&quot;&gt;Envoi…&lt;/button&gt;
+&lt;button class=&quot;d-btn&quot; type=&quot;button&quot; disabled&gt;Indisponible&lt;/button&gt;
+&lt;button class=&quot;d-btn d-btn--secondary d-btn--sm&quot; type=&quot;button&quot;&gt;Compact&lt;/button&gt;</code></pre></div></div>
+  <div class="callout"><svg class="d-icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Accessibilité.</strong> Utiliser <code>&lt;button&gt;</code> pour une action, <code>&lt;a&gt;</code> pour une navigation. Un bouton icône a un <code>aria-label</code>. Un bouton en chargement porte <code>aria-busy="true"</code> ; un bouton désactivé reste lisible (opacité 0,382) et un texte explique pourquoi.</p></div>
+</section>
+<section class="section" aria-labelledby="champs">
+  <h2 id="champs">Champs de saisie <span class="d-tag d-tag--strong">Stable</span></h2>
+  <p class="prose">Libellé toujours visible au-dessus du champ (jamais de placeholder seul), aide en dessous, erreur explicite.</p>
+  <div class="example"><div class="example__stage example__stage--col"><div class="d-field">
+  <label class="d-label" for="c-title">Titre</label>
+  <input class="d-input" id="c-title" placeholder="Réunion d’équipe" aria-describedby="c-title-hint">
+  <span class="d-hint" id="c-title-hint">Visible dans le calendrier.</span>
+</div>
+<div class="d-field">
+  <label class="d-label" for="c-mail">E-mail</label>
+  <input class="d-input" id="c-mail" type="email" value="nom@" aria-invalid="true" aria-describedby="c-mail-err">
+  <span class="d-error" id="c-mail-err"><svg class="d-icon" aria-hidden="true"><use href="#i-alert"/></svg>Adresse incomplète : il manque le domaine.</span>
+</div>
+<div class="d-field">
+  <label class="d-label" for="c-lang">Langue</label>
+  <select class="d-select" id="c-lang"><option>Français</option><option>English</option><option>Deutsch</option><option>Italiano</option><option>Español</option></select>
+</div>
+<div class="d-field">
+  <label class="d-label" for="c-note">Note</label>
+  <textarea class="d-textarea" id="c-note"></textarea>
+</div></div><div class="code"><pre><code>&lt;div class=&quot;d-field&quot;&gt;
+  &lt;label class=&quot;d-label&quot; for=&quot;c-title&quot;&gt;Titre&lt;/label&gt;
+  &lt;input class=&quot;d-input&quot; id=&quot;c-title&quot; placeholder=&quot;Réunion d’équipe&quot; aria-describedby=&quot;c-title-hint&quot;&gt;
+  &lt;span class=&quot;d-hint&quot; id=&quot;c-title-hint&quot;&gt;Visible dans le calendrier.&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;d-field&quot;&gt;
+  &lt;label class=&quot;d-label&quot; for=&quot;c-mail&quot;&gt;E-mail&lt;/label&gt;
+  &lt;input class=&quot;d-input&quot; id=&quot;c-mail&quot; type=&quot;email&quot; value=&quot;nom@&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;c-mail-err&quot;&gt;
+  &lt;span class=&quot;d-error&quot; id=&quot;c-mail-err&quot;&gt;&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-alert&quot;/&gt;&lt;/svg&gt;Adresse incomplète : il manque le domaine.&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;d-field&quot;&gt;
+  &lt;label class=&quot;d-label&quot; for=&quot;c-lang&quot;&gt;Langue&lt;/label&gt;
+  &lt;select class=&quot;d-select&quot; id=&quot;c-lang&quot;&gt;&lt;option&gt;Français&lt;/option&gt;&lt;option&gt;English&lt;/option&gt;&lt;option&gt;Deutsch&lt;/option&gt;&lt;option&gt;Italiano&lt;/option&gt;&lt;option&gt;Español&lt;/option&gt;&lt;/select&gt;
+&lt;/div&gt;
+&lt;div class=&quot;d-field&quot;&gt;
+  &lt;label class=&quot;d-label&quot; for=&quot;c-note&quot;&gt;Note&lt;/label&gt;
+  &lt;textarea class=&quot;d-textarea&quot; id=&quot;c-note&quot;&gt;&lt;/textarea&gt;
+&lt;/div&gt;</code></pre></div></div>
+  <div class="callout"><svg class="d-icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Accessibilité.</strong> Chaque champ a un <code>&lt;label for&gt;</code>. Aide et erreur sont reliées par <code>aria-describedby</code>, l’état invalide par <code>aria-invalid</code>. L’erreur dit quoi faire, pas seulement ce qui ne va pas. Utiliser les bons <code>type</code> et <code>autocomplete</code> pour le clavier mobile.</p></div>
+</section>
+<section class="section" aria-labelledby="selection">
+  <h2 id="selection">Sélection <span class="d-tag d-tag--strong">Stable</span></h2>
+  <p class="prose">Case à cocher pour des choix indépendants, bouton radio ou contrôle segmenté pour un choix unique, interrupteur pour un réglage appliqué immédiatement.</p>
+  <div class="example"><div class="example__stage "><div class="d-stack">
+  <label class="d-check"><input type="checkbox" checked> Rappel 13 minutes avant</label>
+  <label class="d-check"><input type="radio" name="rep" checked> Une fois</label>
+  <label class="d-check"><input type="radio" name="rep"> Chaque semaine</label>
+</div>
+<div class="d-stack">
+  <label class="d-switch"><input type="checkbox" role="switch" checked><span class="d-switch__track" aria-hidden="true"></span>Vérifier les mises à jour</label>
+  <div class="d-segmented" role="radiogroup" aria-label="Vue">
+    <label><input type="radio" name="vue" checked><span>Jour</span></label>
+    <label><input type="radio" name="vue"><span>Semaine</span></label>
+    <label><input type="radio" name="vue"><span>Mois</span></label>
+  </div>
+</div></div><div class="code"><pre><code>&lt;div class=&quot;d-stack&quot;&gt;
+  &lt;label class=&quot;d-check&quot;&gt;&lt;input type=&quot;checkbox&quot; checked&gt; Rappel 13 minutes avant&lt;/label&gt;
+  &lt;label class=&quot;d-check&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;rep&quot; checked&gt; Une fois&lt;/label&gt;
+  &lt;label class=&quot;d-check&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;rep&quot;&gt; Chaque semaine&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class=&quot;d-stack&quot;&gt;
+  &lt;label class=&quot;d-switch&quot;&gt;&lt;input type=&quot;checkbox&quot; role=&quot;switch&quot; checked&gt;&lt;span class=&quot;d-switch__track&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Vérifier les mises à jour&lt;/label&gt;
+  &lt;div class=&quot;d-segmented&quot; role=&quot;radiogroup&quot; aria-label=&quot;Vue&quot;&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;vue&quot; checked&gt;&lt;span&gt;Jour&lt;/span&gt;&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;vue&quot;&gt;&lt;span&gt;Semaine&lt;/span&gt;&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;vue&quot;&gt;&lt;span&gt;Mois&lt;/span&gt;&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div></div>
+  <div class="callout"><svg class="d-icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Accessibilité.</strong> Contrôles natifs uniquement (<code>input</code>), donc clavier et lecteurs d’écran fonctionnent sans script. L’interrupteur porte <code>role="switch"</code>. Toute la ligne (55 de haut) est cliquable.</p></div>
+</section>
+<section class="section" aria-labelledby="puces">
+  <h2 id="puces">Puces, badges, étiquettes <span class="d-tag d-tag--strong">Stable</span></h2>
+  <p class="prose">Les puces filtrent, les badges comptent, les étiquettes qualifient.</p>
+  <div class="example"><div class="example__stage "><button class="d-chip" type="button" aria-pressed="true">Travail</button>
+<button class="d-chip" type="button" aria-pressed="false">Perso</button>
+<span class="d-badge">3</span>
+<span class="d-badge d-badge--signal">12</span>
+<span class="d-tag">Brouillon</span>
+<span class="d-tag d-tag--strong">Nouveau</span>
+<span class="d-tag d-tag--danger"><span class="d-live-dot"></span>En direct</span></div><div class="code"><pre><code>&lt;button class=&quot;d-chip&quot; type=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;Travail&lt;/button&gt;
+&lt;button class=&quot;d-chip&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Perso&lt;/button&gt;
+&lt;span class=&quot;d-badge&quot;&gt;3&lt;/span&gt;
+&lt;span class=&quot;d-badge d-badge--signal&quot;&gt;12&lt;/span&gt;
+&lt;span class=&quot;d-tag&quot;&gt;Brouillon&lt;/span&gt;
+&lt;span class=&quot;d-tag d-tag--strong&quot;&gt;Nouveau&lt;/span&gt;
+&lt;span class=&quot;d-tag d-tag--danger&quot;&gt;&lt;span class=&quot;d-live-dot&quot;&gt;&lt;/span&gt;En direct&lt;/span&gt;</code></pre></div></div>
+  <div class="callout"><svg class="d-icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Accessibilité.</strong> Une puce filtre est un <code>&lt;button aria-pressed&gt;</code>. Un badge numérique a un contexte textuel (« 3 non lus ») pour les lecteurs d’écran.</p></div>
+</section>
+<section class="section" aria-labelledby="cartes">
+  <h2 id="cartes">Cartes <span class="d-tag d-tag--strong">Stable</span></h2>
+  <p class="prose">Regroupent un contenu et ses actions. Rayon 21, marge 21, bordure plutôt qu’ombre.</p>
+  <div class="example"><div class="example__stage grid"><article class="d-card">
+  <p class="d-card__meta">13:00 – 14:00</p>
+  <h3 class="d-card__title">Réunion d’équipe</h3>
+  <p class="d-muted">Salle 3 · Ordre du jour partagé</p>
+  <div class="d-cluster"><button class="d-btn d-btn--secondary d-btn--sm" type="button">Modifier</button></div>
+</article>
+<a class="d-card" href="#cartes">
+  <h3 class="d-card__title">Carte lien</h3>
+  <p class="d-muted">Toute la carte est cliquable.</p>
+</a>
+<div class="d-card d-card--subtle"><h3 class="d-card__title">Carte en retrait</h3><p class="d-muted">Pour un contenu secondaire.</p></div></div><div class="code"><pre><code>&lt;article class=&quot;d-card&quot;&gt;
+  &lt;p class=&quot;d-card__meta&quot;&gt;13:00 – 14:00&lt;/p&gt;
+  &lt;h3 class=&quot;d-card__title&quot;&gt;Réunion d’équipe&lt;/h3&gt;
+  &lt;p class=&quot;d-muted&quot;&gt;Salle 3 · Ordre du jour partagé&lt;/p&gt;
+  &lt;div class=&quot;d-cluster&quot;&gt;&lt;button class=&quot;d-btn d-btn--secondary d-btn--sm&quot; type=&quot;button&quot;&gt;Modifier&lt;/button&gt;&lt;/div&gt;
+&lt;/article&gt;
+&lt;a class=&quot;d-card&quot; href=&quot;#cartes&quot;&gt;
+  &lt;h3 class=&quot;d-card__title&quot;&gt;Carte lien&lt;/h3&gt;
+  &lt;p class=&quot;d-muted&quot;&gt;Toute la carte est cliquable.&lt;/p&gt;
+&lt;/a&gt;
+&lt;div class=&quot;d-card d-card--subtle&quot;&gt;&lt;h3 class=&quot;d-card__title&quot;&gt;Carte en retrait&lt;/h3&gt;&lt;p class=&quot;d-muted&quot;&gt;Pour un contenu secondaire.&lt;/p&gt;&lt;/div&gt;</code></pre></div></div>
+  <div class="callout"><svg class="d-icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Accessibilité.</strong> Une carte cliquable est un seul lien (pas de lien imbriqué dans un autre élément interactif). Le titre est un vrai titre (<code>h2</code>/<code>h3</code>) pour la navigation par titres.</p></div>
+</section>
+<section class="section" aria-labelledby="listes">
+  <h2 id="listes">Listes <span class="d-tag d-tag--strong">Stable</span></h2>
+  <p class="prose">La structure de base des écrans mobiles : lignes de 55 minimum, texte principal, secondaire, élément de fin.</p>
+  <div class="example"><div class="example__stage example__stage--col"><ul class="d-list">
+  <li><a class="d-list__item" href="#listes"><svg class="d-icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="d-list__text"><span class="d-list__primary">Langue</span><span class="d-list__secondary">Suivre le système</span></span><span class="d-list__trailing">Français<svg class="d-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li>
+  <li><div class="d-list__item"><label class="d-switch"><input type="checkbox" role="switch"><span class="d-switch__track" aria-hidden="true"></span>Notifications</label></div></li>
+  <li><button class="d-list__item d-danger" type="button"><svg class="d-icon" aria-hidden="true"><use href="#i-trash"/></svg><span class="d-list__text"><span class="d-list__primary">Effacer toutes les données</span></span></button></li>
+</ul></div><div class="code"><pre><code>&lt;ul class=&quot;d-list&quot;&gt;
+  &lt;li&gt;&lt;a class=&quot;d-list__item&quot; href=&quot;#listes&quot;&gt;&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-globe&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;d-list__text&quot;&gt;&lt;span class=&quot;d-list__primary&quot;&gt;Langue&lt;/span&gt;&lt;span class=&quot;d-list__secondary&quot;&gt;Suivre le système&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;d-list__trailing&quot;&gt;Français&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-chevron-right&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;div class=&quot;d-list__item&quot;&gt;&lt;label class=&quot;d-switch&quot;&gt;&lt;input type=&quot;checkbox&quot; role=&quot;switch&quot;&gt;&lt;span class=&quot;d-switch__track&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Notifications&lt;/label&gt;&lt;/div&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;button class=&quot;d-list__item d-danger&quot; type=&quot;button&quot;&gt;&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-trash&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;d-list__text&quot;&gt;&lt;span class=&quot;d-list__primary&quot;&gt;Effacer toutes les données&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div></div>
+  <div class="callout"><svg class="d-icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Accessibilité.</strong> Utiliser <code>&lt;ul&gt;</code> : le lecteur d’écran annonce « liste, 3 éléments ». Chaque ligne a une seule cible interactive.</p></div>
+</section>
+<section class="section" aria-labelledby="retours">
+  <h2 id="retours">Bannières et messages <span class="d-tag d-tag--strong">Stable</span></h2>
+  <p class="prose">La bannière reste jusqu’à une action ; le snackbar confirme une action et disparaît (5 s minimum, avec annulation).</p>
+  <div class="example"><div class="example__stage example__stage--col"><div class="d-banner d-banner--strong" role="status">
+  <svg class="d-icon" aria-hidden="true"><use href="#i-download"/></svg>
+  <div class="d-banner__text"><span class="d-banner__title">Version 3.5 disponible</span><span>Notes de version et installation en un clic.</span></div>
+  <div class="d-banner__actions"><button class="d-btn d-btn--ghost d-btn--sm" type="button">Plus tard</button><button class="d-btn d-btn--sm" type="button">Mettre à jour</button></div>
+</div>
+<div class="d-banner" role="status"><svg class="d-icon" aria-hidden="true"><use href="#i-offline"/></svg><div class="d-banner__text"><span class="d-banner__title">Hors-ligne</span><span class="d-muted">Tout fonctionne, la synchronisation reprendra seule.</span></div></div>
+<div class="d-banner d-banner--danger" role="alert"><svg class="d-icon" aria-hidden="true"><use href="#i-alert"/></svg><div class="d-banner__text"><span class="d-banner__title">Espace de stockage presque plein</span><span>L’enregistrement s’arrêtera dans 8 minutes.</span></div></div>
+<div class="d-snackbar" role="status"><span>Événement supprimé</span><button class="d-btn" type="button">Annuler</button></div>
+<progress class="d-progress" max="100" value="61.8" aria-label="Téléchargement de la mise à jour">61,8 %</progress></div><div class="code"><pre><code>&lt;div class=&quot;d-banner d-banner--strong&quot; role=&quot;status&quot;&gt;
+  &lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-download&quot;/&gt;&lt;/svg&gt;
+  &lt;div class=&quot;d-banner__text&quot;&gt;&lt;span class=&quot;d-banner__title&quot;&gt;Version 3.5 disponible&lt;/span&gt;&lt;span&gt;Notes de version et installation en un clic.&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;d-banner__actions&quot;&gt;&lt;button class=&quot;d-btn d-btn--ghost d-btn--sm&quot; type=&quot;button&quot;&gt;Plus tard&lt;/button&gt;&lt;button class=&quot;d-btn d-btn--sm&quot; type=&quot;button&quot;&gt;Mettre à jour&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;d-banner&quot; role=&quot;status&quot;&gt;&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-offline&quot;/&gt;&lt;/svg&gt;&lt;div class=&quot;d-banner__text&quot;&gt;&lt;span class=&quot;d-banner__title&quot;&gt;Hors-ligne&lt;/span&gt;&lt;span class=&quot;d-muted&quot;&gt;Tout fonctionne, la synchronisation reprendra seule.&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;d-banner d-banner--danger&quot; role=&quot;alert&quot;&gt;&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-alert&quot;/&gt;&lt;/svg&gt;&lt;div class=&quot;d-banner__text&quot;&gt;&lt;span class=&quot;d-banner__title&quot;&gt;Espace de stockage presque plein&lt;/span&gt;&lt;span&gt;L’enregistrement s’arrêtera dans 8 minutes.&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;d-snackbar&quot; role=&quot;status&quot;&gt;&lt;span&gt;Événement supprimé&lt;/span&gt;&lt;button class=&quot;d-btn&quot; type=&quot;button&quot;&gt;Annuler&lt;/button&gt;&lt;/div&gt;
+&lt;progress class=&quot;d-progress&quot; max=&quot;100&quot; value=&quot;61.8&quot; aria-label=&quot;Téléchargement de la mise à jour&quot;&gt;61,8 %&lt;/progress&gt;</code></pre></div></div>
+  <div class="callout"><svg class="d-icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Accessibilité.</strong> <code>role="status"</code> pour une information, <code>role="alert"</code> uniquement pour une urgence. Le danger a une icône et un texte, jamais la couleur seule. La barre de progression a un nom accessible.</p></div>
+</section>
+<section class="section" aria-labelledby="dialogues">
+  <h2 id="dialogues">Dialogues et feuilles <span class="d-tag d-tag--strong">Stable</span></h2>
+  <p class="prose">Élément natif <code>&lt;dialog&gt;</code> : focus piégé, Échap pour fermer, fond assombri. Feuille du bas sur mobile pour les choix multiples.</p>
+  <div class="example"><div class="example__stage "><button class="d-btn d-btn--danger" type="button" data-open-dialog="dlg-demo">Supprimer l’événement…</button>
+<button class="d-btn d-btn--secondary" type="button" data-open-dialog="sheet-demo">Ouvrir une feuille</button>
+<dialog class="d-dialog" id="dlg-demo" aria-labelledby="dlg-t" aria-describedby="dlg-d">
+  <h2 class="d-dialog__title" id="dlg-t">Supprimer « Réunion d’équipe » ?</h2>
+  <p class="d-dialog__body" id="dlg-d">L’événement sera retiré de tous les jours où il se répète. Cette action est définitive.</p>
+  <div class="d-dialog__actions">
+    <button class="d-btn d-btn--ghost" type="button" data-close>Annuler</button>
+    <button class="d-btn d-btn--danger" type="button" data-close>Supprimer</button>
+  </div>
+</dialog>
+<dialog class="d-dialog d-sheet" id="sheet-demo" aria-labelledby="sheet-t">
+  <h2 class="d-dialog__title" id="sheet-t">Partager</h2>
+  <ul class="d-list"><li><button class="d-list__item" type="button" data-close><svg class="d-icon" aria-hidden="true"><use href="#i-copy"/></svg>Copier le lien</button></li><li><button class="d-list__item" type="button" data-close><svg class="d-icon" aria-hidden="true"><use href="#i-download"/></svg>Exporter en .ics</button></li></ul>
+</dialog></div><div class="code"><pre><code>&lt;button class=&quot;d-btn d-btn--danger&quot; type=&quot;button&quot; data-open-dialog=&quot;dlg-demo&quot;&gt;Supprimer l’événement…&lt;/button&gt;
+&lt;button class=&quot;d-btn d-btn--secondary&quot; type=&quot;button&quot; data-open-dialog=&quot;sheet-demo&quot;&gt;Ouvrir une feuille&lt;/button&gt;
+&lt;dialog class=&quot;d-dialog&quot; id=&quot;dlg-demo&quot; aria-labelledby=&quot;dlg-t&quot; aria-describedby=&quot;dlg-d&quot;&gt;
+  &lt;h2 class=&quot;d-dialog__title&quot; id=&quot;dlg-t&quot;&gt;Supprimer « Réunion d’équipe » ?&lt;/h2&gt;
+  &lt;p class=&quot;d-dialog__body&quot; id=&quot;dlg-d&quot;&gt;L’événement sera retiré de tous les jours où il se répète. Cette action est définitive.&lt;/p&gt;
+  &lt;div class=&quot;d-dialog__actions&quot;&gt;
+    &lt;button class=&quot;d-btn d-btn--ghost&quot; type=&quot;button&quot; data-close&gt;Annuler&lt;/button&gt;
+    &lt;button class=&quot;d-btn d-btn--danger&quot; type=&quot;button&quot; data-close&gt;Supprimer&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;
+&lt;dialog class=&quot;d-dialog d-sheet&quot; id=&quot;sheet-demo&quot; aria-labelledby=&quot;sheet-t&quot;&gt;
+  &lt;h2 class=&quot;d-dialog__title&quot; id=&quot;sheet-t&quot;&gt;Partager&lt;/h2&gt;
+  &lt;ul class=&quot;d-list&quot;&gt;&lt;li&gt;&lt;button class=&quot;d-list__item&quot; type=&quot;button&quot; data-close&gt;&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-copy&quot;/&gt;&lt;/svg&gt;Copier le lien&lt;/button&gt;&lt;/li&gt;&lt;li&gt;&lt;button class=&quot;d-list__item&quot; type=&quot;button&quot; data-close&gt;&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-download&quot;/&gt;&lt;/svg&gt;Exporter en .ics&lt;/button&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;/dialog&gt;</code></pre></div></div>
+  <div class="callout"><svg class="d-icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Accessibilité.</strong> Le titre est relié par <code>aria-labelledby</code>. Le bouton destructif est à droite, le focus initial va sur l’action la moins dangereuse. Le libellé répète le verbe (« Supprimer »), jamais « OK ».</p></div>
+</section>
+<section class="section" aria-labelledby="navigation">
+  <h2 id="navigation">Navigation <span class="d-tag d-tag--strong">Stable</span></h2>
+  <p class="prose">Barre du haut avec le titre de marque sur l’accueil, barre du bas de 3 à 5 destinations sur mobile, onglets pour les vues d’un même contenu, menu latéral de 233 sur ordinateur.</p>
+  <div class="example"><div class="example__stage example__stage--col example__stage--subtle"><div class="d-stack">
+<header class="d-topbar"><p class="d-topbar__title d-brand">Kalendar</p><div class="d-topbar__actions"><button class="d-btn d-btn--ghost d-btn--icon" type="button" aria-label="Rechercher"><svg class="d-icon" aria-hidden="true"><use href="#i-search"/></svg></button><button class="d-btn d-btn--ghost d-btn--icon" type="button" aria-label="Réglages"><svg class="d-icon" aria-hidden="true"><use href="#i-settings"/></svg></button></div></header>
+<div class="d-tabs" role="tablist" aria-label="Vue"><button role="tab" type="button" id="tb1" aria-selected="true" aria-controls="tp1">Jour</button><button role="tab" type="button" id="tb2" aria-selected="false" aria-controls="tp2" tabindex="-1">Semaine</button><button role="tab" type="button" id="tb3" aria-selected="false" aria-controls="tp3" tabindex="-1">Mois</button></div>
+<div id="tp1" role="tabpanel" aria-labelledby="tb1" class="d-muted">Vue jour</div><div id="tp2" role="tabpanel" aria-labelledby="tb2" class="d-muted" hidden>Vue semaine</div><div id="tp3" role="tabpanel" aria-labelledby="tb3" class="d-muted" hidden>Vue mois</div>
+<nav class="d-navbar" aria-label="Principale">
+  <a href="#navigation" aria-current="page"><span class="d-navbar__icon"><svg class="d-icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>Agenda</a>
+  <a href="#navigation"><span class="d-navbar__icon"><svg class="d-icon" aria-hidden="true"><use href="#i-search"/></svg></span>Chercher</a>
+  <a href="#navigation"><span class="d-navbar__icon"><svg class="d-icon" aria-hidden="true"><use href="#i-settings"/></svg></span>Réglages</a>
+</nav>
+</div></div><div class="code"><pre><code>&lt;div class=&quot;d-stack&quot;&gt;
+&lt;header class=&quot;d-topbar&quot;&gt;&lt;p class=&quot;d-topbar__title d-brand&quot;&gt;Kalendar&lt;/p&gt;&lt;div class=&quot;d-topbar__actions&quot;&gt;&lt;button class=&quot;d-btn d-btn--ghost d-btn--icon&quot; type=&quot;button&quot; aria-label=&quot;Rechercher&quot;&gt;&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-search&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button class=&quot;d-btn d-btn--ghost d-btn--icon&quot; type=&quot;button&quot; aria-label=&quot;Réglages&quot;&gt;&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-settings&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;div class=&quot;d-tabs&quot; role=&quot;tablist&quot; aria-label=&quot;Vue&quot;&gt;&lt;button role=&quot;tab&quot; type=&quot;button&quot; id=&quot;tb1&quot; aria-selected=&quot;true&quot; aria-controls=&quot;tp1&quot;&gt;Jour&lt;/button&gt;&lt;button role=&quot;tab&quot; type=&quot;button&quot; id=&quot;tb2&quot; aria-selected=&quot;false&quot; aria-controls=&quot;tp2&quot; tabindex=&quot;-1&quot;&gt;Semaine&lt;/button&gt;&lt;button role=&quot;tab&quot; type=&quot;button&quot; id=&quot;tb3&quot; aria-selected=&quot;false&quot; aria-controls=&quot;tp3&quot; tabindex=&quot;-1&quot;&gt;Mois&lt;/button&gt;&lt;/div&gt;
+&lt;div id=&quot;tp1&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tb1&quot; class=&quot;d-muted&quot;&gt;Vue jour&lt;/div&gt;&lt;div id=&quot;tp2&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tb2&quot; class=&quot;d-muted&quot; hidden&gt;Vue semaine&lt;/div&gt;&lt;div id=&quot;tp3&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tb3&quot; class=&quot;d-muted&quot; hidden&gt;Vue mois&lt;/div&gt;
+&lt;nav class=&quot;d-navbar&quot; aria-label=&quot;Principale&quot;&gt;
+  &lt;a href=&quot;#navigation&quot; aria-current=&quot;page&quot;&gt;&lt;span class=&quot;d-navbar__icon&quot;&gt;&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-calendar&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;Agenda&lt;/a&gt;
+  &lt;a href=&quot;#navigation&quot;&gt;&lt;span class=&quot;d-navbar__icon&quot;&gt;&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-search&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;Chercher&lt;/a&gt;
+  &lt;a href=&quot;#navigation&quot;&gt;&lt;span class=&quot;d-navbar__icon&quot;&gt;&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-settings&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;Réglages&lt;/a&gt;
+&lt;/nav&gt;
+&lt;/div&gt;</code></pre></div></div>
+  <div class="callout"><svg class="d-icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Accessibilité.</strong> La barre du bas est un <code>&lt;nav aria-label&gt;</code> avec <code>aria-current="page"</code> sur la destination active. Les onglets suivent le motif ARIA (flèches gauche / droite). Un lien « Aller au contenu » est le premier élément focusable.</p></div>
+</section>
+<section class="section" aria-labelledby="enregistrer">
+  <h2 id="enregistrer">Bouton d’enregistrement <span class="d-tag d-tag--strong">Stable</span></h2>
+  <p class="prose">L’action principale des apps d’enregistrement : 89 de diamètre, point rouge de 55 qui devient un carré pendant l’enregistrement.</p>
+  <div class="example"><div class="example__stage "><button class="d-fab" type="button" aria-pressed="false" aria-label="Enregistrer"><span class="d-fab__dot"></span></button>
+<span class="d-tag d-tag--danger"><span class="d-live-dot"></span>00:13:21</span></div><p class="example__caption">Cliquer pour basculer l’état. La forme change (rond → carré), pas seulement la couleur.</p><div class="code"><pre><code>&lt;button class=&quot;d-fab&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Enregistrer&quot;&gt;&lt;span class=&quot;d-fab__dot&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;span class=&quot;d-tag d-tag--danger&quot;&gt;&lt;span class=&quot;d-live-dot&quot;&gt;&lt;/span&gt;00:13:21&lt;/span&gt;</code></pre></div></div>
+  <div class="callout"><svg class="d-icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Accessibilité.</strong> Bouton à bascule avec <code>aria-pressed</code> ; le libellé reste « Enregistrer » et l’état est annoncé « activé ». Le temps écoulé est visible en texte.</p></div>
+</section>
+<section class="section" aria-labelledby="vide">
+  <h2 id="vide">État vide <span class="d-tag d-tag--strong">Stable</span></h2>
+  <p class="prose">Un écran vide explique ce qui apparaîtra ici et propose la première action.</p>
+  <div class="example"><div class="example__stage example__stage--col"><div class="d-empty"><svg class="d-icon" aria-hidden="true"><use href="#i-calendar"/></svg><p class="t-heading">Aucun événement aujourd’hui</p><p>Les événements créés ou importés apparaîtront ici.</p><button class="d-btn" type="button"><svg class="d-icon" aria-hidden="true"><use href="#i-plus"/></svg>Nouvel événement</button></div></div><div class="code"><pre><code>&lt;div class=&quot;d-empty&quot;&gt;&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-calendar&quot;/&gt;&lt;/svg&gt;&lt;p class=&quot;t-heading&quot;&gt;Aucun événement aujourd’hui&lt;/p&gt;&lt;p&gt;Les événements créés ou importés apparaîtront ici.&lt;/p&gt;&lt;button class=&quot;d-btn&quot; type=&quot;button&quot;&gt;&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-plus&quot;/&gt;&lt;/svg&gt;Nouvel événement&lt;/button&gt;&lt;/div&gt;</code></pre></div></div>
+  <div class="callout"><svg class="d-icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Accessibilité.</strong> Le texte de l’état vide est un vrai contenu lisible, pas une image.</p></div>
+</section>
+</main>
+<!-- @footer -->
+<nav class="site-pager" aria-label="Pages précédente et suivante">
+  <a class="d-card" href="marque.html"><span class="d-card__meta">Précédent</span><span class="site-pager__t">Marque et icônes d’app</span></a>
+  <a class="d-card site-pager__next" href="apercu.html"><span class="d-card__meta">Suivant</span><span class="site-pager__t">Aperçu multi-plateforme</span></a>
+</nav>
+<footer class="site-footer">
+  <p><span class="d-brand">Dominium</span> Design System v2.0.0. Code MIT, polices SIL OFL 1.1.</p>
+  <p class="d-muted">Aucun cookie, aucun traceur, aucune requête tierce. Cette page fonctionne hors-ligne.</p>
+</footer>
+<!-- /@footer -->
+</div>
+</div>
+</body>
+</html>

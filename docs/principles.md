@@ -3,9 +3,9 @@
 ## 1. Pure black and white
 
 - The palette is a grey ramp from `#FFFFFF` to `#000000` with **zero hue**. No blue, no brand color.
-- The only color is **red `#EF4444`**, reserved for danger, destructive actions and "recording / live" states.
-- Light mode: background `#FAFAFA`, cards `#FFFFFF`, text `#0D0D0D`, muted `#737373`, borders `#E5E5E5`.
-- Dark mode: background `#0A0A0A`, cards `#141414`, text `#F5F5F5`, muted `#A3A3A3`, borders `#2E2E2E`, input borders `#404040`.
+- The only color is **red**, reserved for danger, destructive actions and "recording / live" states: `#EF4444` for the recording dot, `#DC2626` for destructive buttons (white text 4.8:1), `#B91C1C` for danger text in light mode, `#F87171` in dark mode.
+- Light mode: background `#FAFAFA`, cards `#FFFFFF`, text `#0D0D0D`, muted `#6B6B6B`, borders `#E5E5E5`, control borders `#858585`.
+- Dark mode: background `#0A0A0A`, cards `#141414`, text `#F5F5F5`, muted `#A3A3A3`, borders `#2E2E2E`, control borders `#757575`.
 - Primary buttons invert: black on light, near-white on dark.
 - Do not tint greys with a hue, and do not use Material dynamic color (turn it off, see `dynamicColor = false` in `tokens/android/Theme.kt`).
 
@@ -17,11 +17,13 @@ Everything derives from phi. Consecutive Fibonacci numbers have a ratio that ten
 
 | Thing | Rule |
 |---|---|
-| Spacing | Fibonacci: **3 5 8 13 21 34 55 89 144 233** (377 for rare big gaps). Tokens `--d-space-1..20`, `dp`/`px` 1:1 |
+| Spacing | Fibonacci: **3 5 8 13 21 34 55 89 144 233** (377 for rare big gaps). Tokens `--d-f3 … --d-f377` (v1 `--d-space-1..20` kept), `dp`/`px` 1:1 |
 | Radii | **5** (small), **13** (buttons, fields), **21** (cards), **34** (large blocks), `9999` for pills |
 | Type scale | `1rem x phi^(n/4)`: n=-4 0.618, -2 0.786, -1 0.887, 0 1, 1 1.128, 2 1.272, 3 1.435, 4 1.618, 6 2.058, 8 2.618, 12 4.236. Every 4 steps the size multiplies by phi |
 | Line height | **1.618** for running text, tightening as titles grow (1.272, 1.15, 1.05) |
-| Layout columns | **1 : phi** (`--d-columns-golden: 1fr 1.618fr`), side menu 233 px |
+| Layout columns | **1 : phi** (`--d-columns-golden: 1fr 1.618fr`), side menu 233 px, text measure 610 px |
+| Breakpoints | **610** (medium) and **987** (expanded, side menu appears), content max 1597 |
+| Motion | **89 / 144 / 233 / 377 ms** |
 | Size pairs | Pair a size with the next Fibonacci for its container: icon **34** in a touch target **55**; main button **89** with its glyph **55**; 21 text inside a 34 row |
 
 Typical roles: hero 2.618rem (phi squared), section title 1.618rem (phi), card title 1.272rem, body 0.887rem, caption 0.786rem. On Android: 13 / 16 / 21 / 34 sp for text.
@@ -41,13 +43,13 @@ Follow the system by default, with an explicit light / dark / system choice in s
 
 ## 5. Motion
 
-Short and quiet: 100-300 ms, `cubic-bezier(0.4, 0, 0.2, 1)`. Respect `prefers-reduced-motion` (tokens.css already collapses durations to ~0). On Android honor the "remove animations" setting.
+Short and quiet, Fibonacci durations: 89 / 144 / 233 / 377 ms, `cubic-bezier(0.4, 0, 0.2, 1)`, no bounce. Respect `prefers-reduced-motion` (`css/base.css` collapses durations to ~0). On Android honor the "remove animations" setting.
 
 ## 6. Checklist before shipping a screen
 
 - [ ] No hard-coded color, size or radius: tokens only (`--d-*`, `DominiumColors`, `Dimens`, theme shapes).
 - [ ] Reviewed in **light and dark**.
-- [ ] Contrast at least 4.5:1 for text (muted `#737373` on `#FAFAFA` passes; do not go lighter for text).
+- [ ] Contrast at least 4.5:1 for text and 3:1 for control borders (`npm run check` verifies every token pair).
 - [ ] Red used only for danger or recording.
 - [ ] Only the brand title uses UnifrakturCook.
 - [ ] Spacing and radii are Fibonacci numbers.

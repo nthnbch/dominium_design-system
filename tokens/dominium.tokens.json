@@ -1,0 +1,224 @@
+{
+  "$description": "Dominium design tokens, single source of truth (W3C Design Tokens Community Group format). Edit this file, then run `npm run tokens`. Every other token file is generated.",
+  "$extensions": { "ch.dominium": { "version": "2.0.0" } },
+
+  "primitive": {
+    "color": {
+      "$type": "color",
+      "neutral": {
+        "0":    { "$value": "#FFFFFF" },
+        "50":   { "$value": "#FAFAFA" },
+        "100":  { "$value": "#F4F4F4" },
+        "200":  { "$value": "#E5E5E5" },
+        "300":  { "$value": "#D4D4D4" },
+        "400":  { "$value": "#A3A3A3" },
+        "500":  { "$value": "#737373" },
+        "600":  { "$value": "#525252" },
+        "650":  { "$value": "#404040" },
+        "700":  { "$value": "#2E2E2E" },
+        "800":  { "$value": "#1A1A1A" },
+        "850":  { "$value": "#141414" },
+        "900":  { "$value": "#0D0D0D" },
+        "950":  { "$value": "#0A0A0A" },
+        "1000": { "$value": "#000000" }
+      },
+      "red": {
+        "100": { "$value": "#FEE2E2" },
+        "400": { "$value": "#F87171" },
+        "500": { "$value": "#EF4444", "$description": "The signal red: recording dot, live state. Never as text on light backgrounds." },
+        "600": { "$value": "#DC2626" },
+        "700": { "$value": "#B91C1C" },
+        "900": { "$value": "#7F1D1D" }
+      }
+    },
+    "phi": { "$type": "number", "$value": 1.618033988749895, "$description": "The golden ratio, (1 + √5) / 2." },
+    "fib": {
+      "$type": "dimension",
+      "$description": "Fibonacci sequence, the only spacing and sizing values allowed.",
+      "1":   { "$value": "1px" },
+      "2":   { "$value": "2px" },
+      "3":   { "$value": "3px" },
+      "5":   { "$value": "5px" },
+      "8":   { "$value": "8px" },
+      "13":  { "$value": "13px" },
+      "21":  { "$value": "21px" },
+      "34":  { "$value": "34px" },
+      "55":  { "$value": "55px" },
+      "89":  { "$value": "89px" },
+      "144": { "$value": "144px" },
+      "233": { "$value": "233px" },
+      "377": { "$value": "377px" },
+      "610": { "$value": "610px" },
+      "987": { "$value": "987px" },
+      "1597": { "$value": "1597px" }
+    }
+  },
+
+  "color": {
+    "$type": "color",
+    "$description": "Semantic colours. Use these in apps, never primitives. Each has a light and a dark value (dark in $extensions).",
+    "bg":            { "$value": "{primitive.color.neutral.50}",  "$extensions": { "dark": "{primitive.color.neutral.950}" }, "$description": "Page / window background." },
+    "surface":       { "$value": "{primitive.color.neutral.0}",   "$extensions": { "dark": "{primitive.color.neutral.850}" }, "$description": "Cards, sheets, dialogs." },
+    "surface-subtle":{ "$value": "{primitive.color.neutral.100}", "$extensions": { "dark": "{primitive.color.neutral.800}" }, "$description": "Wells, hovered rows, code blocks, chips." },
+    "fg":            { "$value": "{primitive.color.neutral.900}", "$extensions": { "dark": "#F5F5F5" }, "$description": "Primary text and icons." },
+    "fg-muted":      { "$value": "#6B6B6B",                       "$extensions": { "dark": "{primitive.color.neutral.400}" }, "$description": "Secondary text. ≥ 4.5:1 on bg, surface and surface-subtle." },
+    "border":        { "$value": "{primitive.color.neutral.200}", "$extensions": { "dark": "{primitive.color.neutral.700}" }, "$description": "Decorative dividers and card outlines." },
+    "border-strong": { "$value": "#858585",                       "$extensions": { "dark": "#757575" }, "$description": "Borders that identify a control (inputs, checkboxes). ≥ 3:1 (WCAG 1.4.11)." },
+    "primary":       { "$value": "{primitive.color.neutral.950}", "$extensions": { "dark": "#F5F5F5" }, "$description": "Primary button fill: it inverts with the theme." },
+    "on-primary":    { "$value": "{primitive.color.neutral.0}",   "$extensions": { "dark": "{primitive.color.neutral.950}" } },
+    "danger":        { "$value": "{primitive.color.red.700}",     "$extensions": { "dark": "{primitive.color.red.400}" }, "$description": "Danger text and icons." },
+    "danger-fill":   { "$value": "{primitive.color.red.600}",     "$extensions": { "dark": "{primitive.color.red.500}" }, "$description": "Destructive button fill." },
+    "on-danger":     { "$value": "{primitive.color.neutral.0}",   "$extensions": { "dark": "{primitive.color.neutral.950}" } },
+    "danger-subtle": { "$value": "{primitive.color.red.100}",     "$extensions": { "dark": "#2A1212" }, "$description": "Error banner background." },
+    "signal":        { "$value": "{primitive.color.red.500}",     "$extensions": { "dark": "{primitive.color.red.500}" }, "$description": "Recording / live dot. Non-text only." },
+    "focus":         { "$value": "{primitive.color.neutral.950}", "$extensions": { "dark": "#F5F5F5" }, "$description": "Focus ring." },
+    "scrim":         { "$value": "rgba(0, 0, 0, 0.55)",           "$extensions": { "dark": "rgba(0, 0, 0, 0.72)" }, "$description": "Behind dialogs and sheets." }
+  },
+
+  "space": {
+    "$type": "dimension",
+    "$description": "Spacing, named by its value. 3 5 8 13 21 34 55 89 144 233 377.",
+    "3":   { "$value": "{primitive.fib.3}" },
+    "5":   { "$value": "{primitive.fib.5}" },
+    "8":   { "$value": "{primitive.fib.8}" },
+    "13":  { "$value": "{primitive.fib.13}" },
+    "21":  { "$value": "{primitive.fib.21}" },
+    "34":  { "$value": "{primitive.fib.34}" },
+    "55":  { "$value": "{primitive.fib.55}" },
+    "89":  { "$value": "{primitive.fib.89}" },
+    "144": { "$value": "{primitive.fib.144}" },
+    "233": { "$value": "{primitive.fib.233}" },
+    "377": { "$value": "{primitive.fib.377}" }
+  },
+
+  "radius": {
+    "$type": "dimension",
+    "tag":     { "$value": "{primitive.fib.5}",  "$description": "Tags, badges, small swatches." },
+    "control": { "$value": "{primitive.fib.13}", "$description": "Buttons, fields, list items." },
+    "card":    { "$value": "{primitive.fib.21}", "$description": "Cards, dialogs." },
+    "sheet":   { "$value": "{primitive.fib.34}", "$description": "Bottom sheets, hero blocks." },
+    "pill":    { "$value": "9999px",             "$description": "Chips, switches, segmented controls." }
+  },
+
+  "size": {
+    "$type": "dimension",
+    "icon":        { "$value": "{primitive.fib.21}", "$description": "Inline icon." },
+    "icon-lg":     { "$value": "{primitive.fib.34}", "$description": "Toolbar / navigation icon." },
+    "control-sm":  { "$value": "{primitive.fib.34}", "$description": "Compact control, desktop only (pointer: fine)." },
+    "control":     { "$value": "{primitive.fib.55}", "$description": "Default control height and touch target (≥ 48)." },
+    "control-xl":  { "$value": "{primitive.fib.89}", "$description": "Main action (record button)." },
+    "sidebar":     { "$value": "{primitive.fib.233}" },
+    "measure":     { "$value": "{primitive.fib.610}", "$description": "Max width of running text (~65 characters)." },
+    "container":   { "$value": "{primitive.fib.1597}" }
+  },
+
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Fibonacci breakpoints, aligned with Android window classes (compact < 600, medium < 840, expanded).",
+    "medium":   { "$value": "{primitive.fib.610}" },
+    "expanded": { "$value": "{primitive.fib.987}" },
+    "wide":     { "$value": "{primitive.fib.1597}" }
+  },
+
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "display": { "$value": ["UnifrakturCook", "UnifrakturMaguntia", "serif"], "$description": "Brand title and app-icon monogram only." },
+      "sans":    { "$value": ["Inter", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"] },
+      "mono":    { "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"] }
+    },
+    "step": {
+      "$type": "dimension",
+      "$description": "Golden type scale: 1rem × φ^(n/4). Every 4 steps multiply by φ.",
+      "-4": { "$value": "0.618rem" },
+      "-2": { "$value": "0.786rem" },
+      "-1": { "$value": "0.887rem" },
+      "0":  { "$value": "1rem" },
+      "1":  { "$value": "1.128rem" },
+      "2":  { "$value": "1.272rem" },
+      "3":  { "$value": "1.435rem" },
+      "4":  { "$value": "1.618rem" },
+      "6":  { "$value": "2.058rem" },
+      "8":  { "$value": "2.618rem" },
+      "10": { "$value": "3.330rem" },
+      "12": { "$value": "4.236rem" }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": { "$value": 400 },
+      "medium": { "$value": 500 },
+      "semibold": { "$value": 600 },
+      "bold": { "$value": 700 },
+      "extrabold": { "$value": 800 }
+    },
+    "leading": {
+      "$type": "number",
+      "body": { "$value": 1.618, "$description": "φ, running text." },
+      "snug": { "$value": 1.272, "$description": "√φ, UI labels and small titles." },
+      "title": { "$value": 1.15 },
+      "display": { "$value": 1.05 }
+    }
+  },
+
+  "typography": {
+    "$type": "typography",
+    "$description": "Text roles. Android sp values in $extensions.",
+    "display": { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.step.12}", "fontWeight": 800, "lineHeight": 1.05, "letterSpacing": "-0.03em" }, "$extensions": { "sp": 55 } },
+    "hero":    { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.step.8}",  "fontWeight": 800, "lineHeight": 1.15, "letterSpacing": "-0.02em" }, "$extensions": { "sp": 34 } },
+    "title":   { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.step.4}",  "fontWeight": 800, "lineHeight": 1.15, "letterSpacing": "-0.01em" }, "$extensions": { "sp": 26 } },
+    "heading": { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.step.2}",  "fontWeight": 700, "lineHeight": 1.272, "letterSpacing": "0" }, "$extensions": { "sp": 21 } },
+    "lead":    { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.step.1}",  "fontWeight": 400, "lineHeight": 1.618, "letterSpacing": "0" }, "$extensions": { "sp": 18 } },
+    "body":    { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.step.0}",  "fontWeight": 400, "lineHeight": 1.618, "letterSpacing": "0" }, "$extensions": { "sp": 16 } },
+    "body-sm": { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.step.-1}", "fontWeight": 400, "lineHeight": 1.618, "letterSpacing": "0" }, "$extensions": { "sp": 14 } },
+    "label":   { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.step.-1}", "fontWeight": 600, "lineHeight": 1.272, "letterSpacing": "0" }, "$extensions": { "sp": 14 } },
+    "caption": { "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.step.-2}", "fontWeight": 600, "lineHeight": 1.272, "letterSpacing": "0.02em" }, "$extensions": { "sp": 13 } },
+    "overline":{ "$value": { "fontFamily": "{font.family.sans}", "fontSize": "{font.step.-2}", "fontWeight": 700, "lineHeight": 1.272, "letterSpacing": "0.08em" }, "$extensions": { "sp": 13 } },
+    "brand":   { "$value": { "fontFamily": "{font.family.display}", "fontSize": "{font.step.6}", "fontWeight": 700, "lineHeight": 1.05, "letterSpacing": "0" }, "$extensions": { "sp": 34 } }
+  },
+
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Few, soft, Fibonacci offsets. Dark mode relies on surface steps, shadows only deepen.",
+    "1": { "$value": "0 1px 2px rgba(0, 0, 0, 0.06)",  "$extensions": { "dark": "0 1px 2px rgba(0, 0, 0, 0.5)" } },
+    "2": { "$value": "0 3px 8px rgba(0, 0, 0, 0.08)",  "$extensions": { "dark": "0 3px 8px rgba(0, 0, 0, 0.55)" } },
+    "3": { "$value": "0 8px 21px rgba(0, 0, 0, 0.10)", "$extensions": { "dark": "0 8px 21px rgba(0, 0, 0, 0.6)" } },
+    "4": { "$value": "0 13px 34px rgba(0, 0, 0, 0.14)","$extensions": { "dark": "0 13px 34px rgba(0, 0, 0, 0.7)" } }
+  },
+
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "$description": "Fibonacci milliseconds.",
+      "instant": { "$value": "0ms" },
+      "quick":   { "$value": "89ms",  "$description": "Hover, press feedback." },
+      "fast":    { "$value": "144ms", "$description": "Small state changes (switch, checkbox)." },
+      "normal":  { "$value": "233ms", "$description": "Default: menus, banners." },
+      "slow":    { "$value": "377ms", "$description": "Sheets, dialogs, page transitions." }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard":   { "$value": [0.4, 0, 0.2, 1] },
+      "enter":      { "$value": [0, 0, 0.2, 1] },
+      "exit":       { "$value": [0.4, 0, 1, 1] }
+    }
+  },
+
+  "z": {
+    "$type": "number",
+    "base": { "$value": 0 },
+    "raised": { "$value": 10 },
+    "sticky": { "$value": 200 },
+    "overlay": { "$value": 400 },
+    "modal": { "$value": 500 },
+    "toast": { "$value": 600 },
+    "tooltip": { "$value": 700 }
+  },
+
+  "icon": {
+    "$description": "App-icon monogram rules (see brand/README.md).",
+    "glyph-ratio":          { "$type": "number", "$value": 0.618, "$description": "Glyph bounding box = 1/φ of the visible tile." },
+    "adaptive-glyph-ratio": { "$type": "number", "$value": 0.412, "$description": "Same glyph on a 108 dp adaptive layer (72 dp visible × 0.618 / 108)." },
+    "ink":   { "$type": "color", "$value": "#000000" },
+    "paper": { "$type": "color", "$value": "#FFFFFF" }
+  }
+}

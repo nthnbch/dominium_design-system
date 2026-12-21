@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Gouvernance · Dominium Design System</title>
+<meta name="description" content="Versions sémantiques, cycle de vie des composants, processus de contribution, définition de « terminé » et journal des modifications Dominium.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAFA">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0A">
+<meta property="og:title" content="Gouvernance · Dominium Design System">
+<meta property="og:description" content="Versions sémantiques, cycle de vie des composants, processus de contribution, définition de « terminé » et journal des modifications Dominium.">
+<meta property="og:image" content="assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/dominium.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+<script src="assets/site.js" defer></script>
+
+<!-- /@head --></head>
+<body>
+<!-- @sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0" class="d-sr-only">
+<!-- Dominium UI icons. 24 × 24 grid, 2 px padding, stroke φ (1.618), round caps and joins, no fill. Use with class="d-icon". -->
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h5v-6h4v6h5V9"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h3M11 12h9M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 12.5a10 10 0 0 1 4-2.3M19 12.5a10 10 0 0 0-2.4-1.7M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5M12 20h.01"/></symbol>
+<symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+<symbol id="i-spiral" viewBox="0 0 24 24"><path d="M12.5 12.5a1.5 1.5 0 0 1-1.5-1.5 2.5 2.5 0 0 1 2.5-2.5 4 4 0 0 1 4 4 6.5 6.5 0 0 1-6.5 6.5A10 10 0 0 1 1 9"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+</svg>
+<!-- /@sprite -->
+<!-- @header -->
+<a class="d-skip-link" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <button class="d-btn d-btn--ghost d-btn--icon site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>
+    <svg class="d-icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="d-sr-only">Menu</span>
+  </button>
+  <a class="site-logo" href="index.html" aria-label="Dominium Design System, accueil">
+    <span class="d-brand" aria-hidden="true">Dominium</span>
+    <span class="site-logo__ds" aria-hidden="true">Design System</span>
+  </a>
+  <span class="d-tag site-version">v2.0.0</span>
+  <div class="site-theme d-segmented" role="radiogroup" aria-label="Thème">
+    <label><input type="radio" name="site-theme" value="system" checked><span><svg class="d-icon" aria-hidden="true"><use href="#i-monitor"/></svg><span class="d-sr-only">Système</span></span></label>
+    <label><input type="radio" name="site-theme" value="light"><span><svg class="d-icon" aria-hidden="true"><use href="#i-sun"/></svg><span class="d-sr-only">Clair</span></span></label>
+    <label><input type="radio" name="site-theme" value="dark"><span><svg class="d-icon" aria-hidden="true"><use href="#i-moon"/></svg><span class="d-sr-only">Sombre</span></span></label>
+  </div>
+</header>
+<!-- /@header -->
+<div class="site-layout">
+<!-- @nav -->
+<nav class="site-nav" id="site-nav" aria-label="Sections">
+  <p class="site-nav__group">Démarrer</p>
+  <ul>
+    <li><a href="index.html">Vue d’ensemble</a></li>
+    <li><a href="principes.html">Principes clefs</a></li>
+    <li><a href="ressources.html">Ressources</a></li>
+  </ul>
+  <p class="site-nav__group">Fondations</p>
+  <ul>
+    <li><a href="couleurs.html">Couleurs</a></li>
+    <li><a href="typographie.html">Typographie</a></li>
+    <li><a href="proportions.html">Nombre d’or</a></li>
+    <li><a href="iconographie.html">Iconographie</a></li>
+  </ul>
+  <p class="site-nav__group">Marque</p>
+  <ul>
+    <li><a href="marque.html">Marque et icônes d’app</a></li>
+  </ul>
+  <p class="site-nav__group">Composants</p>
+  <ul>
+    <li><a href="composants.html">Composants</a></li>
+    <li><a href="apercu.html">Aperçu multi-plateforme</a></li>
+  </ul>
+  <p class="site-nav__group">Qualité</p>
+  <ul>
+    <li><a href="accessibilite.html">Accessibilité</a></li>
+    <li><a href="securite.html">Sécurité et vie privée</a></li>
+    <li><a href="contenu.html">Rédaction et langues</a></li>
+  </ul>
+  <p class="site-nav__group">Gouvernance</p>
+  <ul>
+    <li><a href="gouvernance.html" aria-current="page">Gouvernance</a></li>
+  </ul>
+</nav>
+<!-- /@nav -->
+<div class="site-main">
+<main id="main" tabindex="-1">
+<header class="page-head">
+  <p class="overline">Gouvernance</p>
+  <h1>Gouvernance</h1>
+  <p class="lead">Un design system est un produit : il a des versions, un cycle de vie, des règles de contribution et un journal des modifications.</p>
+</header>
+
+<section class="section" aria-labelledby="versions">
+  <h2 id="versions">Versions sémantiques</h2>
+  <div class="d-table-wrap">
+    <table class="d-table">
+      <caption class="d-sr-only">Règles de version</caption>
+      <thead><tr><th scope="col">Version</th><th scope="col">Quand</th><th scope="col">Exemple</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Majeure</strong> · 3.0.0</td><td>Un jeton ou une classe est retiré ou renommé sans alias</td><td>Suppression des alias v1 <code>--d-card-bg</code></td></tr>
+        <tr><td><strong>Mineure</strong> · 2.1.0</td><td>Nouveau jeton, composant ou variante, rétrocompatible</td><td>Ajout de <code>.d-tooltip</code></td></tr>
+        <tr><td><strong>Correctif</strong> · 2.0.1</td><td>Correction sans changement d’API</td><td>Contraste d’un état de survol</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">La version est dans <code>tokens/dominium.tokens.json</code> et <code>package.json</code>. Chaque version a un tag git <code>vX.Y.Z</code> et une entrée dans <code>CHANGELOG.md</code>.</p>
+</section>
+
+<section class="section" aria-labelledby="cycle">
+  <h2 id="cycle">Cycle de vie d’un composant</h2>
+  <div class="grid">
+    <div class="d-card"><span class="d-tag">Proposé</span><p class="d-muted">Une issue décrit le besoin, au moins deux apps concernées, et l’absence de composant existant.</p></div>
+    <div class="d-card"><span class="d-tag">Bêta</span><p class="d-muted">Implémenté en CSS et en Compose, documenté ici, utilisé dans une app. L’API peut encore changer.</p></div>
+    <div class="d-card"><span class="d-tag d-tag--strong">Stable</span><p class="d-muted">Utilisé par deux apps, critères « terminé » remplis. Changements cassants seulement en version majeure.</p></div>
+    <div class="d-card"><span class="d-tag d-tag--danger">Déprécié</span><p class="d-muted">Remplacé ; reste disponible avec un alias pendant une version majeure, puis retiré.</p></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="termine">
+  <h2 id="termine">Définition de « terminé »</h2>
+  <ul class="checklist">
+    <li><svg class="d-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Uniquement des jetons ; aucune valeur en dur.</span></li>
+    <li><svg class="d-icon" aria-hidden="true"><use href="#i-check"/></svg><span>États : repos, survol, focus, pressé, désactivé, erreur, chargement si pertinent.</span></li>
+    <li><svg class="d-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Clair et sombre, 200 % de texte, 320 px de large, mouvement réduit.</span></li>
+    <li><svg class="d-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Clavier, lecteur d’écran, contrastes (<code>npm run check</code> au vert).</span></li>
+    <li><svg class="d-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Exemple vivant, code et note d’accessibilité sur cette documentation ; visible dans l’<a href="apercu.html">aperçu multi-plateforme</a>.</span></li>
+    <li><svg class="d-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Lighthouse 100 conservé sur toutes les pages.</span></li>
+    <li><svg class="d-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Entrée dans le CHANGELOG.</span></li>
+  </ul>
+</section>
+
+<section class="section" aria-labelledby="contribuer">
+  <h2 id="contribuer">Contribuer</h2>
+  <ol class="prose">
+    <li>Ouvrir une issue : le besoin, les apps concernées, une capture.</li>
+    <li>Modifier la source : <code>tokens/dominium.tokens.json</code>, <code>css/*.css</code>, <code>site/*.html</code>. Ne jamais éditer un fichier généré.</li>
+    <li><code>npm run build</code> puis <code>npm run check</code> et <code>npm run dev</code> pour relire.</li>
+    <li>Pull request avec captures clair / sombre ; la CI vérifie contrastes, liens et Lighthouse.</li>
+  </ol>
+</section>
+
+<section class="section" aria-labelledby="journal">
+  <h2 id="journal">Journal des modifications</h2>
+  <article class="d-card">
+    <p class="d-card__meta">v2.0.0 · décembre 2026</p>
+    <h3 class="d-card__title">Professionnalisation du système</h3>
+    <ul class="prose">
+      <li>Source unique au format W3C DTCG, générée en CSS, TypeScript, JSON, Compose, XML Android et SwiftUI.</li>
+      <li>Jetons sémantiques (<code>--d-surface</code>, <code>--d-fg-muted</code>, <code>--d-border-strong</code>, <code>--d-danger-fill</code>…), alias v1 conservés.</li>
+      <li>Contrastes corrigés : texte secondaire <code>#6B6B6B</code>, contours de contrôles ≥ 3 : 1, rouge de bouton <code>#DC2626</code> (le blanc sur <code>#EF4444</code> ne passait pas).</li>
+      <li>Durées d’animation et points de rupture en Fibonacci.</li>
+      <li>Bibliothèque de composants CSS, icônes d’interface, générateur d’icônes d’app UnifrakturCook.</li>
+      <li>Site de documentation, aperçu multi-plateforme, CSP stricte, Lighthouse 100.</li>
+      <li>Retiré : teintes « extended », <code>success</code>/<code>warning</code>, verre teinté slate, espacements Tailwind 4 px (dans <code>tokens/legacy/</code>).</li>
+    </ul>
+  </article>
+</section>
+</main>
+<!-- @footer -->
+<nav class="site-pager" aria-label="Pages précédente et suivante">
+  <a class="d-card" href="contenu.html"><span class="d-card__meta">Précédent</span><span class="site-pager__t">Rédaction et langues</span></a>
+  <span></span>
+</nav>
+<footer class="site-footer">
+  <p><span class="d-brand">Dominium</span> Design System v2.0.0. Code MIT, polices SIL OFL 1.1.</p>
+  <p class="d-muted">Aucun cookie, aucun traceur, aucune requête tierce. Cette page fonctionne hors-ligne.</p>
+</footer>
+<!-- /@footer -->
+</div>
+</div>
+</body>
+</html>

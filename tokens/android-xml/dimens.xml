@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dominium design tokens v2.0.0. GENERATED from tokens/dominium.tokens.json by scripts/build-tokens.mjs: do not edit by hand. -->
+<resources>
+    <dimen name="d_f3">3dp</dimen>
+    <dimen name="d_f5">5dp</dimen>
+    <dimen name="d_f8">8dp</dimen>
+    <dimen name="d_f13">13dp</dimen>
+    <dimen name="d_f21">21dp</dimen>
+    <dimen name="d_f34">34dp</dimen>
+    <dimen name="d_f55">55dp</dimen>
+    <dimen name="d_f89">89dp</dimen>
+    <dimen name="d_f144">144dp</dimen>
+    <dimen name="d_f233">233dp</dimen>
+    <dimen name="d_f377">377dp</dimen>
+    <dimen name="d_radius_tag">5dp</dimen>
+    <dimen name="d_radius_control">13dp</dimen>
+    <dimen name="d_radius_card">21dp</dimen>
+    <dimen name="d_radius_sheet">34dp</dimen>
+    <dimen name="d_size_icon">21dp</dimen>
+    <dimen name="d_size_icon_lg">34dp</dimen>
+    <dimen name="d_size_control_sm">34dp</dimen>
+    <dimen name="d_size_control">55dp</dimen>
+    <dimen name="d_size_control_xl">89dp</dimen>
+    <dimen name="d_size_sidebar">233dp</dimen>
+    <dimen name="d_size_measure">610dp</dimen>
+    <dimen name="d_size_container">1597dp</dimen>
+    <dimen name="d_text_display">55sp</dimen>
+    <dimen name="d_text_hero">34sp</dimen>
+    <dimen name="d_text_title">26sp</dimen>
+    <dimen name="d_text_heading">21sp</dimen>
+    <dimen name="d_text_lead">18sp</dimen>
+    <dimen name="d_text_body">16sp</dimen>
+    <dimen name="d_text_body_sm">14sp</dimen>
+    <dimen name="d_text_label">14sp</dimen>
+    <dimen name="d_text_caption">13sp</dimen>
+    <dimen name="d_text_overline">13sp</dimen>
+    <dimen name="d_text_brand">34sp</dimen>
+</resources>

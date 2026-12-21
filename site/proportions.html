@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Nombre d’or · Dominium Design System</title>
+<meta name="description" content="Le nombre d’or φ dans Dominium : espacements de Fibonacci, rayons, tailles, grille 1 : φ, points de rupture et durées d’animation.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAFA">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0A">
+<meta property="og:title" content="Nombre d’or · Dominium Design System">
+<meta property="og:description" content="Le nombre d’or φ dans Dominium : espacements de Fibonacci, rayons, tailles, grille 1 : φ, points de rupture et durées d’animation.">
+<meta property="og:image" content="assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/dominium.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+<script src="assets/site.js" defer></script>
+
+<!-- /@head --></head>
+<body>
+<!-- @sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0" class="d-sr-only">
+<!-- Dominium UI icons. 24 × 24 grid, 2 px padding, stroke φ (1.618), round caps and joins, no fill. Use with class="d-icon". -->
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h5v-6h4v6h5V9"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h3M11 12h9M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 12.5a10 10 0 0 1 4-2.3M19 12.5a10 10 0 0 0-2.4-1.7M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5M12 20h.01"/></symbol>
+<symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+<symbol id="i-spiral" viewBox="0 0 24 24"><path d="M12.5 12.5a1.5 1.5 0 0 1-1.5-1.5 2.5 2.5 0 0 1 2.5-2.5 4 4 0 0 1 4 4 6.5 6.5 0 0 1-6.5 6.5A10 10 0 0 1 1 9"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+</svg>
+<!-- /@sprite -->
+<!-- @header -->
+<a class="d-skip-link" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <button class="d-btn d-btn--ghost d-btn--icon site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>
+    <svg class="d-icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="d-sr-only">Menu</span>
+  </button>
+  <a class="site-logo" href="index.html" aria-label="Dominium Design System, accueil">
+    <span class="d-brand" aria-hidden="true">Dominium</span>
+    <span class="site-logo__ds" aria-hidden="true">Design System</span>
+  </a>
+  <span class="d-tag site-version">v2.0.0</span>
+  <div class="site-theme d-segmented" role="radiogroup" aria-label="Thème">
+    <label><input type="radio" name="site-theme" value="system" checked><span><svg class="d-icon" aria-hidden="true"><use href="#i-monitor"/></svg><span class="d-sr-only">Système</span></span></label>
+    <label><input type="radio" name="site-theme" value="light"><span><svg class="d-icon" aria-hidden="true"><use href="#i-sun"/></svg><span class="d-sr-only">Clair</span></span></label>
+    <label><input type="radio" name="site-theme" value="dark"><span><svg class="d-icon" aria-hidden="true"><use href="#i-moon"/></svg><span class="d-sr-only">Sombre</span></span></label>
+  </div>
+</header>
+<!-- /@header -->
+<div class="site-layout">
+<!-- @nav -->
+<nav class="site-nav" id="site-nav" aria-label="Sections">
+  <p class="site-nav__group">Démarrer</p>
+  <ul>
+    <li><a href="index.html">Vue d’ensemble</a></li>
+    <li><a href="principes.html">Principes clefs</a></li>
+    <li><a href="ressources.html">Ressources</a></li>
+  </ul>
+  <p class="site-nav__group">Fondations</p>
+  <ul>
+    <li><a href="couleurs.html">Couleurs</a></li>
+    <li><a href="typographie.html">Typographie</a></li>
+    <li><a href="proportions.html" aria-current="page">Nombre d’or</a></li>
+    <li><a href="iconographie.html">Iconographie</a></li>
+  </ul>
+  <p class="site-nav__group">Marque</p>
+  <ul>
+    <li><a href="marque.html">Marque et icônes d’app</a></li>
+  </ul>
+  <p class="site-nav__group">Composants</p>
+  <ul>
+    <li><a href="composants.html">Composants</a></li>
+    <li><a href="apercu.html">Aperçu multi-plateforme</a></li>
+  </ul>
+  <p class="site-nav__group">Qualité</p>
+  <ul>
+    <li><a href="accessibilite.html">Accessibilité</a></li>
+    <li><a href="securite.html">Sécurité et vie privée</a></li>
+    <li><a href="contenu.html">Rédaction et langues</a></li>
+  </ul>
+  <p class="site-nav__group">Gouvernance</p>
+  <ul>
+    <li><a href="gouvernance.html">Gouvernance</a></li>
+  </ul>
+</nav>
+<!-- /@nav -->
+<div class="site-main">
+<main id="main" tabindex="-1">
+<header class="page-head">
+  <p class="overline">Fondations</p>
+  <h1>Nombre d’or</h1>
+  <p class="lead">φ = (1 + √5) / 2 ≈ 1,618. Deux grandeurs sont en proportion dorée quand la grande est à la petite ce que la somme est à la grande. Dominium en fait sa seule règle de mesure.</p>
+</header>
+
+<section class="section" aria-labelledby="phi">
+  <h2 id="phi">Pourquoi φ</h2>
+  <div class="phi-hero">
+    <div class="prose">
+      <p class="phi-big" aria-label="phi vaut 1,618">1,618</p>
+      <p>La suite de Fibonacci (chaque nombre est la somme des deux précédents) converge vers φ : 21 / 13 = 1,615, 34 / 21 = 1,619, 55 / 34 = 1,618. En choisissant toutes les mesures dans cette suite, deux tailles voisines sont toujours dans le même rapport : l’interface est cohérente sans qu’on la règle à l’œil.</p>
+      <p>Le résultat se lit sans calculer : un bouton de 55 contient une icône de 34, une carte de 21 d’espace intérieur a des coins de 21, une colonne fait 1,618 fois l’autre.</p>
+    </div>
+    <svg class="spiral" viewBox="0 0 233 143.99" role="img" aria-labelledby="spiral-t"><title id="spiral-t">Spirale d’or construite avec les carrés de Fibonacci 1, 1, 2, 3, 5, 8, 13, 21, 34 et 55</title><rect x="62.83" y="39.27" width="2.62" height="2.62"/><rect x="65.45" y="39.27" width="2.62" height="2.62"/><rect x="62.83" y="34.03" width="5.24" height="5.24"/><rect x="54.98" y="34.03" width="7.85" height="7.85"/><rect x="54.98" y="41.89" width="13.09" height="13.09"/><text x="57.98" y="50.89">5</text><rect x="68.07" y="34.03" width="20.94" height="20.94"/><text x="71.07" y="43.03">8</text><rect x="54.98" y="0" width="34.03" height="34.03"/><text x="57.98" y="9">13</text><rect x="0" y="0" width="54.98" height="54.98"/><text x="3" y="9">21</text><rect x="0" y="54.98" width="89.01" height="89.01"/><text x="3" y="63.98">34</text><rect x="89.01" y="0" width="143.99" height="143.99"/><text x="92.01" y="9">55</text><path d="M62.83 39.27 A2.62 2.62 0 0 0 65.45 41.89 L65.45 41.89 A2.62 2.62 0 0 0 68.07 39.27 L68.07 39.27 A5.24 5.24 0 0 0 62.83 34.03 L62.83 34.03 A7.85 7.85 0 0 0 54.98 41.89 L54.98 41.89 A13.09 13.09 0 0 0 68.07 54.98 L68.07 54.98 A20.94 20.94 0 0 0 89.01 34.03 L89.01 34.03 A34.03 34.03 0 0 0 54.98 0 L54.98 0 A54.98 54.98 0 0 0 0 54.98 L0 54.98 A89.01 89.01 0 0 0 89.01 143.99 L89.01 143.99 A143.99 143.99 0 0 0 233 0"/></svg>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="espacements">
+  <h2 id="espacements">Espacements : Fibonacci</h2>
+  <p class="prose">Onze valeurs, rien d’autre. Jeton CSS <code>--d-f{n}</code>, <code>Dimens.f{n}</code> en Compose, <code>Dominium.Space.f{n}</code> en SwiftUI. Le dp Android et le pt iOS valent le px CSS.</p>
+  <div class="example"><div class="example__stage example__stage--col scale">
+    <div class="scale__row"><span>3</span><code>--d-f3</code><span class="scale__bar f3"></span></div>
+    <div class="scale__row"><span>5</span><code>--d-f5</code><span class="scale__bar f5"></span></div>
+    <div class="scale__row"><span>8</span><code>--d-f8</code><span class="scale__bar f8"></span></div>
+    <div class="scale__row"><span>13</span><code>--d-f13</code><span class="scale__bar f13"></span></div>
+    <div class="scale__row"><span>21</span><code>--d-f21</code><span class="scale__bar f21"></span></div>
+    <div class="scale__row"><span>34</span><code>--d-f34</code><span class="scale__bar f34"></span></div>
+    <div class="scale__row"><span>55</span><code>--d-f55</code><span class="scale__bar f55"></span></div>
+    <div class="scale__row"><span>89</span><code>--d-f89</code><span class="scale__bar f89"></span></div>
+    <div class="scale__row"><span>144</span><code>--d-f144</code><span class="scale__bar f144"></span></div>
+    <div class="scale__row"><span>233</span><code>--d-f233</code><span class="scale__bar f233"></span></div>
+    <div class="scale__row"><span>377</span><code>--d-f377</code><span class="scale__bar f377"></span></div>
+  </div>
+  <p class="example__caption">Usage type : 3 et 5 entre une icône et son texte, 8 et 13 dans les contrôles, 21 dans les cartes, 34 et 55 entre les sections, 89 et plus pour les grandes respirations.</p></div>
+</section>
+
+<section class="section" aria-labelledby="rayons">
+  <h2 id="rayons">Rayons</h2>
+  <div class="example"><div class="example__stage radii">
+    <div class="radius-box"><i class="r-tag"></i>tag · 5</div>
+    <div class="radius-box"><i class="r-control"></i>control · 13</div>
+    <div class="radius-box"><i class="r-card"></i>card · 21</div>
+    <div class="radius-box"><i class="r-sheet"></i>sheet · 34</div>
+    <div class="radius-box"><i class="r-pill"></i>pill</div>
+  </div>
+  <p class="example__caption">Règle d’emboîtement : rayon intérieur = rayon extérieur − marge. Une carte de rayon 21 avec 8 de marge contient un bouton de rayon 13.</p></div>
+</section>
+
+<section class="section" aria-labelledby="paires">
+  <h2 id="paires">Paires de tailles</h2>
+  <p class="prose">Une taille s’associe au terme suivant de la suite pour son conteneur.</p>
+  <div class="example"><div class="example__stage pairs">
+    <figure><span class="pair"><svg class="d-icon d-icon--lg" aria-hidden="true"><use href="#i-mic"/></svg></span><figcaption>Icône 34<br>cible 55</figcaption></figure>
+    <figure><span class="pair"><svg class="d-icon" aria-hidden="true"><use href="#i-bell"/></svg></span><figcaption>Icône 21<br>cible 55</figcaption></figure>
+    <figure><button class="d-fab" type="button" aria-pressed="false" aria-label="Enregistrer"><span class="d-fab__dot"></span></button><figcaption>Action 89<br>point 55</figcaption></figure>
+  </div>
+  <p class="example__caption">Toute cible tactile fait au moins 55 (au-delà des 48 dp exigés par Android et des 44 pt d’Apple). Cliquez sur le bouton d’enregistrement : le point devient un carré de 0,618.</p></div>
+</section>
+
+<section class="section" aria-labelledby="grille">
+  <h2 id="grille">Mise en page 1 : φ</h2>
+  <div class="grid grid--2">
+    <div class="d-stack">
+      <div class="golden-demo" aria-hidden="true"><div>1</div><div>1,618</div></div>
+      <p class="d-muted">Deux colonnes : <code>grid-template-columns: var(--d-columns-golden)</code>. La petite pour la navigation ou le contexte, la grande pour le contenu.</p>
+    </div>
+    <div class="d-stack">
+      <div class="golden-rect" aria-hidden="true"><div>1</div><div class="golden-rect__sub"><div>0,618</div><div>0,382</div></div></div>
+      <p class="d-muted">Rectangle d’or : les cartes média, vignettes et blocs d’ouverture ont un rapport de 1,618 (<code>aspect-ratio: 1.618</code>).</p>
+    </div>
+  </div>
+  <div class="d-table-wrap">
+    <table class="d-table">
+      <caption class="d-sr-only">Tailles et points de rupture</caption>
+      <thead><tr><th scope="col">Jeton</th><th scope="col">Valeur</th><th scope="col">Rôle</th></tr></thead>
+      <tbody>
+        <tr><td><code>--d-size-sidebar</code></td><td>233</td><td>Menu latéral sur ordinateur</td></tr>
+        <tr><td><code>--d-size-measure</code></td><td>610</td><td>Largeur maximale du texte</td></tr>
+        <tr><td><code>breakpoint.medium</code></td><td>610</td><td>Téléphone → tablette (Android : 600 dp)</td></tr>
+        <tr><td><code>breakpoint.expanded</code></td><td>987</td><td>Tablette → ordinateur, apparition du menu latéral (Android : 840 dp)</td></tr>
+        <tr><td><code>breakpoint.wide</code></td><td>1597</td><td>Largeur maximale du contenu</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="mouvement">
+  <h2 id="mouvement">Le temps aussi : mouvement</h2>
+  <p class="prose">Les durées sont des nombres de Fibonacci en millisecondes, avec une seule courbe standard <code>cubic-bezier(0.4, 0, 0.2, 1)</code> et jamais de rebond. Avec « réduire les animations », tout devient instantané.</p>
+  <div class="example">
+    <div class="example__stage example__stage--col">
+      <div class="motion-demo" id="motion-demo">
+        <div class="motion-row"><span>quick · 89</span><div class="motion-lane lane-quick"><i></i></div></div>
+        <div class="motion-row"><span>fast · 144</span><div class="motion-lane lane-fast"><i></i></div></div>
+        <div class="motion-row"><span>normal · 233</span><div class="motion-lane lane-normal"><i></i></div></div>
+        <div class="motion-row"><span>slow · 377</span><div class="motion-lane lane-slow"><i></i></div></div>
+      </div>
+      <div><button class="d-btn d-btn--secondary d-btn--sm" type="button" data-motion-play aria-controls="motion-demo"><svg class="d-icon" aria-hidden="true"><use href="#i-play"/></svg>Lancer</button></div>
+    </div>
+    <p class="example__caption">quick : survol, pression · fast : interrupteur, case · normal : menus, bannières · slow : feuilles, dialogues.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="profondeur">
+  <h2 id="profondeur">Profondeur</h2>
+  <p class="prose">Quatre ombres douces, décalages de Fibonacci (1, 3, 8, 13). En sombre, la profondeur vient d’abord de la surface plus claire ; l’ombre ne fait que l’appuyer.</p>
+  <div class="elev"><div class="sh-1">1 · carte</div><div class="sh-2">2 · survol</div><div class="sh-3">3 · menu</div><div class="sh-4">4 · dialogue</div></div>
+</section>
+</main>
+<!-- @footer -->
+<nav class="site-pager" aria-label="Pages précédente et suivante">
+  <a class="d-card" href="typographie.html"><span class="d-card__meta">Précédent</span><span class="site-pager__t">Typographie</span></a>
+  <a class="d-card site-pager__next" href="iconographie.html"><span class="d-card__meta">Suivant</span><span class="site-pager__t">Iconographie</span></a>
+</nav>
+<footer class="site-footer">
+  <p><span class="d-brand">Dominium</span> Design System v2.0.0. Code MIT, polices SIL OFL 1.1.</p>
+  <p class="d-muted">Aucun cookie, aucun traceur, aucune requête tierce. Cette page fonctionne hors-ligne.</p>
+</footer>
+<!-- /@footer -->
+</div>
+</div>
+</body>
+</html>
