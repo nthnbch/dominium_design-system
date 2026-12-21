@@ -408,6 +408,7 @@ export const tokens = {
   }
 } as const;
 
+export const PHI = tokens.phi;
 export type Tokens = typeof tokens;
 export type ColorToken = keyof typeof tokens.color;
 export type Theme = 'light' | 'dark';

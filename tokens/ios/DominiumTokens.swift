@@ -37,6 +37,8 @@ public enum Dominium {
         public static let f144: CGFloat = 144
         public static let f233: CGFloat = 233
         public static let f377: CGFloat = 377
+        // v1 names
+        public static let s1 = f3, s2 = f5, s3 = f8, s4 = f13, s5 = f21, s6 = f34, s8 = f55, s10 = f89, s12 = f144, s16 = f233, s20 = f377
     }
 
     public enum Radius {
@@ -45,6 +47,8 @@ public enum Dominium {
         public static let card: CGFloat = 21
         public static let sheet: CGFloat = 34
         public static let pill: CGFloat = 9999
+        // v1 names
+        public static let sm: CGFloat = tag, lg: CGFloat = control, xl2: CGFloat = card, xl3: CGFloat = sheet, full: CGFloat = pill
     }
 
     public enum Size {
@@ -80,13 +84,60 @@ public enum Dominium {
         public static let fast: Double = 0.144
         public static let normal: Double = 0.233
         public static let slow: Double = 0.377
+        public static let moderate: Double = slow
+        /// cubic-bezier(0.4, 0, 0.2, 1)
+        public static let easeInOut = Animation.timingCurve(0.4, 0, 0.2, 1, duration: normal)
     }
 
-    private static func adaptive(light: Color, dark: Color) -> Color {
+    /// Golden type sizes (pt). 16 × φ^(step/4).
+    public enum TextSize {
+        public static func golden(_ step: Int) -> CGFloat { 16 * pow(phi, CGFloat(step) / 4) }
+        public static let caption: CGFloat = 12.6, body: CGFloat = 14.2, base: CGFloat = 16
+        public static let card: CGFloat = 20.4, section: CGFloat = 25.9, hero: CGFloat = 41.9
+    }
+
+    public enum Font {
+        /// Brand title only (the app name). Never for buttons, labels or body.
+        public static func brand(size: CGFloat = TypeScale.brand) -> SwiftUI.Font { .custom("UnifrakturCook-Bold", size: size) }
+        /// Everything else, weights 400-800, scales with Dynamic Type.
+        public static func sans(size: CGFloat = TextSize.base, relativeTo style: SwiftUI.Font.TextStyle = .body) -> SwiftUI.Font {
+            .custom("Inter", size: size, relativeTo: style)
+        }
+    }
+
+    fileprivate static func adaptive(light: Color, dark: Color) -> Color {
         #if canImport(UIKit)
         return Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(dark) : UIColor(light) })
+        #elseif canImport(AppKit)
+        return Color(NSColor(name: nil) { $0.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(dark) : NSColor(light) })
         #else
         return light
         #endif
     }
+}
+
+/// v1 colour names (1.x API), mapped to the v2 semantic colours.
+public enum DominiumColor {
+    public static let neutral0 = Color(red: 1.000, green: 1.000, blue: 1.000, opacity: 1)
+    public static let neutral50 = Color(red: 0.980, green: 0.980, blue: 0.980, opacity: 1)
+    public static let neutral100 = Color(red: 0.957, green: 0.957, blue: 0.957, opacity: 1)
+    public static let neutral200 = Color(red: 0.898, green: 0.898, blue: 0.898, opacity: 1)
+    public static let neutral300 = Color(red: 0.831, green: 0.831, blue: 0.831, opacity: 1)
+    public static let neutral400 = Color(red: 0.639, green: 0.639, blue: 0.639, opacity: 1)
+    public static let neutral500 = Color(red: 0.451, green: 0.451, blue: 0.451, opacity: 1)
+    public static let neutral600 = Color(red: 0.322, green: 0.322, blue: 0.322, opacity: 1)
+    public static let neutral650 = Color(red: 0.251, green: 0.251, blue: 0.251, opacity: 1)
+    public static let neutral700 = Color(red: 0.180, green: 0.180, blue: 0.180, opacity: 1)
+    public static let neutral800 = Color(red: 0.102, green: 0.102, blue: 0.102, opacity: 1)
+    public static let neutral850 = Color(red: 0.078, green: 0.078, blue: 0.078, opacity: 1)
+    public static let neutral900 = Color(red: 0.051, green: 0.051, blue: 0.051, opacity: 1)
+    public static let neutral950 = Color(red: 0.039, green: 0.039, blue: 0.039, opacity: 1)
+    public static let neutral1000 = Color(red: 0.000, green: 0.000, blue: 0.000, opacity: 1)
+    public static let bg = Dominium.Colors.bg, fg = Dominium.Colors.fg
+    public static let cardBg = Dominium.Colors.surface, cardBorder = Dominium.Colors.border, border = Dominium.Colors.border
+    public static let inputBg = Dominium.Colors.bg, inputBorder = Dominium.Colors.borderStrong
+    public static let mutedFg = Dominium.Colors.fgMuted, subtleBg = Dominium.Colors.surfaceSubtle
+    public static let accentBg = Dominium.Colors.primary, accentFg = Dominium.Colors.onPrimary
+    public static let danger = Dominium.Colors.dangerFill, onDanger = Dominium.Colors.onDanger
+    public static let dangerLight = Color(red: 0.996, green: 0.886, blue: 0.886, opacity: 1), dangerDark = Color(red: 0.498, green: 0.114, blue: 0.114, opacity: 1)
 }

@@ -6,7 +6,7 @@
 - The only color is **red**, reserved for danger, destructive actions and "recording / live" states: `#EF4444` for the recording dot, `#DC2626` for destructive buttons (white text 4.8:1), `#B91C1C` for danger text in light mode, `#F87171` in dark mode.
 - Light mode: background `#FAFAFA`, cards `#FFFFFF`, text `#0D0D0D`, muted `#6B6B6B`, borders `#E5E5E5`, control borders `#858585`.
 - Dark mode: background `#0A0A0A`, cards `#141414`, text `#F5F5F5`, muted `#A3A3A3`, borders `#2E2E2E`, control borders `#757575`.
-- Primary buttons invert: black on light, near-white on dark.
+- Primary buttons invert: black on light, near-white on dark (`--d-primary` / `--d-on-primary`, v1 alias `--d-accent-bg` / `--d-accent-fg`).
 - Do not tint greys with a hue, and do not use Material dynamic color (turn it off, see `dynamicColor = false` in `tokens/android/Theme.kt`).
 
 Grey ramp (`--d-neutral-*`): 50 `#FAFAFA`, 100 `#F4F4F4`, 200 `#E5E5E5`, 300 `#D4D4D4`, 400 `#A3A3A3`, 500 `#737373`, 600 `#525252`, 700 `#2E2E2E`, 800 `#1A1A1A`, 900 `#0D0D0D`.
@@ -47,7 +47,7 @@ Short and quiet, Fibonacci durations: 89 / 144 / 233 / 377 ms, `cubic-bezier(0.4
 
 ## 6. Checklist before shipping a screen
 
-- [ ] No hard-coded color, size or radius: tokens only (`--d-*`, `DominiumColors`, `Dimens`, theme shapes).
+- [ ] No hard-coded color, size or radius: tokens only (`--d-*`, `DominiumLight` / `DominiumDark`, `Dimens`, theme shapes, `Dominium.*` on iOS).
 - [ ] Reviewed in **light and dark**.
 - [ ] Contrast at least 4.5:1 for text and 3:1 for control borders (`npm run check` verifies every token pair).
 - [ ] Red used only for danger or recording.

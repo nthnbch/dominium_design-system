@@ -198,6 +198,26 @@
   --d-shadow-lg: var(--d-shadow-3); --d-shadow-xl: var(--d-shadow-4);
   --d-duration-moderate: 377ms; --d-duration-lazy: 610ms;
   --d-ease-in: var(--d-ease-exit); --d-ease-out: var(--d-ease-enter); --d-ease-in-out: var(--d-ease-standard);
+  --d-accent-bg: var(--d-primary); --d-accent-fg: var(--d-on-primary);
+  --d-danger-light: var(--d-red-100); --d-danger-dark: var(--d-red-900); --d-info: var(--d-neutral-600);
+  --d-radius-none: 0px; --d-radius-xs: 3px;
+  --d-text-2xs: var(--d-step--4);
+  --d-text-xs: var(--d-step--2);
+  --d-text-sm: var(--d-step--1);
+  --d-text-base: var(--d-step-0);
+  --d-text-lg: var(--d-step-1);
+  --d-text-xl: var(--d-step-2);
+  --d-text-2xl: var(--d-step-3);
+  --d-text-3xl: var(--d-step-4);
+  --d-text-4xl: var(--d-step-6);
+  --d-text-5xl: var(--d-step-8);
+  --d-text-6xl: var(--d-step-10);
+  --d-text-7xl: var(--d-step-12);
+  --d-text-8xl: 5.388rem;
+  --d-leading-none: 1; --d-leading-golden: 1.618;
+  --d-z-spotlight: 800;
+  --d-glass-bg: color-mix(in srgb, var(--d-bg) 75%, transparent);
+  --d-glass-border: color-mix(in srgb, var(--d-fg) 8%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {

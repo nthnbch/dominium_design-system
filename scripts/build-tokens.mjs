@@ -136,6 +136,15 @@ ${Object.entries(legacySpace).map(([k, v]) => `  --d-space-${k}: ${v}px;`).join(
   --d-shadow-lg: var(--d-shadow-3); --d-shadow-xl: var(--d-shadow-4);
   --d-duration-moderate: 377ms; --d-duration-lazy: 610ms;
   --d-ease-in: var(--d-ease-exit); --d-ease-out: var(--d-ease-enter); --d-ease-in-out: var(--d-ease-standard);
+  --d-accent-bg: var(--d-primary); --d-accent-fg: var(--d-on-primary);
+  --d-danger-light: var(--d-red-100); --d-danger-dark: var(--d-red-900); --d-info: var(--d-neutral-600);
+  --d-radius-none: 0px; --d-radius-xs: 3px;
+${[['2xs', -4], ['xs', -2], ['sm', -1], ['base', 0], ['lg', 1], ['xl', 2], ['2xl', 3], ['3xl', 4], ['4xl', 6], ['5xl', 8], ['6xl', 10], ['7xl', 12]].map(([k, n]) => `  --d-text-${k}: var(--d-step-${n});`).join('\n')}
+  --d-text-8xl: 5.388rem;
+  --d-leading-none: 1; --d-leading-golden: 1.618;
+  --d-z-spotlight: 800;
+  --d-glass-bg: color-mix(in srgb, var(--d-bg) 75%, transparent);
+  --d-glass-border: color-mix(in srgb, var(--d-fg) 8%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -181,6 +190,7 @@ write('tokens/tokens.json', JSON.stringify(flat, null, 2) + '\n');
 write('tokens/tokens.ts', `/** ${BANNER} */
 export const tokens = ${JSON.stringify(flat, null, 2)} as const;
 
+export const PHI = tokens.phi;
 export type Tokens = typeof tokens;
 export type ColorToken = keyof typeof tokens.color;
 export type Theme = 'light' | 'dark';
@@ -221,6 +231,8 @@ ${red.map((n) => `    val red${n.key} = Color(${argb(n.value)})`).join('\n')}
     val danger = red600
     val dangerLight = red100
     val dangerDark = red900
+    val darkBorder = neutral700
+    val darkMuted = neutral400
 }
 
 /** Semantic colours, light theme. */
@@ -253,6 +265,8 @@ ${size.map((s) => `    val ${camel(s.key)} = ${px(s.value)}.dp`).join('\n')}
 
     // v1 names
     val s1 = f3; val s2 = f5; val s3 = f8; val s4 = f13; val s5 = f21; val s6 = f34; val s7 = f55; val s8 = f89
+    val s9 = f144; val s10 = f233
+    val radiusSm = radiusTag; val radiusMd = radiusControl; val radiusLg = radiusCard; val radiusXl = radiusSheet
     val iconTarget = control; val fabMain = controlXl; val fabMainIcon = f55
 }
 
@@ -314,10 +328,14 @@ ${colors.map((c) => `        public static let ${camel(c.key)} = adaptive(light:
     /// Fibonacci spacing (pt).
     public enum Space {
 ${space.map((s) => `        public static let f${s.key}: CGFloat = ${px(s.value)}`).join('\n')}
+        // v1 names
+        public static let s1 = f3, s2 = f5, s3 = f8, s4 = f13, s5 = f21, s6 = f34, s8 = f55, s10 = f89, s12 = f144, s16 = f233, s20 = f377
     }
 
     public enum Radius {
 ${radius.map((r) => `        public static let ${camel(r.key)}: CGFloat = ${r.key === 'pill' ? 9999 : px(r.value)}`).join('\n')}
+        // v1 names
+        public static let sm: CGFloat = tag, lg: CGFloat = control, xl2: CGFloat = card, xl3: CGFloat = sheet, full: CGFloat = pill
     }
 
     public enum Size {
@@ -332,15 +350,48 @@ ${type.map((t) => `        public static let ${camel(t.key)}: CGFloat = ${t.ext.
     /// Durations in seconds (Fibonacci ms).
     public enum Motion {
 ${dur.map((d) => `        public static let ${camel(d.key)}: Double = ${parseInt(d.value, 10) / 1000}`).join('\n')}
+        public static let moderate: Double = slow
+        /// cubic-bezier(0.4, 0, 0.2, 1)
+        public static let easeInOut = Animation.timingCurve(0.4, 0, 0.2, 1, duration: normal)
     }
 
-    private static func adaptive(light: Color, dark: Color) -> Color {
+    /// Golden type sizes (pt). 16 × φ^(step/4).
+    public enum TextSize {
+        public static func golden(_ step: Int) -> CGFloat { 16 * pow(phi, CGFloat(step) / 4) }
+        public static let caption: CGFloat = 12.6, body: CGFloat = 14.2, base: CGFloat = 16
+        public static let card: CGFloat = 20.4, section: CGFloat = 25.9, hero: CGFloat = 41.9
+    }
+
+    public enum Font {
+        /// Brand title only (the app name). Never for buttons, labels or body.
+        public static func brand(size: CGFloat = TypeScale.brand) -> SwiftUI.Font { .custom("UnifrakturCook-Bold", size: size) }
+        /// Everything else, weights 400-800, scales with Dynamic Type.
+        public static func sans(size: CGFloat = TextSize.base, relativeTo style: SwiftUI.Font.TextStyle = .body) -> SwiftUI.Font {
+            .custom("Inter", size: size, relativeTo: style)
+        }
+    }
+
+    fileprivate static func adaptive(light: Color, dark: Color) -> Color {
         #if canImport(UIKit)
         return Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(dark) : UIColor(light) })
+        #elseif canImport(AppKit)
+        return Color(NSColor(name: nil) { $0.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(dark) : NSColor(light) })
         #else
         return light
         #endif
     }
+}
+
+/// v1 colour names (1.x API), mapped to the v2 semantic colours.
+public enum DominiumColor {
+${neutral.map((n) => `    public static let neutral${n.key} = Color(${rgb(n.value)})`).join('\n')}
+    public static let bg = Dominium.Colors.bg, fg = Dominium.Colors.fg
+    public static let cardBg = Dominium.Colors.surface, cardBorder = Dominium.Colors.border, border = Dominium.Colors.border
+    public static let inputBg = Dominium.Colors.bg, inputBorder = Dominium.Colors.borderStrong
+    public static let mutedFg = Dominium.Colors.fgMuted, subtleBg = Dominium.Colors.surfaceSubtle
+    public static let accentBg = Dominium.Colors.primary, accentFg = Dominium.Colors.onPrimary
+    public static let danger = Dominium.Colors.dangerFill, onDanger = Dominium.Colors.onDanger
+    public static let dangerLight = Color(${rgb('#FEE2E2')}), dangerDark = Color(${rgb('#7F1D1D')})
 }
 `);
 

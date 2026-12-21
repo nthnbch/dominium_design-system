@@ -37,6 +37,8 @@ object DominiumColors {
     val danger = red600
     val dangerLight = red100
     val dangerDark = red900
+    val darkBorder = neutral700
+    val darkMuted = neutral400
 }
 
 /** Semantic colours, light theme. */

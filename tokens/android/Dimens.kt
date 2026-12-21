@@ -37,6 +37,8 @@ object Dimens {
 
     // v1 names
     val s1 = f3; val s2 = f5; val s3 = f8; val s4 = f13; val s5 = f21; val s6 = f34; val s7 = f55; val s8 = f89
+    val s9 = f144; val s10 = f233
+    val radiusSm = radiusTag; val radiusMd = radiusControl; val radiusLg = radiusCard; val radiusXl = radiusSheet
     val iconTarget = control; val fabMain = controlXl; val fabMainIcon = f55
 }
 

@@ -1,3 +1,23 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+  <img alt="Dominium design system: pure black and white, proportions from the golden ratio" src="assets/banner-light.png">
+</picture>
+
+<p align="center">
+  <b>Black. White. φ.</b><br>
+  The visual style and app principles behind the Dominium family of apps,<br>
+  packaged so any new app (web, Android, iOS) looks like it belongs.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-0D0D0D?style=flat-square"></a>
+  <a href="fonts/README.md"><img alt="Fonts: SIL OFL 1.1" src="https://img.shields.io/badge/fonts-OFL_1.1-525252?style=flat-square"></a>
+  <img alt="Platforms: Web, Android, iOS" src="https://img.shields.io/badge/platforms-web_·_android_·_ios-737373?style=flat-square">
+  <img alt="Hues: one" src="https://img.shields.io/badge/hues-1_(red)-EF4444?style=flat-square">
+</p>
+
+---
+
 # Dominium design system
 
 The visual language of the Dominium family of apps, packaged so any app (web, Android / Compose, iOS / SwiftUI) can reuse it.
