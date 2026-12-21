@@ -98,8 +98,8 @@ function macosSVG(glyph, variant = 'dark', size = 1024) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><defs><filter id="s" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="${r2(size * 0.012)}" stdDeviation="${r2(size * 0.012)}" flood-color="#000" flood-opacity="0.3"/></filter></defs><rect x="${o}" y="${o}" width="${body}" height="${body}" rx="${r}" fill="${v.bg}" filter="url(#s)"/><rect x="${o + 0.5}" y="${o + 0.5}" width="${body - 1}" height="${body - 1}" rx="${r}" fill="none" stroke="${hair}" stroke-width="${r2(Math.max(1, size * 0.004))}"/><path transform="matrix(${f.k} 0 0 ${f.k} ${r2(f.tx + o)} ${r2(f.ty + o)})" fill="${v.fg}" d="${glyph.d}"/></svg>`;
 }
 
-/** Menu-bar template image (macOS): black glyph on transparent, system tints it. */
-const templateSVG = (glyph, size = 44) => iconSVG({ glyph, size, variant: 'light', shape: 'none', ratio: 0.9 }).replace(/fill="#000000"/, 'fill="#000000"');
+/** Menu-bar template image (macOS): black glyph on transparent, the system tints it. Glyph ≈ 17 pt in a 22 pt slot. */
+const templateSVG = (glyph, size = 44) => iconSVG({ glyph, size, variant: 'light', shape: 'none', ratio: 0.78 });
 
 const MACOS_ICONSET = [16, 32, 128, 256, 512];
 

@@ -79,8 +79,8 @@ for (const s of I.MACOS_ICONSET) {
   put(`macos/AppIcon.iconset/icon_${s}x${s}@2x.png`, png(mac, s * 2));
 }
 put('macos/AppIcon-1024.png', png(mac, 1024));
-put('macos/MenuBarTemplate.png', png(I.templateSVG(glyph, 44), 44));
-put('macos/MenuBarTemplate@1x.png', png(I.templateSVG(glyph, 22), 22));
+put('macos/MenuBarTemplate.png', png(I.templateSVG(glyph, 22), 22));
+put('macos/MenuBarTemplate@2x.png', png(I.templateSVG(glyph, 44), 44));
 if (process.platform === 'darwin') {
   const { execFileSync } = await import('node:child_process');
   try { execFileSync('iconutil', ['-c', 'icns', join(out, 'macos/AppIcon.iconset'), '-o', join(out, 'macos/AppIcon.icns')]); } catch (e) { console.warn('iconutil failed:', e.message); }
