@@ -18,130 +18,60 @@
 
 ---
 
-## The whole system in four rules
+# Dominium design system
 
-| | Rule | In practice |
-|:-:|---|---|
-| ◐ | **No hue.** Black, white and the greys in between. | Red `#EF4444` exists only for danger and recording. |
-| φ | **Every size comes from the golden ratio.** | Spacing and radii are Fibonacci numbers, type grows by `φ^(1/4)`, text line height is `1.618`. |
-| 𝔇 | **One blackletter word.** | UnifrakturCook for the app name, Inter for everything else. |
-| ⌘ | **Tokens, never literals.** | No hard-coded color or size. Always check light *and* dark. |
+The visual language of the Dominium family of apps, packaged so any app (web, Android / Compose, iOS / SwiftUI) can reuse it.
 
-```text
-spacing   3 · 5 · 8 · 13 · 21 · 34 · 55 · 89 · 144 · 233 · 377
-radii     5 (small) · 13 (buttons, fields) · 21 (cards) · 34 (blocks) · pill
-type      0.618 · 0.786 · 0.887 · 1 · 1.128 · 1.272 · 1.435 · 1.618 · 2.058 · 2.618 · 4.236 rem
-layout    columns 1 : 1.618 · sidebar 233 px · icon 34 in a 55 target
-```
+**In one sentence:** pure black and white, every proportion from the golden ratio, one blackletter letter per app and a clean sans for everything else.
 
-## Quick start
-
-<details open>
-<summary><b>Web</b></summary>
-
-```html
-<link rel="stylesheet" href="tokens/tokens.css">
-```
-
-```css
-@font-face { font-family: 'Inter'; src: url('fonts/inter_variable.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'UnifrakturCook'; src: url('fonts/UnifrakturCook-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
-
-body   { background: var(--d-bg); color: var(--d-fg); font: var(--d-text-sm)/var(--d-leading-body) var(--d-font-sans); }
-.brand { font: 700 var(--d-text-5xl)/var(--d-leading-display) var(--d-font-display); }
-.card  { background: var(--d-card-bg); border: 1px solid var(--d-card-border); border-radius: var(--d-radius-2xl); padding: var(--d-space-5); }
-.btn   { background: var(--d-accent-bg); color: var(--d-accent-fg); border-radius: var(--d-radius-lg); height: 55px; }
-```
-
-Dark mode follows the system. Put `.dark` or `.light` on `<html>` to force one.
-</details>
-
-<details>
-<summary><b>Android · Jetpack Compose</b></summary>
-
-1. Copy `tokens/android/*.kt` into your `ui/theme` package, then fix the `package` line and the `R` import.
-2. Copy the fonts to `res/font/` as `inter_variable.ttf` and `unifrakturcook_bold.ttf`.
-3. Wrap your app:
-
-```kotlin
-AppTheme {
-    Text("Kalendar", style = BrandTitle)
-    Spacer(Modifier.height(Dimens.s5))
-    Button(onClick = { }, shape = MaterialTheme.shapes.small) { Text("Save") }
-}
-```
-
-Dynamic color stays off: the Dominium palette replaces the wallpaper colors. For views and widgets, use `tokens/android-xml/` (into `values/` and `values-night/`).
-</details>
-
-<details>
-<summary><b>iOS · SwiftUI</b></summary>
-
-Add `tokens/ios/DominiumTokens.swift` and both fonts to the target (list them under `UIAppFonts`).
-
-```swift
-VStack(spacing: Dominium.Space.s5) {
-    Text("Kalendar").font(Dominium.Font.brand())
-    Text("Hello").font(Dominium.Font.sans(size: Dominium.TextSize.body))
-        .foregroundStyle(DominiumColor.mutedFg)
-}
-.padding(Dominium.Space.s5)
-.background(DominiumColor.cardBg, in: RoundedRectangle(cornerRadius: Dominium.Radius.xl2))
-```
-</details>
+**Documentation site:** open `site/` (run `npm run dev`, then http://localhost:4173). It shows every foundation and component live, an app-icon generator, and the same demo app on desktop, iPhone and Android side by side. Lighthouse 100 / 100 / 100 / 100 on every page, strict CSP, zero third-party requests.
 
 ## What is inside
 
-```text
-tokens/            the source of truth, and a port for each platform
-├── tokens.css     --d-* custom properties, auto dark mode, reduced motion
-├── tokens.ts      the same as typed objects, plus PHI and goldenRem()
-├── android/       Compose: Color.kt, Dimens.kt, Theme.kt (Material 3)
-├── android-xml/   colors.xml for light and night (views, widgets)
-└── ios/           DominiumTokens.swift (SwiftUI)
-docs/
-├── principles.md      palette, golden ratio, type, dark mode, motion, ship checklist
-└── app-principles.md  release notes, in-app updates, 5 languages, signing, privacy, a11y
-fonts/             UnifrakturCook Bold + Inter variable (OFL), with snippets per platform
-icons/             launcher icon guidelines and a complete Android adaptive icon set
-preview/           index.html: every token on one page, light and dark
-scripts/           make-banner.py, which renders the banner above from the real fonts
+| Folder | Content |
+|---|---|
+| [`tokens/`](tokens) | **`dominium.tokens.json`** (W3C DTCG, the only source) → generated `tokens.css`, `tokens.ts`, `tokens.json`, Compose `Color.kt` / `Dimens.kt` (+ hand-written `Theme.kt`), Android XML (`colors`, `colors-night`, `dimens`), SwiftUI `DominiumTokens.swift`. v1 files in `legacy/` |
+| [`css/`](css) | `base.css` + `components.css` → `dominium.css` (tokens + base + components, in `@layer`s) |
+| [`fonts/`](fonts) | UnifrakturCook Bold and Inter variable (TTF for apps, subset WOFF2 in `web/`), SIL OFL |
+| [`brand/`](brand) | App-icon engine, glyph outlines, the system's own icon |
+| [`icons/`](icons) | Interface icon sprite (stroke φ) and the reference Android launcher set |
+| [`site/`](site) | Documentation site and demo app (static HTML, no framework) |
+| [`docs/`](docs) | [Design principles](docs/principles.md) and [app principles](docs/app-principles.md) (release notes, in-app update, languages, signing, privacy) |
+| [`scripts/`](scripts) | Build, checks, local server, Lighthouse |
+
+## Commands
+
+```sh
+npm install                          # build tools only; nothing is shipped to apps
+npm run build                        # tokens, glyphs, fonts, CSS bundle, site
+npm run check                        # WCAG contrast of every token pair + site integrity
+npm run dev                          # http://localhost:4173
+npm run lighthouse                   # every page, mobile + desktop, fails under 100
+npm run icon -- K                    # full app-icon set for the letter K (white on black)
+npm run icon -- F --variant light --out ../fossrec/icon
 ```
 
-**See it:** open [`preview/index.html`](preview/index.html) in a browser and flip the theme.
-**Name map across platforms:** [`tokens/README.md`](tokens/README.md).
+Edit sources only (`tokens/dominium.tokens.json`, `css/*.css`, `site/*.html`, `brand/icon-core.mjs`); everything else is generated and CI fails if it is out of date.
 
-## Also part of the family: how apps behave
+## Quick start
 
-The look is half of it. [`docs/app-principles.md`](docs/app-principles.md) sets what every Dominium app does:
+- **Web:** copy `css/dominium.css` and `fonts/web/`, then `<link rel="stylesheet" href="css/dominium.css">`. Use `.d-*` classes and `--d-*` variables. Dark mode follows the system; force with `data-theme="dark"` / `"light"` on any element.
+- **Android / Compose:** copy `tokens/android/*.kt` into `ui/theme`, fix the package and `R` import, copy the two TTFs to `res/font/` (`inter_variable.ttf`, `unifrakturcook_bold.ttf`), wrap the app in `AppTheme { }` (dynamic colour off). XML views: copy `tokens/android-xml/` into `values/` and `values-night/`.
+- **iOS:** add `tokens/ios/DominiumTokens.swift` and both fonts (`UIAppFonts`), use `Dominium.Colors.*`, `Dominium.Space.f21`…
+- **App icon:** `npm run icon -- <letter>` or the generator on `site/marque.html`.
 
-- **Private by default.** No analytics, no ads, no accounts, no tracking. Data stays on the device.
-- **Offline first.** Network is an optional extra that never blocks a screen.
-- **Five languages.** English, French, German, Italian, Spanish, with a per-app language switch.
-- **Signed with one key, forever.** Updates install over the previous version and keep your data.
-- **Opt-in self-update** from GitHub releases, with release notes written for users.
-- **Accessible.** 48 dp targets, 4.5:1 contrast, 200 % font scale, TalkBack tested.
+## Rules of thumb
 
-## Before you ship a screen
-
-- [ ] Tokens only: no hard-coded color, size or radius
-- [ ] Looked at in light **and** dark
-- [ ] Red used only for danger or recording
-- [ ] UnifrakturCook only on the brand title
-- [ ] Reduced motion and 200 % font scale tested
-
-The full checklist is in [`docs/principles.md`](docs/principles.md#6-checklist-before-shipping-a-screen).
-
-<details>
-<summary><b>Legacy tokens to avoid</b></summary>
-
-`tokens.ts` and `tokens.css` come from the original Dominium project and still carry a few entries so its code keeps compiling. They are marked `@deprecated` or `legacy` in the sources: the `primary` ramp (not monotonic, use `neutral`), the `extended` hues and `success` / `warning` (they break the no-hue rule), and the 4 px Tailwind `spacing` (use the Fibonacci scale).
-</details>
+1. No hue: greys only. Red only for danger and recording, always with text or an icon.
+2. Every size is a Fibonacci number (3 5 8 13 21 34 55 89 144 233 377) or a power of φ; durations too (89 / 144 / 233 / 377 ms).
+3. Never hard-code a colour or size: use a semantic token. Check light and dark.
+4. UnifrakturCook for the brand title and the app-icon letter only; Inter for all text.
+5. Touch targets 55, text contrast ≥ 4.5:1, control borders ≥ 3:1, works at 200 % text.
 
 ## En français
 
-Ce dépôt décrit le style visuel « Dominium » : noir et blanc pur (sans teinte, le rouge est réservé au danger et à l'enregistrement), des proportions tirées du nombre d'or (espacements de Fibonacci 3 5 8 13 21 34 55 89 144 233, rayons 5 / 13 / 21 / 34, typographie 1rem × φ^(n/4), interlignage φ), un titre de marque en UnifrakturCook et tout le reste en Inter. Il fixe aussi les principes communs aux applications : notes de version, mise à jour intégrée facultative, cinq langues, APK signés avec une clé stable, aucune télémétrie, fonctionnement hors ligne, accessibilité. Jetons pour le web, Android et iOS, polices, icônes et page d'aperçu fournis.
+Ce dépôt est le design system « Dominium » : noir et blanc pur (rouge uniquement pour le danger ou l’enregistrement), proportions du nombre d’or (espacements de Fibonacci, typographie 1rem × φ^(n/4), interlignage φ, colonnes 1 : φ, durées 89 / 144 / 233 / 377 ms), titre de marque en UnifrakturCook et texte en Inter. Chaque app a pour icône une seule lettre UnifrakturCook, blanche sur noir ou noire sur blanc, générée par `npm run icon -- <lettre>`. Le site de documentation (`site/`, en français) présente principes, fondations, composants, accessibilité, sécurité, gouvernance, et un aperçu instantané sur ordinateur, iPhone et Android. Licence MIT (polices : SIL OFL).
 
 ## License
 
-Code and docs: [MIT](LICENSE). Fonts: SIL Open Font License 1.1, see [`fonts/README.md`](fonts/README.md).
+MIT, see [LICENSE](LICENSE). Fonts are SIL OFL 1.1, see [fonts/README.md](fonts/README.md).

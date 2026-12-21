@@ -1,0 +1,88 @@
+/* Dominium base: fonts, reset, typography, focus, motion. Requires tokens.css. */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'UnifrakturCook';
+  src: url('fonts/unifrakturcook-bold-latin.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer dominium-base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    background: var(--d-bg);
+  }
+  body {
+    margin: 0;
+    background: var(--d-bg);
+    color: var(--d-fg);
+    font: var(--d-type-body);
+    font-feature-settings: 'cv11', 'ss01';
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  img, svg, video, canvas { display: block; max-width: 100%; }
+  svg { flex-shrink: 0; }
+  input, button, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :disabled { cursor: not-allowed; }
+  [hidden] { display: none !important; }
+  fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+  legend { padding: 0; }
+
+  h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+  h1 { font: var(--d-type-hero); letter-spacing: var(--d-tracking-hero); }
+  h2 { font: var(--d-type-title); letter-spacing: var(--d-tracking-title); }
+  h3 { font: var(--d-type-heading); letter-spacing: var(--d-tracking-heading); }
+  h4 { font: var(--d-type-label); font-size: var(--d-step-0); }
+
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  strong, b { font-weight: var(--d-weight-bold); }
+  small { font: var(--d-type-caption); }
+  code, kbd, samp, pre { font-family: var(--d-font-mono); font-size: 0.887em; }
+  :not(pre) > code {
+    background: var(--d-surface-subtle);
+    border: 1px solid var(--d-border);
+    border-radius: var(--d-radius-tag);
+    padding: 0 var(--d-f3);
+  }
+  hr { border: 0; border-top: 1px solid var(--d-border); margin: var(--d-f34) 0; }
+
+  ::selection { background: var(--d-fg); color: var(--d-bg); }
+
+  /* One focus style everywhere: 2 px ring in the text colour, offset 3 px (Fibonacci). */
+  :focus-visible {
+    outline: 2px solid var(--d-focus);
+    outline-offset: var(--d-f3);
+    border-radius: var(--d-f3);
+  }
+  :focus:not(:focus-visible) { outline: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  @media (forced-colors: active) {
+    :focus-visible { outline-color: Highlight; }
+  }
+}

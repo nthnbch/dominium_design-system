@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Kalendar · démo Dominium</title>
+<meta name="description" content="App de démonstration construite avec les composants Dominium, utilisée par l’aperçu multi-plateforme.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/dominium.css">
+<link rel="stylesheet" href="assets/demo.css">
+<script src="assets/demo.js"></script>
+</head>
+<body>
+<!-- @sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0" class="d-sr-only">
+<!-- Dominium UI icons. 24 × 24 grid, 2 px padding, stroke φ (1.618), round caps and joins, no fill. Use with class="d-icon". -->
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h5v-6h4v6h5V9"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h3M11 12h9M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 12.5a10 10 0 0 1 4-2.3M19 12.5a10 10 0 0 0-2.4-1.7M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5M12 20h.01"/></symbol>
+<symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+<symbol id="i-spiral" viewBox="0 0 24 24"><path d="M12.5 12.5a1.5 1.5 0 0 1-1.5-1.5 2.5 2.5 0 0 1 2.5-2.5 4 4 0 0 1 4 4 6.5 6.5 0 0 1-6.5 6.5A10 10 0 0 1 1 9"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+</svg>
+<!-- /@sprite -->
+<a class="d-skip-link" href="#app-content">Aller au contenu</a>
+<div class="app">
+  <aside class="app-side" aria-label="Kalendar">
+    <p class="d-brand app-side__brand">Kalendar</p>
+    <nav aria-label="Principale">
+      <a href="#home" data-go="home"><svg class="d-icon" aria-hidden="true"><use href="#i-calendar"/></svg>Agenda</a>
+      <a href="#form" data-go="form"><svg class="d-icon" aria-hidden="true"><use href="#i-plus"/></svg>Nouveau</a>
+      <a href="#settings" data-go="settings"><svg class="d-icon" aria-hidden="true"><use href="#i-settings"/></svg>Réglages</a>
+    </nav>
+  </aside>
+  <div class="app-main">
+    <header class="d-topbar">
+      <button class="d-btn d-btn--ghost d-btn--icon app-back" type="button" aria-label="Retour" data-go="home"><svg class="d-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+      <h1 class="d-topbar__title" data-title>Kalendar</h1>
+      <div class="d-topbar__actions">
+        <button class="d-btn d-btn--ghost d-btn--icon" type="button" aria-label="Rechercher"><svg class="d-icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+        <button class="d-btn d-btn--sm app-new" type="button" data-go="form"><svg class="d-icon" aria-hidden="true"><use href="#i-plus"/></svg>Nouveau</button>
+      </div>
+    </header>
+
+    <main class="app-content" id="app-content" tabindex="-1">
+      <section id="home" data-screen="home" aria-label="Agenda">
+        <div class="d-banner d-banner--strong" role="status">
+          <svg class="d-icon" aria-hidden="true"><use href="#i-download"/></svg>
+          <div class="d-banner__text"><span class="d-banner__title">Version 3.5 disponible</span><span>Signée avec la même clé.</span></div>
+          <div class="d-banner__actions"><button class="d-btn d-btn--ghost d-btn--sm" type="button">Plus tard</button><button class="d-btn d-btn--sm" type="button">Installer</button></div>
+        </div>
+        <div class="app-golden">
+          <div class="d-stack">
+            <p class="overline-demo">Lundi 21 décembre</p>
+            <h2 class="app-h2">Aujourd’hui</h2>
+            <div class="d-segmented" role="radiogroup" aria-label="Vue">
+              <label><input type="radio" name="v" checked><span>Jour</span></label>
+              <label><input type="radio" name="v"><span>Semaine</span></label>
+              <label><input type="radio" name="v"><span>Mois</span></label>
+            </div>
+            <div class="d-cluster"><button class="d-chip" type="button" aria-pressed="true">Travail</button><button class="d-chip" type="button" aria-pressed="false">Perso</button><button class="d-chip" type="button" aria-pressed="false">Sport</button></div>
+          </div>
+          <div class="d-stack">
+            <article class="d-card"><p class="d-card__meta">08:00 – 08:34</p><h3 class="d-card__title">Course à pied</h3><p class="d-muted">Bord du lac · 5 km</p></article>
+            <article class="d-card"><p class="d-card__meta">13:00 – 14:00</p><h3 class="d-card__title">Réunion d’équipe</h3><p class="d-muted">Salle 3</p><div class="d-cluster"><span class="d-tag d-tag--strong">Maintenant</span><span class="d-tag">3 participants</span></div></article>
+            <ul class="d-list">
+              <li><a class="d-list__item" href="#home"><svg class="d-icon" aria-hidden="true"><use href="#i-note"/></svg><span class="d-list__text"><span class="d-list__primary">Préparer la présentation</span><span class="d-list__secondary">Échéance 17:00</span></span><span class="d-list__trailing"><svg class="d-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li>
+              <li><a class="d-list__item" href="#home"><svg class="d-icon" aria-hidden="true"><use href="#i-bell"/></svg><span class="d-list__text"><span class="d-list__primary">Appeler le garage</span><span class="d-list__secondary">Rappel 18:00</span></span><span class="d-list__trailing"><svg class="d-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li>
+            </ul>
+          </div>
+        </div>
+        <button class="d-fab app-fab" type="button" aria-pressed="false" aria-label="Enregistrer une note vocale"><span class="d-fab__dot"></span></button>
+      </section>
+
+      <section id="form" data-screen="form" aria-label="Nouvel événement" hidden>
+        <form class="d-stack app-form" novalidate>
+          <div class="d-field"><label class="d-label" for="f-title">Titre</label><input class="d-input" id="f-title" value="Dîner" autocomplete="off"></div>
+          <div class="d-field"><label class="d-label" for="f-place">Lieu</label><input class="d-input" id="f-place" aria-invalid="true" aria-describedby="f-place-e"><span class="d-error" id="f-place-e"><svg class="d-icon" aria-hidden="true"><use href="#i-alert"/></svg>Indiquez un lieu ou cochez « En ligne ».</span></div>
+          <div class="d-field"><label class="d-label" for="f-rep">Répétition</label><select class="d-select" id="f-rep"><option>Jamais</option><option>Chaque semaine</option><option>Chaque mois</option></select></div>
+          <label class="d-check"><input type="checkbox"> En ligne</label>
+          <label class="d-switch"><input type="checkbox" role="switch" checked><span class="d-switch__track" aria-hidden="true"></span>Rappel 13 minutes avant</label>
+          <div class="d-field"><label class="d-label" for="f-note">Note</label><textarea class="d-textarea" id="f-note"></textarea></div>
+          <div class="d-cluster app-actions"><button class="d-btn d-btn--secondary" type="button" data-go="home">Annuler</button><button class="d-btn" type="button" data-go="home">Enregistrer</button></div>
+        </form>
+      </section>
+
+      <section id="settings" data-screen="settings" aria-label="Réglages" hidden>
+        <div class="d-stack">
+          <h2 class="app-section">Apparence</h2>
+          <div class="d-segmented" role="radiogroup" aria-label="Thème"><label><input type="radio" name="t" checked><span>Système</span></label><label><input type="radio" name="t"><span>Clair</span></label><label><input type="radio" name="t"><span>Sombre</span></label></div>
+          <ul class="d-list">
+            <li><a class="d-list__item" href="#settings"><svg class="d-icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="d-list__text"><span class="d-list__primary">Langue</span><span class="d-list__secondary">Suivre le système</span></span><span class="d-list__trailing">Français<svg class="d-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li>
+          </ul>
+          <h2 class="app-section">Mises à jour</h2>
+          <ul class="d-list">
+            <li><div class="d-list__item"><label class="d-switch"><input type="checkbox" role="switch"><span class="d-switch__track" aria-hidden="true"></span><span class="d-list__text"><span class="d-list__primary">Vérifier chaque jour</span><span class="d-list__secondary">Une seule requête vers GitHub, rien d’autre</span></span></label></div></li>
+            <li><button class="d-list__item" type="button" data-check><svg class="d-icon" aria-hidden="true"><use href="#i-refresh"/></svg><span class="d-list__text"><span class="d-list__primary">Rechercher une mise à jour</span><span class="d-list__secondary" data-check-status>Version 3.4 installée</span></span></button></li>
+          </ul>
+          <progress class="d-progress" max="100" value="0" aria-label="Téléchargement" hidden data-check-progress></progress>
+          <h2 class="app-section">Données</h2>
+          <ul class="d-list">
+            <li><button class="d-list__item" type="button"><svg class="d-icon" aria-hidden="true"><use href="#i-download"/></svg><span class="d-list__text"><span class="d-list__primary">Exporter (.ics)</span></span></button></li>
+            <li><button class="d-list__item d-danger" type="button" data-open-dialog="dlg"><svg class="d-icon" aria-hidden="true"><use href="#i-trash"/></svg><span class="d-list__text"><span class="d-list__primary">Effacer toutes les données</span></span></button></li>
+          </ul>
+          <p class="d-muted app-about"><span class="d-brand">Kalendar</span> 3.4 · aucune télémétrie · MIT</p>
+        </div>
+      </section>
+
+      <section id="empty" data-screen="empty" aria-label="Recherche" hidden>
+        <div class="d-empty"><svg class="d-icon" aria-hidden="true"><use href="#i-search"/></svg><p class="app-h2">Aucun résultat</p><p>Essayez un autre mot ou vérifiez l’orthographe.</p><button class="d-btn d-btn--secondary" type="button" data-go="home">Retour à l’agenda</button></div>
+      </section>
+    </main>
+
+    <nav class="d-navbar app-tabbar" aria-label="Principale">
+      <a href="#home" data-go="home"><span class="d-navbar__icon"><svg class="d-icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>Agenda</a>
+      <a href="#form" data-go="form"><span class="d-navbar__icon"><svg class="d-icon" aria-hidden="true"><use href="#i-plus"/></svg></span>Nouveau</a>
+      <a href="#settings" data-go="settings"><span class="d-navbar__icon"><svg class="d-icon" aria-hidden="true"><use href="#i-settings"/></svg></span>Réglages</a>
+    </nav>
+  </div>
+</div>
+
+<dialog class="d-dialog" id="dlg" aria-labelledby="dlg-t" aria-describedby="dlg-d">
+  <h2 class="d-dialog__title" id="dlg-t">Effacer toutes les données ?</h2>
+  <p class="d-dialog__body" id="dlg-d">Les 128 événements de cet appareil seront supprimés. Exportez-les d’abord si vous voulez les garder.</p>
+  <div class="d-dialog__actions"><button class="d-btn d-btn--ghost" type="button" data-close>Annuler</button><button class="d-btn d-btn--danger" type="button" data-close>Tout effacer</button></div>
+</dialog>
+<div class="d-snackbar app-snack" role="status" hidden data-snack><span>Événement enregistré</span><button class="d-btn" type="button" data-close-snack>Annuler</button></div>
+</body>
+</html>
