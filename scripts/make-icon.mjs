@@ -55,9 +55,19 @@ put('ios/AppIcon-1024.png', png(svg.square, 1024));
 // Web / PWA
 for (const [name, s] of Object.entries(I.WEB_SIZES)) put(`web/${name}`, png(name === 'apple-touch-icon.png' ? svg.square : svg.rounded, s));
 put('web/maskable-512.png', png(svg.maskable, 512));
+put('web/maskable-192.png', png(svg.maskable, 192));
+// favicon.ico with PNG entries 16, 32, 48
+{
+  const imgs = [16, 32, 48].map((s) => [s, png(svg.rounded, s)]);
+  const head = Buffer.alloc(6 + 16 * imgs.length); head.writeUInt16LE(0, 0); head.writeUInt16LE(1, 2); head.writeUInt16LE(imgs.length, 4);
+  let off = head.length;
+  imgs.forEach(([s, b], i) => { const o = 6 + 16 * i; head.writeUInt8(s, o); head.writeUInt8(s, o + 1); head.writeUInt16LE(1, o + 4); head.writeUInt16LE(32, o + 6); head.writeUInt32LE(b.length, o + 8); head.writeUInt32LE(off, o + 12); off += b.length; });
+  put('web/favicon.ico', Buffer.concat([head, ...imgs.map(([, b]) => b)]));
+}
 put('web/manifest-icons.json', JSON.stringify([
   { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
   { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+  { src: 'maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
   { src: 'maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
 ], null, 2));
 
