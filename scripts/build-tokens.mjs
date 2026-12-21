@@ -261,7 +261,7 @@ ${space.map((s) => `    val f${s.key} = ${px(s.value)}.dp`).join('\n')}
 ${radius.filter((r) => r.key !== 'pill').map((r) => `    val radius${pascal(r.key)} = ${px(r.value)}.dp`).join('\n')}
 
     // Sizes
-${size.map((s) => `    val ${camel(s.key)} = ${px(s.value)}.dp`).join('\n')}
+${size.map((s) => `    val ${s.key === 'icon' ? 'iconInline' : s.key === 'icon-lg' ? 'icon' : camel(s.key)} = ${px(s.value)}.dp`).join('\n')}
 
     // v1 names
     val s1 = f3; val s2 = f5; val s3 = f8; val s4 = f13; val s5 = f21; val s6 = f34; val s7 = f55; val s8 = f89
@@ -291,7 +291,7 @@ ${colors.filter((c) => c.key !== 'scrim').map((c) => `    <color name="d_${c.key
     <color name="widget_background">@color/d_surface</color>
     <color name="widget_text_primary">@color/d_fg</color>
     <color name="widget_text_secondary">@color/d_fg_muted</color>
-    <color name="widget_accent">@color/d_primary</color>
+    <color name="widget_accent">${mode === 'dark' ? '#2E2E2E' : '#0A0A0A'}</color>
     <color name="widget_secondary">${mode === 'dark' ? '#404040' : '#525252'}</color>
     <color name="widget_recording">@color/d_signal</color>
 </resources>

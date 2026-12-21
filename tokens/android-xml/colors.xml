@@ -21,7 +21,7 @@
     <color name="widget_background">@color/d_surface</color>
     <color name="widget_text_primary">@color/d_fg</color>
     <color name="widget_text_secondary">@color/d_fg_muted</color>
-    <color name="widget_accent">@color/d_primary</color>
+    <color name="widget_accent">#0A0A0A</color>
     <color name="widget_secondary">#525252</color>
     <color name="widget_recording">@color/d_signal</color>
 </resources>

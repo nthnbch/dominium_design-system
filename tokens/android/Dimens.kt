@@ -26,8 +26,8 @@ object Dimens {
     val radiusSheet = 34.dp
 
     // Sizes
-    val icon = 21.dp
-    val iconLg = 34.dp
+    val iconInline = 21.dp
+    val icon = 34.dp
     val controlSm = 34.dp
     val control = 55.dp
     val controlXl = 89.dp
