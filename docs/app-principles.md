@@ -23,7 +23,7 @@ Rules: user-facing wording (no commit hashes), bold lead-in per bullet, always s
 
 ## In-app update (opt-in, GitHub releases)
 
-Apps are distributed as signed APKs on GitHub, so they update themselves from the **latest release**. The reference implementation is the Kalendar app (`data/Updater.kt` and its settings screen). The pattern:
+Apps are distributed as signed APKs on GitHub, so they update themselves from the **latest release**. The reference implementation is the Kalendium app (`data/Updater.kt` and its settings screen). The pattern:
 
 1. **Source of truth:** `GET https://api.github.com/repos/<owner>/<repo>/releases/latest` (header `Accept: application/vnd.github+json`). Read `tag_name` (strip the leading `v`) and the first asset whose name ends in `.apk` (`browser_download_url`). Any failure returns "unknown", never an error dialog.
 2. **Version compare:** split on `.` and `-`, compare numerically part by part against `BuildConfig.VERSION_NAME`.
@@ -38,14 +38,14 @@ Principles:
 - Nothing about the user or their data is ever sent (only a plain GET to GitHub).
 - Same signing key as the installed app, or Android refuses the update.
 
-Recommended UX on top of the Kalendar baseline (apps should converge on this):
+Recommended UX on top of the Kalendium baseline (apps should converge on this):
 
 - A **banner** at the top of the home screen when a newer version exists ("Version X available", Update / Later), dismissible per version.
 - **Release notes** (the release `body` field of the API response) shown in the update dialog before downloading.
 - A **determinate progress bar** during download (use `Content-Length` of the response; indeterminate if absent), with cancel.
-- A mere "open release page" fallback for builds that must not request the install permission (the FossRec 3.3 variant did only that).
+- A mere "open release page" fallback for builds that must not request the install permission (the Recordium 3.3 variant did only that).
 
-Kalendar itself shows a status line ("Checking...", "Downloading...") rather than a progress bar and does not display release notes yet.
+Kalendium itself shows a status line ("Checking...", "Downloading...") rather than a progress bar and does not display release notes yet.
 
 ## Languages
 

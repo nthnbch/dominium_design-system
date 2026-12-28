@@ -193,18 +193,18 @@
 &lt;link rel="preload" href="fonts/web/inter-latin.woff2" as="font" type="font/woff2" crossorigin&gt;
 &lt;link rel="stylesheet" href="css/dominium.css"&gt;
 
-&lt;header class="d-topbar"&gt;&lt;h1 class="d-topbar__title d-brand"&gt;Kalendar&lt;/h1&gt;&lt;/header&gt;
+&lt;header class="d-topbar"&gt;&lt;h1 class="d-topbar__title d-brand"&gt;Kalendium&lt;/h1&gt;&lt;/header&gt;
 &lt;button class="d-btn"&gt;Enregistrer&lt;/button&gt;</code></pre></div>
   <div id="p-android" role="tabpanel" aria-labelledby="t-android" class="code code--standalone" hidden><pre><code>// 1. Copier tokens/android/*.kt dans ui/theme (corriger le package)
 // 2. Copier les polices dans res/font/ : inter_variable.ttf, dominiumfraktur_bold.ttf
-// 3. Générer l’icône : npm run icon -- K --out ../kalendar/icon
+// 3. Générer l’icône : npm run icon -- K --out ../kalendium/icon
 setContent {
     AppTheme { // dynamicColor = false : jamais de couleurs du fond d’écran
         Surface(Modifier.fillMaxSize()) { HomeScreen() }
     }
 }</code></pre></div>
   <div id="p-ios" role="tabpanel" aria-labelledby="t-ios" class="code code--standalone" hidden><pre><code>// 1. Ajouter tokens/ios/DominiumTokens.swift et les deux polices (UIAppFonts)
-Text("Kalendar")
+Text("Kalendium")
     .font(.custom("DominiumFraktur-Bold", size: Dominium.TypeScale.brand))
 VStack(spacing: Dominium.Space.f21) { … }
     .background(Dominium.Colors.bg)</code></pre></div>

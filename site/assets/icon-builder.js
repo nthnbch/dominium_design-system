@@ -69,7 +69,7 @@
   // Family row
   const fam = document.querySelector('[data-family]');
   if (fam) {
-    const apps = [['K', 'Kalendar', 'dark'], ['F', 'FossRec', 'dark'], ['N', 'Notes', 'light'], ['M', 'Météo', 'dark'], ['b', 'budget', 'light'], ['D', 'Dominium', 'dark'], ['C', 'Contacts', 'light'], ['&', 'Liens', 'dark']];
+    const apps = [['K', 'Kalendium', 'dark'], ['R', 'Recordium', 'dark'], ['N', 'Notes', 'light'], ['M', 'Météo', 'dark'], ['b', 'budget', 'light'], ['D', 'Dominium', 'dark'], ['C', 'Contacts', 'light'], ['&', 'Liens', 'dark']];
     const row = apps.map(([l, n, v]) => `<span class="homescreen__app">${cls(I.iconSVG({ glyph: G[l], variant: v, shape: 'rounded' }), '')}${n}</span>`).join('');
     fam.innerHTML = home('light', 'Exemple de famille, fond clair', row) + home('dark', 'Exemple de famille, fond sombre', row);
   }

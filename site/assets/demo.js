@@ -8,7 +8,7 @@
   if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
   const scale = Number(q.get('scale'));
   if (scale >= 1 && scale <= 2) root.style.fontSize = `${scale * 100}%`;
-  const TITLES = { home: 'Kalendar', form: 'Nouvel événement', settings: 'Réglages', empty: 'Recherche', dialog: 'Réglages' };
+  const TITLES = { home: 'Kalendium', form: 'Nouvel événement', settings: 'Réglages', empty: 'Recherche', dialog: 'Réglages' };
 
   document.addEventListener('DOMContentLoaded', () => {
     const title = document.querySelector('[data-title]');
@@ -16,7 +16,7 @@
       const screen = name === 'dialog' ? 'settings' : name;
       root.dataset.screen = screen;
       document.querySelectorAll('[data-screen]').forEach((s) => { s.hidden = s.dataset.screen !== screen; });
-      title.textContent = TITLES[name] || 'Kalendar';
+      title.textContent = TITLES[name] || 'Kalendium';
       title.classList.toggle('d-brand', screen === 'home');
       document.querySelectorAll('[data-go]').forEach((a) => {
         if (a.tagName === 'A') a.toggleAttribute('aria-current', a.dataset.go === screen) || a.removeAttribute('aria-current');

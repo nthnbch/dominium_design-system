@@ -48,7 +48,7 @@ npm run check                        # WCAG contrast of every token pair + site 
 npm run dev                          # http://localhost:4173
 npm run lighthouse                   # every page, mobile + desktop, fails under 100
 npm run icon -- K                    # full app-icon set for the letter K (white on black)
-npm run icon -- F --variant light --out ../fossrec/icon
+npm run icon -- R --variant light --out ../recordium/icon
 ```
 
 Edit sources only (`tokens/dominium.tokens.json`, `css/*.css`, `site/*.html`, `brand/icon-core.mjs`); everything else is generated and CI fails if it is out of date.

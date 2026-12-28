@@ -23,7 +23,7 @@ Every Dominium app is identified by **one DominiumFraktur letter**, white on bla
 ```sh
 npm run icon -- K                          # white K on black, into out/icons/K-dark
 npm run icon -- k --variant light          # black lowercase k on white
-npm run icon -- F --out ../fossrec/icon    # custom output folder
+npm run icon -- R --out ../recordium/icon    # custom output folder
 ```
 
 Output:
@@ -43,6 +43,6 @@ Copy `android/res/*` into `app/src/main/res/`. Or use the live builder on the do
 
 ## Rules
 
-- Pick a letter that evokes the app (K Kalendar, F FossRec). If two apps share an initial, one takes the lowercase or the other variant.
+- Pick a letter that evokes the app (K Kalendium, R Recordium). If two apps share an initial, one takes the lowercase or the other variant.
 - Keep one variant per app, forever (users find apps by shape and contrast).
 - Check on a light wallpaper, a dark wallpaper and in themed (monochrome) mode.

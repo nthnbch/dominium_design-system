@@ -2,7 +2,7 @@
 // Generates a complete app-icon set from one DominiumFraktur letter.
 //   npm run icon -- K                     # white K on black (default), output in out/icons/K-dark
 //   npm run icon -- k --variant light     # black k on white
-//   npm run icon -- F --out ../fossrec/icons
+//   npm run icon -- R --out ../recordium/icons
 // Output: Android adaptive icon (vector foreground + monochrome, legacy PNGs), iOS 1024, PWA set, SVG sources.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
