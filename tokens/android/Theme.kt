@@ -18,7 +18,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
-import com.example.app.R // res/font/inter_variable.ttf + unifrakturcook_bold.ttf
+import com.example.app.R // res/font/inter_variable.ttf + dominiumfraktur_bold.ttf
 import androidx.compose.ui.unit.sp
 
 private val LightColors = lightColorScheme(
@@ -97,8 +97,8 @@ val InterFamily = FontFamily(
     }
 )
 
-/** UnifrakturCook Bold, the Dominium brand/display face (`--d-font-display`). */
-val BrandFamily = FontFamily(Font(R.font.unifrakturcook_bold, FontWeight.Bold))
+/** DominiumFraktur Bold, the Dominium brand/display face (`--d-font-display`). */
+val BrandFamily = FontFamily(Font(R.font.dominiumfraktur_bold, FontWeight.Bold))
 
 /** Type roles from tokens (TypeScale in Dimens.kt): line heights are φ for body, √φ for labels. */
 private val AppTypography = Typography(
@@ -114,7 +114,7 @@ private val AppTypography = Typography(
     labelSmall = TextStyle(fontFamily = InterFamily, fontSize = 11.sp, lineHeight = 16.sp),
 )
 
-/** Brand title (app name on the home or top bar). The only place UnifrakturCook is used. */
+/** Brand title (app name on the home or top bar). The only place DominiumFraktur is used. */
 val BrandTitle = TextStyle(fontFamily = BrandFamily, fontSize = 34.sp, lineHeight = 36.sp)
 
 /** Dominium radii: 5 / 13 (buttons, fields) / 21 (cards) / 34 (large blocks). */

@@ -1,6 +1,6 @@
-/** Dominium design tokens v2.0.0. GENERATED from tokens/dominium.tokens.json by scripts/build-tokens.mjs: do not edit by hand. */
+/** Dominium design tokens v2.1.0. GENERATED from tokens/dominium.tokens.json by scripts/build-tokens.mjs: do not edit by hand. */
 export const tokens = {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "phi": 1.618033988749895,
   "color": {
     "bg": {
@@ -148,6 +148,7 @@ export const tokens = {
   },
   "font": {
     "display": [
+      "DominiumFraktur",
       "UnifrakturCook",
       "UnifrakturMaguntia",
       "serif"
@@ -335,6 +336,7 @@ export const tokens = {
     },
     "brand": {
       "fontFamily": [
+        "DominiumFraktur",
         "UnifrakturCook",
         "UnifrakturMaguntia",
         "serif"

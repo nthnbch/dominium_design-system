@@ -6,12 +6,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Dominium Design System</title>
-<meta name="description" content="Le design system de la famille d’apps Dominium : noir et blanc pur, nombre d’or, UnifrakturCook et Inter. Jetons, composants, icônes et règles pour web, Android et iOS.">
+<meta name="description" content="Le design system de la famille d’apps Dominium : noir et blanc pur, nombre d’or, DominiumFraktur et Inter. Jetons, composants, icônes et règles pour web, Android et iOS.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAFA">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0A">
 <meta property="og:title" content="Vue d’ensemble · Dominium Design System">
-<meta property="og:description" content="Le design system de la famille d’apps Dominium : noir et blanc pur, nombre d’or, UnifrakturCook et Inter. Jetons, composants, icônes et règles pour web, Android et iOS.">
+<meta property="og:description" content="Le design system de la famille d’apps Dominium : noir et blanc pur, nombre d’or, DominiumFraktur et Inter. Jetons, composants, icônes et règles pour web, Android et iOS.">
 <meta property="og:image" content="assets/og.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -77,7 +77,7 @@
     <span class="d-brand" aria-hidden="true">Dominium</span>
     <span class="site-logo__ds" aria-hidden="true">Design System</span>
   </a>
-  <span class="d-tag site-version">v2.0.0</span>
+  <span class="d-tag site-version">v2.1.0</span>
   <div class="site-theme d-segmented" role="radiogroup" aria-label="Thème">
     <label><input type="radio" name="site-theme" value="system" checked><span><svg class="d-icon" aria-hidden="true"><use href="#i-monitor"/></svg><span class="d-sr-only">Système</span></span></label>
     <label><input type="radio" name="site-theme" value="light"><span><svg class="d-icon" aria-hidden="true"><use href="#i-sun"/></svg><span class="d-sr-only">Clair</span></span></label>
@@ -150,12 +150,12 @@
     <a class="d-card principle" href="typographie.html">
       <span class="principle__n" aria-hidden="true">III</span>
       <h3 class="d-card__title">Deux voix, pas trois</h3>
-      <p class="d-muted">UnifrakturCook signe la marque, Inter dit tout le reste. Rien d’autre.</p>
+      <p class="d-muted">DominiumFraktur signe la marque, Inter dit tout le reste. Rien d’autre.</p>
     </a>
     <a class="d-card principle" href="marque.html">
       <span class="principle__n" aria-hidden="true">IV</span>
       <h3 class="d-card__title">Une lettre, une app</h3>
-      <p class="d-muted">Chaque icône d’app est une lettre UnifrakturCook, noire sur blanc ou blanche sur noir.</p>
+      <p class="d-muted">Chaque icône d’app est une lettre DominiumFraktur, noire sur blanc ou blanche sur noir.</p>
     </a>
   </div>
 </section>
@@ -196,7 +196,7 @@
 &lt;header class="d-topbar"&gt;&lt;h1 class="d-topbar__title d-brand"&gt;Kalendar&lt;/h1&gt;&lt;/header&gt;
 &lt;button class="d-btn"&gt;Enregistrer&lt;/button&gt;</code></pre></div>
   <div id="p-android" role="tabpanel" aria-labelledby="t-android" class="code code--standalone" hidden><pre><code>// 1. Copier tokens/android/*.kt dans ui/theme (corriger le package)
-// 2. Copier les polices dans res/font/ : inter_variable.ttf, unifrakturcook_bold.ttf
+// 2. Copier les polices dans res/font/ : inter_variable.ttf, dominiumfraktur_bold.ttf
 // 3. Générer l’icône : npm run icon -- K --out ../kalendar/icon
 setContent {
     AppTheme { // dynamicColor = false : jamais de couleurs du fond d’écran
@@ -205,7 +205,7 @@ setContent {
 }</code></pre></div>
   <div id="p-ios" role="tabpanel" aria-labelledby="t-ios" class="code code--standalone" hidden><pre><code>// 1. Ajouter tokens/ios/DominiumTokens.swift et les deux polices (UIAppFonts)
 Text("Kalendar")
-    .font(.custom("UnifrakturCook-Bold", size: Dominium.TypeScale.brand))
+    .font(.custom("DominiumFraktur-Bold", size: Dominium.TypeScale.brand))
 VStack(spacing: Dominium.Space.f21) { … }
     .background(Dominium.Colors.bg)</code></pre></div>
 </section>
@@ -216,7 +216,7 @@ VStack(spacing: Dominium.Space.f21) { … }
   <a class="d-card site-pager__next" href="principes.html"><span class="d-card__meta">Suivant</span><span class="site-pager__t">Principes clefs</span></a>
 </nav>
 <footer class="site-footer">
-  <p><span class="d-brand">Dominium</span> Design System v2.0.0. Code MIT, polices SIL OFL 1.1.</p>
+  <p><span class="d-brand">Dominium</span> Design System v2.1.0. Code MIT, polices SIL OFL 1.1.</p>
   <p class="d-muted">Aucun cookie, aucun traceur, aucune requête tierce. Cette page fonctionne hors-ligne.</p>
 </footer>
 <!-- /@footer -->

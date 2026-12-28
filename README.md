@@ -32,7 +32,7 @@ The visual language of the Dominium family of apps, packaged so any app (web, An
 |---|---|
 | [`tokens/`](tokens) | **`dominium.tokens.json`** (W3C DTCG, the only source) → generated `tokens.css`, `tokens.ts`, `tokens.json`, Compose `Color.kt` / `Dimens.kt` (+ hand-written `Theme.kt`), Android XML (`colors`, `colors-night`, `dimens`), SwiftUI `DominiumTokens.swift`. v1 files in `legacy/` |
 | [`css/`](css) | `base.css` + `components.css` → `dominium.css` (tokens + base + components, in `@layer`s) |
-| [`fonts/`](fonts) | UnifrakturCook Bold and Inter variable (TTF for apps, subset WOFF2 in `web/`), SIL OFL |
+| [`fonts/`](fonts) | DominiumFraktur Bold and Inter variable (TTF for apps, subset WOFF2 in `web/`), SIL OFL |
 | [`brand/`](brand) | App-icon engine, glyph outlines, the system's own icon |
 | [`icons/`](icons) | Interface icon sprite (stroke φ) and the reference Android launcher set |
 | [`site/`](site) | Documentation site and demo app (static HTML, no framework) |
@@ -56,7 +56,7 @@ Edit sources only (`tokens/dominium.tokens.json`, `css/*.css`, `site/*.html`, `b
 ## Quick start
 
 - **Web:** copy `css/dominium.css` and `fonts/web/`, then `<link rel="stylesheet" href="css/dominium.css">`. Use `.d-*` classes and `--d-*` variables. Dark mode follows the system; force with `data-theme="dark"` / `"light"` on any element.
-- **Android / Compose:** copy `tokens/android/*.kt` into `ui/theme`, fix the package and `R` import, copy the two TTFs to `res/font/` (`inter_variable.ttf`, `unifrakturcook_bold.ttf`), wrap the app in `AppTheme { }` (dynamic colour off). XML views: copy `tokens/android-xml/` into `values/` and `values-night/`.
+- **Android / Compose:** copy `tokens/android/*.kt` into `ui/theme`, fix the package and `R` import, copy the two TTFs to `res/font/` (`inter_variable.ttf`, `dominiumfraktur_bold.ttf`), wrap the app in `AppTheme { }` (dynamic colour off). XML views: copy `tokens/android-xml/` into `values/` and `values-night/`.
 - **iOS:** add `tokens/ios/DominiumTokens.swift` and both fonts (`UIAppFonts`), use `Dominium.Colors.*`, `Dominium.Space.f21`…
 - **App icon:** `npm run icon -- <letter>` or the generator on `site/marque.html`.
 
@@ -65,12 +65,12 @@ Edit sources only (`tokens/dominium.tokens.json`, `css/*.css`, `site/*.html`, `b
 1. No hue: greys only. Red only for danger and recording, always with text or an icon.
 2. Every size is a Fibonacci number (3 5 8 13 21 34 55 89 144 233 377) or a power of φ; durations too (89 / 144 / 233 / 377 ms).
 3. Never hard-code a colour or size: use a semantic token. Check light and dark.
-4. UnifrakturCook for the brand title and the app-icon letter only; Inter for all text.
+4. DominiumFraktur for the brand title and the app-icon letter only; Inter for all text.
 5. Touch targets 55, text contrast ≥ 4.5:1, control borders ≥ 3:1, works at 200 % text.
 
 ## En français
 
-Ce dépôt est le design system « Dominium » : noir et blanc pur (rouge uniquement pour le danger ou l’enregistrement), proportions du nombre d’or (espacements de Fibonacci, typographie 1rem × φ^(n/4), interlignage φ, colonnes 1 : φ, durées 89 / 144 / 233 / 377 ms), titre de marque en UnifrakturCook et texte en Inter. Chaque app a pour icône une seule lettre UnifrakturCook, blanche sur noir ou noire sur blanc, générée par `npm run icon -- <lettre>`. Le site de documentation (`site/`, en français) présente principes, fondations, composants, accessibilité, sécurité, gouvernance, et un aperçu instantané sur ordinateur, iPhone et Android. Licence MIT (polices : SIL OFL).
+Ce dépôt est le design system « Dominium » : noir et blanc pur (rouge uniquement pour le danger ou l’enregistrement), proportions du nombre d’or (espacements de Fibonacci, typographie 1rem × φ^(n/4), interlignage φ, colonnes 1 : φ, durées 89 / 144 / 233 / 377 ms), titre de marque en DominiumFraktur et texte en Inter. Chaque app a pour icône une seule lettre DominiumFraktur, blanche sur noir ou noire sur blanc, générée par `npm run icon -- <lettre>`. Le site de documentation (`site/`, en français) présente principes, fondations, composants, accessibilité, sécurité, gouvernance, et un aperçu instantané sur ordinateur, iPhone et Android. Licence MIT (polices : SIL OFL).
 
 ## License
 

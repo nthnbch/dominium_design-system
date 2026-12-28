@@ -64,8 +64,8 @@ def render(name: str, t: dict) -> None:
     # golden spiral bleeding off the right edge
     golden_spiral(d, 789 * S, 17 * S, 4.2 * S, t["line"], 3 * S)
 
-    # brand title, UnifrakturCook
-    brand = ImageFont.truetype(str(FONTS / "UnifrakturCook-Bold.ttf"), 178 * S)
+    # brand title, DominiumFraktur
+    brand = ImageFont.truetype(str(FONTS / "DominiumFraktur-Bold.ttf"), 178 * S)
     d.text((89 * S, 300 * S), "Dominium", font=brand, fill=t["fg"], anchor="ls")
 
     # tagline, Inter

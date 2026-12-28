@@ -32,7 +32,7 @@ Touch targets must still be at least 48 dp: 55 satisfies it, 34 alone does not (
 
 ## 3. Typography
 
-- **UnifrakturCook** (blackletter) for the **brand title only**: the app name on the home or top bar, never for buttons, labels or body.
+- **DominiumFraktur** (blackletter) for the **brand title only**: the app name on the home or top bar, never for buttons, labels or body.
 - **Inter** (variable, weights 400-800) for all other text.
 - Optional mono (`JetBrains Mono`) only for code.
 - Fonts and snippets: [`../fonts/README.md`](../fonts/README.md).
@@ -51,7 +51,7 @@ Short and quiet, Fibonacci durations: 89 / 144 / 233 / 377 ms, `cubic-bezier(0.4
 - [ ] Reviewed in **light and dark**.
 - [ ] Contrast at least 4.5:1 for text and 3:1 for control borders (`npm run check` verifies every token pair).
 - [ ] Red used only for danger or recording.
-- [ ] Only the brand title uses UnifrakturCook.
+- [ ] Only the brand title uses DominiumFraktur.
 - [ ] Spacing and radii are Fibonacci numbers.
 - [ ] Reduced-motion and large font scale (200%) tested.
 - [ ] Reuse an existing component before creating a new one.

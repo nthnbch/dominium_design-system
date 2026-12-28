@@ -1,6 +1,6 @@
 # Brand: the app-icon monogram
 
-Every Dominium app is identified by **one UnifrakturCook letter**, white on black (default) or black on white. Nothing else: no second letter, no pictogram, no gradient, no colour.
+Every Dominium app is identified by **one DominiumFraktur letter**, white on black (default) or black on white. Nothing else: no second letter, no pictogram, no gradient, no colour.
 
 ## Geometry (all from φ)
 
@@ -14,7 +14,7 @@ Every Dominium app is identified by **one UnifrakturCook letter**, white on blac
 
 ## Files
 
-- `glyphs.json`: outlines of A–Z, a–z, 0–9 and `&` extracted from `fonts/UnifrakturCook-Bold.ttf` (`npm run build`). Icons are real vector paths, so no font is needed on the device.
+- `glyphs.json`: outlines of A–Z, a–z, 0–9 and `&` extracted from `fonts/DominiumFraktur-Bold.ttf` (`npm run build`). Icons are real vector paths, so no font is needed on the device.
 - `icon-core.mjs`: the engine (pure functions) shared by the CLI and the docs site.
 - `dominium/`: the design system's own "D" icon.
 

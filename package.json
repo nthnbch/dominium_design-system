@@ -1,6 +1,6 @@
 {
   "name": "dominium-design-system",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Dominium design system: tokens, components, brand and documentation site.",
   "license": "MIT",
@@ -10,6 +10,7 @@
   },
   "scripts": {
     "build": "node scripts/build-tokens.mjs && node scripts/build-glyphs.mjs && node scripts/build-fonts.mjs && node scripts/build-site.mjs",
+    "fraktur": "python3 scripts/build-fraktur.py",
     "tokens": "node scripts/build-tokens.mjs",
     "icon": "node scripts/make-icon.mjs",
     "check": "node scripts/check-contrast.mjs && node scripts/check-site.mjs",

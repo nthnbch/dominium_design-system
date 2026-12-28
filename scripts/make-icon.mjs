@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generates a complete app-icon set from one UnifrakturCook letter.
+// Generates a complete app-icon set from one DominiumFraktur letter.
 //   npm run icon -- K                     # white K on black (default), output in out/icons/K-dark
 //   npm run icon -- k --variant light     # black k on white
 //   npm run icon -- F --out ../fossrec/icons

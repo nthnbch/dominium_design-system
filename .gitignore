@@ -18,3 +18,7 @@ keystore.properties
 # Build output
 out/
 .lighthouse/
+
+# Local presentations, never pushed
+/presentation/
+.venv/

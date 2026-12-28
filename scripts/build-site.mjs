@@ -25,7 +25,7 @@ const core = rd('brand/icon-core.mjs');
 const names = [...core.matchAll(/export (?:const|function) (\w+)/g)].map((m) => m[1]);
 wr('site/assets/icon-core.js', `/* GENERATED from brand/icon-core.mjs */\n(() => {\n${core.replace(/export (const|function)/g, '$1')}\nwindow.DominiumIcon = { ${names.join(', ')} };\n})();\n`);
 const glyphs = JSON.parse(rd('brand/glyphs.json'));
-wr('site/assets/glyphs.js', `/* GENERATED: UnifrakturCook outlines (SIL OFL 1.1) */\nwindow.DominiumGlyphs = ${JSON.stringify(glyphs)};\n`);
+wr('site/assets/glyphs.js', `/* GENERATED: DominiumFraktur outlines (SIL OFL 1.1) */\nwindow.DominiumGlyphs = ${JSON.stringify(glyphs)};\n`);
 
 // ── 3. The design system's own icon: D, white on black ──────────────────────
 const D = glyphs.glyphs.D;
@@ -55,18 +55,18 @@ for (const dir of ['brand/dominium']) {
 // ── 4. Pages ─────────────────────────────────────────────────────────────────
 export const NAV = [
   { group: 'Démarrer', pages: [
-    ['index', 'Vue d’ensemble', 'Le design system de la famille d’apps Dominium : noir et blanc pur, nombre d’or, UnifrakturCook et Inter. Jetons, composants, icônes et règles pour web, Android et iOS.'],
+    ['index', 'Vue d’ensemble', 'Le design system de la famille d’apps Dominium : noir et blanc pur, nombre d’or, DominiumFraktur et Inter. Jetons, composants, icônes et règles pour web, Android et iOS.'],
     ['principes', 'Principes clefs', 'Les huit principes qui guident chaque décision de design Dominium : noir et blanc, nombre d’or, une seule voix typographique, accessibilité, vie privée, hors-ligne.'],
     ['ressources', 'Ressources', 'Télécharger les jetons, polices, composants CSS, thèmes Android Compose et SwiftUI, et générer les icônes d’app Dominium.'],
   ] },
   { group: 'Fondations', pages: [
     ['couleurs', 'Couleurs', 'Palette Dominium : gris sans teinte, un seul rouge, jetons sémantiques clair et sombre avec contrastes WCAG vérifiés.'],
-    ['typographie', 'Typographie', 'UnifrakturCook pour le titre de marque, Inter pour tout le reste, échelle typographique 1rem × φ^(n/4) et interlignage φ.'],
+    ['typographie', 'Typographie', 'DominiumFraktur pour le titre de marque, Inter pour tout le reste, échelle typographique 1rem × φ^(n/4) et interlignage φ.'],
     ['proportions', 'Nombre d’or', 'Le nombre d’or φ dans Dominium : espacements de Fibonacci, rayons, tailles, grille 1 : φ, points de rupture et durées d’animation.'],
     ['iconographie', 'Iconographie', 'Les icônes d’interface Dominium : grille 24, trait φ, extrémités arrondies, sans remplissage, tailles 21 et 34.'],
   ] },
   { group: 'Marque', pages: [
-    ['marque', 'Marque et icônes d’app', 'Le monogramme UnifrakturCook des apps Dominium : une lettre noire sur blanc ou blanche sur noir, avec générateur d’icônes Android, iOS et web.'],
+    ['marque', 'Marque et icônes d’app', 'Le monogramme DominiumFraktur des apps Dominium : une lettre noire sur blanc ou blanche sur noir, avec générateur d’icônes Android, iOS et web.'],
   ] },
   { group: 'Composants', pages: [
     ['composants', 'Composants', 'Boutons, champs, interrupteurs, cartes, listes, bannières, dialogues et barres de navigation Dominium, avec états, code et règles d’accessibilité.'],

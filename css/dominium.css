@@ -1,4 +1,4 @@
-/*! Dominium design tokens v2.0.0. GENERATED from tokens/dominium.tokens.json by scripts/build-tokens.mjs: do not edit by hand. */
+/*! Dominium design tokens v2.1.0. GENERATED from tokens/dominium.tokens.json by scripts/build-tokens.mjs: do not edit by hand. */
 /*
  * Usage: <link rel="stylesheet" href="tokens.css">
  * Theme: follows prefers-color-scheme. Force with class .light / .dark or [data-theme="light|dark"]
@@ -95,7 +95,7 @@
   --d-size-container: 1597px;
 
   /* Fonts */
-  --d-font-display: 'UnifrakturCook', 'UnifrakturMaguntia', serif;
+  --d-font-display: 'DominiumFraktur', 'UnifrakturCook', 'UnifrakturMaguntia', serif;
   --d-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Roboto', sans-serif;
   --d-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'Menlo', monospace;
 
@@ -143,7 +143,7 @@
   --d-tracking-caption: 0.02em;
   --d-type-overline: 700 0.786rem/1.272 'Inter', system-ui, -apple-system, 'Segoe UI', 'Roboto', sans-serif;
   --d-tracking-overline: 0.08em;
-  --d-type-brand: 700 2.058rem/1.05 'UnifrakturCook', 'UnifrakturMaguntia', serif;
+  --d-type-brand: 700 2.058rem/1.05 'DominiumFraktur', 'UnifrakturCook', 'UnifrakturMaguntia', serif;
   --d-tracking-brand: 0;
 
   /* Layout */
@@ -283,8 +283,8 @@
   font-display: swap;
 }
 @font-face {
-  font-family: 'UnifrakturCook';
-  src: url('../fonts/web/unifrakturcook-bold-latin.woff2') format('woff2');
+  font-family: 'DominiumFraktur';
+  src: url('../fonts/web/dominiumfraktur-bold-latin.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;

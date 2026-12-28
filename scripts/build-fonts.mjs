@@ -13,7 +13,7 @@ chars += '‘’‚“”„–—…•·′″‹›€→←↑↓↗≈≠�
 
 const jobs = [
   ['fonts/inter_variable.ttf', 'inter-latin.woff2'],
-  ['fonts/UnifrakturCook-Bold.ttf', 'unifrakturcook-bold-latin.woff2'],
+  ['fonts/DominiumFraktur-Bold.ttf', 'dominiumfraktur-bold-latin.woff2'],
 ];
 for (const dest of ['fonts/web', 'site/assets/fonts']) mkdirSync(join(root, dest), { recursive: true });
 for (const [src, name] of jobs) {
