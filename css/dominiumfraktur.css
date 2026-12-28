@@ -1,0 +1,26 @@
+/* DominiumFraktur library: the four alternatives to the default face, which css/dominium.css declares.
+   A browser only downloads the ones a page uses. Example: font: 700 3rem/1.2 'DominiumFraktur Impact'; */
+@font-face {
+  font-family: 'DominiumFraktur Impact';
+  src: url('../fonts/web/dominiumfraktur-impact-latin.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DominiumFraktur Slide';
+  src: url('../fonts/web/dominiumfraktur-slide-latin.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DominiumFraktur Realist';
+  src: url('../fonts/web/dominiumfraktur-realist-latin.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DominiumFraktur BisVertical';
+  src: url('../fonts/web/dominiumfraktur-bisvertical-latin.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}

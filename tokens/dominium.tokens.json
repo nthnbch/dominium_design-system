@@ -1,6 +1,6 @@
 {
   "$description": "Dominium design tokens, single source of truth (W3C Design Tokens Community Group format). Edit this file, then run `npm run tokens`. Every other token file is generated.",
-  "$extensions": { "ch.dominium": { "version": "2.1.0" } },
+  "$extensions": { "ch.dominium": { "version": "2.2.0" } },
 
   "primitive": {
     "color": {

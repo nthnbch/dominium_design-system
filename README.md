@@ -32,7 +32,7 @@ The visual language of the Dominium family of apps, packaged so any app (web, An
 |---|---|
 | [`tokens/`](tokens) | **`dominium.tokens.json`** (W3C DTCG, the only source) → generated `tokens.css`, `tokens.ts`, `tokens.json`, Compose `Color.kt` / `Dimens.kt` (+ hand-written `Theme.kt`), Android XML (`colors`, `colors-night`, `dimens`), SwiftUI `DominiumTokens.swift`. v1 files in `legacy/` |
 | [`css/`](css) | `base.css` + `components.css` → `dominium.css` (tokens + base + components, in `@layer`s) |
-| [`fonts/`](fonts) | DominiumFraktur Bold and Inter variable (TTF for apps, subset WOFF2 in `web/`), SIL OFL |
+| [`fonts/`](fonts) | DominiumFraktur Bold, its four alternatives (`library/`) and Inter variable (TTF for apps, subset WOFF2 in `web/`), SIL OFL |
 | [`brand/`](brand) | App-icon engine, glyph outlines, the system's own icon |
 | [`icons/`](icons) | Interface icon sprite (stroke φ) and the reference Android launcher set |
 | [`site/`](site) | Documentation site and demo app (static HTML, no framework) |

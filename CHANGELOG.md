@@ -2,6 +2,15 @@
 
 All notable changes. Versions follow [Semantic Versioning](https://semver.org): major = a token or class removed or renamed without alias, minor = additions, patch = fixes.
 
+## 2.2.0 (2026-12-28)
+
+### Added
+- **DominiumFraktur library**: four alternative faces in `fonts/library/` (WOFF2 in `fonts/web/`, declared in `css/dominiumfraktur.css`): **Impact** (shattered from one point), **Slide** (two halves that slid apart), **Realist** (a branching crack) and **BisVertical** (cut in two).
+
+### Changed
+- **DominiumFraktur 2.0**: the default face now crumbles at the bottom right of every letter, digit and `&`. Same file names, family name and widths: replace the files, nothing else to change. Icon outlines and every generated icon follow.
+- `scripts/build-fraktur.py` builds the five fonts; the first line of `FACES` is the default.
+
 ## 2.1.0 (2026-12-28)
 
 ### Added

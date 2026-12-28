@@ -1,4 +1,4 @@
-// Dominium design tokens v2.1.0. GENERATED from tokens/dominium.tokens.json by scripts/build-tokens.mjs: do not edit by hand.
+// Dominium design tokens v2.2.0. GENERATED from tokens/dominium.tokens.json by scripts/build-tokens.mjs: do not edit by hand.
 import SwiftUI
 
 public enum Dominium {

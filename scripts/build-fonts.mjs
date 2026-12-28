@@ -14,6 +14,11 @@ chars += '‘’‚“”„–—…•·′″‹›€→←↑↓↗≈≠�
 const jobs = [
   ['fonts/inter_variable.ttf', 'inter-latin.woff2'],
   ['fonts/DominiumFraktur-Bold.ttf', 'dominiumfraktur-bold-latin.woff2'],
+  // the rest of the DominiumFraktur library (css/dominiumfraktur.css)
+  ['fonts/library/DominiumFraktur-Impact.ttf', 'dominiumfraktur-impact-latin.woff2'],
+  ['fonts/library/DominiumFraktur-Slide.ttf', 'dominiumfraktur-slide-latin.woff2'],
+  ['fonts/library/DominiumFraktur-Realist.ttf', 'dominiumfraktur-realist-latin.woff2'],
+  ['fonts/library/DominiumFraktur-BisVertical.ttf', 'dominiumfraktur-bisvertical-latin.woff2'],
 ];
 for (const dest of ['fonts/web', 'site/assets/fonts']) mkdirSync(join(root, dest), { recursive: true });
 for (const [src, name] of jobs) {
