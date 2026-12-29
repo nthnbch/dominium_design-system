@@ -121,24 +121,28 @@
       </section>
 
       <section id="settings" data-screen="settings" aria-label="Réglages" hidden>
-        <div class="d-stack">
-          <h2 class="app-section">Apparence</h2>
-          <div class="d-segmented" role="radiogroup" aria-label="Thème"><label><input type="radio" name="t" checked><span>Système</span></label><label><input type="radio" name="t"><span>Clair</span></label><label><input type="radio" name="t"><span>Sombre</span></label></div>
-          <ul class="d-list">
-            <li><a class="d-list__item" href="#settings"><svg class="d-icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="d-list__text"><span class="d-list__primary">Langue</span><span class="d-list__secondary">Suivre le système</span></span><span class="d-list__trailing">Français<svg class="d-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li>
+        <div class="d-settings">
+          <h2 class="d-settings__title" id="set-look">Apparence</h2>
+          <ul class="d-list" aria-labelledby="set-look">
+            <li class="d-settings__choice"><span class="d-list__primary">Thème</span><div class="d-cluster" role="radiogroup" aria-label="Thème"><label class="d-chip"><input type="radio" name="t" checked>Système</label><label class="d-chip"><input type="radio" name="t">Clair</label><label class="d-chip"><input type="radio" name="t">Sombre</label></div></li>
           </ul>
-          <h2 class="app-section">Mises à jour</h2>
-          <ul class="d-list">
+          <h2 class="d-settings__title" id="set-safe">Sécurité et vie privée</h2>
+          <ul class="d-list" aria-labelledby="set-safe">
+            <li><div class="d-list__item"><label class="d-switch"><input type="checkbox" role="switch"><span class="d-switch__track" aria-hidden="true"></span><span class="d-list__text"><span class="d-list__primary">Verrouiller l’app</span><span class="d-list__secondary">Empreinte, visage ou code à chaque ouverture</span></span></label></div></li>
+            <li><a class="d-list__item" href="#settings"><span class="d-list__text"><span class="d-list__primary">Ce qui sort de l’app</span><span class="d-list__secondary">La liste complète des connexions</span></span><span class="d-list__trailing"><svg class="d-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li>
+          </ul>
+          <h2 class="d-settings__title" id="set-store">Stockage</h2>
+          <ul class="d-list" aria-labelledby="set-store">
+            <li><button class="d-list__item" type="button"><span class="d-list__text"><span class="d-list__primary">Exporter (.ics)</span></span></button></li>
+            <li><button class="d-list__item d-danger" type="button" data-open-dialog="dlg"><span class="d-list__text"><span class="d-list__primary">Effacer toutes les données</span></span></button></li>
+          </ul>
+          <h2 class="d-settings__title" id="set-upd">Mises à jour</h2>
+          <ul class="d-list" aria-labelledby="set-upd">
+            <li><button class="d-list__item" type="button" data-check><span class="d-list__text"><span class="d-list__primary">Rechercher une mise à jour</span><span class="d-list__secondary" data-check-status>Version 3.4 installée</span></span></button></li>
+            <li><progress class="d-progress" max="100" value="0" aria-label="Téléchargement" hidden data-check-progress></progress></li>
             <li><div class="d-list__item"><label class="d-switch"><input type="checkbox" role="switch"><span class="d-switch__track" aria-hidden="true"></span><span class="d-list__text"><span class="d-list__primary">Vérifier chaque jour</span><span class="d-list__secondary">Une seule requête vers GitHub, rien d’autre</span></span></label></div></li>
-            <li><button class="d-list__item" type="button" data-check><svg class="d-icon" aria-hidden="true"><use href="#i-refresh"/></svg><span class="d-list__text"><span class="d-list__primary">Rechercher une mise à jour</span><span class="d-list__secondary" data-check-status>Version 3.4 installée</span></span></button></li>
+            <li><a class="d-list__item" href="#settings"><span class="d-list__text"><span class="d-list__primary">Code source</span><span class="d-list__secondary">github.com/nthnbch/kalendium</span></span><span class="d-list__trailing"><svg class="d-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li>
           </ul>
-          <progress class="d-progress" max="100" value="0" aria-label="Téléchargement" hidden data-check-progress></progress>
-          <h2 class="app-section">Données</h2>
-          <ul class="d-list">
-            <li><button class="d-list__item" type="button"><svg class="d-icon" aria-hidden="true"><use href="#i-download"/></svg><span class="d-list__text"><span class="d-list__primary">Exporter (.ics)</span></span></button></li>
-            <li><button class="d-list__item d-danger" type="button" data-open-dialog="dlg"><svg class="d-icon" aria-hidden="true"><use href="#i-trash"/></svg><span class="d-list__text"><span class="d-list__primary">Effacer toutes les données</span></span></button></li>
-          </ul>
-          <p class="d-muted app-about"><span class="d-brand">Kalendium</span> 3.4 · aucune télémétrie · MIT</p>
         </div>
       </section>
 

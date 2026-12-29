@@ -7,6 +7,7 @@
 | `tokens.css` | Web, PWA, Electron, Tauri, extensions | Link it (or `css/dominium.css`, which includes it). Dark mode follows `prefers-color-scheme`; force with `.light` / `.dark` or `data-theme="light|dark"` on `<html>` or any subtree. |
 | `tokens.ts`, `tokens.json` | JS / TS, React Native, Tailwind, tools | `import { tokens, color, goldenRem, PHI } from './tokens'`; `color('fg-muted', 'dark')`. Numbers are px. |
 | `android/Color.kt`, `Dimens.kt`, `Theme.kt` | Jetpack Compose (Material 3) | Copy into `ui/theme`, fix `package` and the `R` import, wrap the app in `AppTheme { }` (dynamic colour off). `DominiumLight` / `DominiumDark` hold the semantic colours. |
+| `android/SettingsCards.kt` | Jetpack Compose (Material 3) | The settings page parts (`SettingsGroup`, `SettingsToggle`, `SettingsNav`, `SettingsChips`, `SettingsInfo`). Written by hand. Copy into `ui`, fix `package` and the `Dimens` import. |
 | `android-xml/colors.xml`, `colors-night.xml`, `dimens.xml` | Android views, app widgets | `colors.xml` → `res/values/`, `colors-night.xml` → `res/values-night/colors.xml`, `dimens.xml` → `res/values/`. |
 | `ios/DominiumTokens.swift` | SwiftUI (iOS 15+, macOS 12+) | Drop into the target. `Dominium.Colors.fgMuted`, `Dominium.Space.f21`, `Dominium.Font.brand()`. Colours adapt to light / dark. |
 | `legacy/` | | v1 files, reference only. |

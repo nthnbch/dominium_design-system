@@ -21,13 +21,40 @@ Signed with the same release key as 3.3: installs over it normally, your data is
 
 Rules: user-facing wording (no commit hashes), bold lead-in per bullet, always state the signing/upgrade path, one quoted legal note if the app needs one, attach the signed APK named `AppName-X.Y.apk`. If a feature uses a permission, say so plainly (for example "the only use of the internet permission").
 
+## Settings page
+
+Every app has the same settings page, so knowing one is knowing them all. Reference: Picturium, Kalendium, Recordium and Dominium. Parts: `tokens/android/SettingsCards.kt` (Compose), `.d-settings` (web).
+
+**Layout**
+
+- **Title** in DominiumFraktur, 34 sp, with a back arrow when the page is not a tab.
+- One scrolling column, 21 side margins, 34 at the bottom. No sub-pages for a simple choice.
+- Settings are grouped in **titled cards**: title 14 sp Medium, muted, sentence case (no capitals), 34 above and 8 below, indented by 21. Card: `surface`, 1 px `border`, radius 21, 8 vertical padding.
+- No divider between rows and no icon in front of them: the words are enough.
+
+**Rows** (at least 55 high, 21 side padding)
+
+| Row | Use | Compose |
+|---|---|---|
+| Switch | On / off. The **whole row** is the switch. A muted line says what it does | `SettingsToggle` |
+| Link | Opens a page, a dialog or a site: chevron at the end. A web address is shown without `https://` | `SettingsNav` |
+| Action | Acts at once: no chevron. Red text only when it ends or erases something ("Sign out") | `SettingsNav(arrow = false, danger = ...)` |
+| Choice | One among a few: every option visible as chips, never a menu | `SettingsChips` |
+| Information | A name and a muted line, or a status with its button | `SettingsInfo`, `SettingsNote` |
+
+**Order**: Appearance, then what is specific to the app, Security and privacy, Storage, Account, and **Updates last**. Leave out what the app does not have; legal notices may follow Updates.
+
+**Updates card**: the installed version, the status and the button ("Check for updates", then "Download and install"), the automatic check, "What's new", and **"Source code"** with the repository address. No "Download the latest version" link: the app updates itself.
+
+**Accessibility**: group titles are headings; each row is one single item for a screen reader; a disabled switch says why in its muted line; checked at 200% text.
+
 ## In-app update (opt-in, GitHub releases)
 
 Apps are distributed as signed APKs on GitHub, so they update themselves from the **latest release**. The reference implementation is the Kalendium app (`data/Updater.kt` and its settings screen). The pattern:
 
 1. **Source of truth:** `GET https://api.github.com/repos/<owner>/<repo>/releases/latest` (header `Accept: application/vnd.github+json`). Read `tag_name` (strip the leading `v`) and the first asset whose name ends in `.apk` (`browser_download_url`). Any failure returns "unknown", never an error dialog.
 2. **Version compare:** split on `.` and `-`, compare numerically part by part against `BuildConfig.VERSION_NAME`.
-3. **Manual check:** a settings row "Check for updates" moves through states `Idle -> Checking -> UpToDate | Available(version) | Failed`. When `Available`, the same row becomes "Download and install" and shows "Version X available".
+3. **Manual check:** in the Updates card of the settings, "Check for updates" moves through states `Idle -> Checking -> UpToDate | Available(version) | Failed`. When `Available`, the same button becomes "Download and install" and shows "Version X available".
 4. **Download:** stream the APK into `cacheDir/updates/` (old files wiped first) with OkHttp (120 s call timeout).
 5. **Install:** Android never allows a silent install. If `canRequestPackageInstalls()` is false, send the user to `ACTION_MANAGE_UNKNOWN_APP_SOURCES` for the app; otherwise open the APK through a `FileProvider` (`<applicationId>.updates`, `cache-path` `updates/`) with `ACTION_VIEW` and MIME `application/vnd.android.package-archive`. Manifest needs `INTERNET` and `REQUEST_INSTALL_PACKAGES`.
 6. **Background check (optional):** a daily `WorkManager` periodic job (network required) that, only if the user enabled the setting, notifies **once per version** (`lastUpdateNotified`) on a low-importance "updates" channel; tapping opens settings. Needs `POST_NOTIFICATIONS` on Android 13+.

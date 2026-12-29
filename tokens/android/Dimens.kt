@@ -3,7 +3,7 @@ package com.example.app.ui.theme
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// Dominium design tokens v2.2.0. GENERATED from tokens/dominium.tokens.json by scripts/build-tokens.mjs: do not edit by hand.
+// Dominium design tokens v2.3.0. GENERATED from tokens/dominium.tokens.json by scripts/build-tokens.mjs: do not edit by hand.
 
 /** Fibonacci spacing and sizes: each step is ~φ times the previous one. */
 object Dimens {

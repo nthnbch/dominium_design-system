@@ -1,6 +1,6 @@
-/** Dominium design tokens v2.2.0. GENERATED from tokens/dominium.tokens.json by scripts/build-tokens.mjs: do not edit by hand. */
+/** Dominium design tokens v2.3.0. GENERATED from tokens/dominium.tokens.json by scripts/build-tokens.mjs: do not edit by hand. */
 export const tokens = {
-  "version": "2.2.0",
+  "version": "2.3.0",
   "phi": 1.618033988749895,
   "color": {
     "bg": {

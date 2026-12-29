@@ -91,7 +91,7 @@
   // Demo dialogs
   document.querySelectorAll('[data-open-dialog]').forEach((b) => b.addEventListener('click', () => document.getElementById(b.dataset.openDialog).showModal()));
   document.querySelectorAll('dialog [data-close]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
-  document.querySelectorAll('.d-chip').forEach((c) => c.addEventListener('click', () => c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'))));
+  document.querySelectorAll('.d-chip[aria-pressed]').forEach((c) => c.addEventListener('click', () => c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'))));
   document.querySelectorAll('.d-fab').forEach((f) => f.addEventListener('click', () => {
     const on = f.getAttribute('aria-pressed') !== 'true';
     f.setAttribute('aria-pressed', String(on));

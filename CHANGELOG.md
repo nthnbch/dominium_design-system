@@ -2,9 +2,14 @@
 
 All notable changes. Versions follow [Semantic Versioning](https://semver.org): major = a token or class removed or renamed without alias, minor = additions, patch = fixes.
 
-## Unreleased
+## 2.3.0 (2026-12-29)
+
+### Added
+- **Settings page**, the same in every app: titled cards of rows, choices as chips, Updates last. Rules in `docs/app-principles.md`, Compose parts in `tokens/android/SettingsCards.kt`, web classes `.d-settings`, `.d-settings__title`, `.d-settings__choice`, with an example on the components page and in the demo app.
+- `.d-chip` accepts a radio button, for one choice among a few.
 
 ### Changed
+- DominiumFraktur is also used for the **title of the settings page**. Every other page title stays in Inter.
 - The design system has its own letter, **S** (site icons, `brand/dominium/`, sharing image). D belongs to the Dominium app: one letter per app.
 
 ## 2.2.0 (2026-12-28)

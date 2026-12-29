@@ -365,7 +365,7 @@ ${dur.map((d) => `        public static let ${camel(d.key)}: Double = ${parseInt
     }
 
     public enum Font {
-        /// Brand title only (the app name). Never for buttons, labels or body.
+        /// The app name and the settings page title only. Never for buttons, labels or body.
         public static func brand(size: CGFloat = TypeScale.brand) -> SwiftUI.Font { .custom("DominiumFraktur-Bold", size: size) }
         /// Everything else, weights 400-800, scales with Dynamic Type.
         public static func sans(size: CGFloat = TextSize.base, relativeTo style: SwiftUI.Font.TextStyle = .body) -> SwiftUI.Font {

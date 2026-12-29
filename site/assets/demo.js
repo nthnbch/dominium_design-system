@@ -17,7 +17,7 @@
       root.dataset.screen = screen;
       document.querySelectorAll('[data-screen]').forEach((s) => { s.hidden = s.dataset.screen !== screen; });
       title.textContent = TITLES[name] || 'Kalendium';
-      title.classList.toggle('d-brand', screen === 'home');
+      title.classList.toggle('d-brand', screen === 'home' || screen === 'settings');
       document.querySelectorAll('[data-go]').forEach((a) => {
         if (a.tagName === 'A') a.toggleAttribute('aria-current', a.dataset.go === screen) || a.removeAttribute('aria-current');
         if (a.tagName === 'A' && a.dataset.go === screen) a.setAttribute('aria-current', 'page');
@@ -34,7 +34,7 @@
     document.querySelector('[data-close-snack]').addEventListener('click', () => { document.querySelector('[data-snack]').hidden = true; });
     document.querySelectorAll('[data-open-dialog]').forEach((b) => b.addEventListener('click', () => document.getElementById(b.dataset.openDialog).showModal()));
     document.querySelectorAll('dialog [data-close]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
-    document.querySelectorAll('.d-chip').forEach((c) => c.addEventListener('click', () => c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'))));
+    document.querySelectorAll('.d-chip[aria-pressed]').forEach((c) => c.addEventListener('click', () => c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'))));
     document.querySelectorAll('.d-fab').forEach((f) => f.addEventListener('click', () => f.setAttribute('aria-pressed', String(f.getAttribute('aria-pressed') !== 'true'))));
 
     // Update check states: Idle -> Checking -> Available -> Downloading -> Ready

@@ -56,7 +56,7 @@ Edit sources only (`tokens/dominium.tokens.json`, `css/*.css`, `site/*.html`, `b
 ## Quick start
 
 - **Web:** copy `css/dominium.css` and `fonts/web/`, then `<link rel="stylesheet" href="css/dominium.css">`. Use `.d-*` classes and `--d-*` variables. Dark mode follows the system; force with `data-theme="dark"` / `"light"` on any element.
-- **Android / Compose:** copy `tokens/android/*.kt` into `ui/theme`, fix the package and `R` import, copy the two TTFs to `res/font/` (`inter_variable.ttf`, `dominiumfraktur_bold.ttf`), wrap the app in `AppTheme { }` (dynamic colour off). XML views: copy `tokens/android-xml/` into `values/` and `values-night/`.
+- **Android / Compose:** copy `tokens/android/*.kt` into `ui/theme` (`SettingsCards.kt`, the settings page, goes into `ui`), fix the package and `R` import, copy the two TTFs to `res/font/` (`inter_variable.ttf`, `dominiumfraktur_bold.ttf`), wrap the app in `AppTheme { }` (dynamic colour off). XML views: copy `tokens/android-xml/` into `values/` and `values-night/`.
 - **iOS:** add `tokens/ios/DominiumTokens.swift` and both fonts (`UIAppFonts`), use `Dominium.Colors.*`, `Dominium.Space.f21`…
 - **App icon:** `npm run icon -- <letter>` or the generator on `site/marque.html`.
 
@@ -65,7 +65,7 @@ Edit sources only (`tokens/dominium.tokens.json`, `css/*.css`, `site/*.html`, `b
 1. No hue: greys only. Red only for danger and recording, always with text or an icon.
 2. Every size is a Fibonacci number (3 5 8 13 21 34 55 89 144 233 377) or a power of φ; durations too (89 / 144 / 233 / 377 ms).
 3. Never hard-code a colour or size: use a semantic token. Check light and dark.
-4. DominiumFraktur for the brand title and the app-icon letter only; Inter for all text.
+4. DominiumFraktur for the brand title, the settings page title and the app-icon letter only; Inter for all text.
 5. Touch targets 55, text contrast ≥ 4.5:1, control borders ≥ 3:1, works at 200 % text.
 
 ## En français
