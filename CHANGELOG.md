@@ -2,6 +2,11 @@
 
 All notable changes. Versions follow [Semantic Versioning](https://semver.org): major = a token or class removed or renamed without alias, minor = additions, patch = fixes.
 
+## Unreleased
+
+### Changed
+- The design system has its own letter, **S** (site icons, `brand/dominium/`, sharing image). D belongs to the Dominium app: one letter per app.
+
 ## 2.2.0 (2026-12-28)
 
 ### Added

@@ -27,15 +27,15 @@ wr('site/assets/icon-core.js', `/* GENERATED from brand/icon-core.mjs */\n(() =>
 const glyphs = JSON.parse(rd('brand/glyphs.json'));
 wr('site/assets/glyphs.js', `/* GENERATED: DominiumFraktur outlines (SIL OFL 1.1) */\nwindow.DominiumGlyphs = ${JSON.stringify(glyphs)};\n`);
 
-// ── 3. The design system's own icon: D, white on black ──────────────────────
-const D = glyphs.glyphs.D;
+// ── 3. The design system's own icon: S (one letter per app, D is Dominium) ──────────────────────
+const S = glyphs.glyphs.S;
 const png = (svg, s) => new Resvg(svg, { fitTo: { mode: 'width', value: s } }).render().asPng();
-writeFileSync(join(root, 'site/assets/favicon.svg'), I.faviconSVG(D));
-writeFileSync(join(root, 'site/assets/apple-touch-icon.png'), png(I.iconSVG({ glyph: D, shape: 'square' }), 180));
-writeFileSync(join(root, 'site/assets/icon-192.png'), png(I.iconSVG({ glyph: D }), 192));
-writeFileSync(join(root, 'site/assets/icon-512.png'), png(I.iconSVG({ glyph: D }), 512));
-writeFileSync(join(root, 'site/assets/maskable-512.png'), png(I.maskableSVG(D), 512));
-writeFileSync(join(root, 'site/assets/og.png'), png(I.iconSVG({ glyph: D, shape: 'square' }), 1200));
+writeFileSync(join(root, 'site/assets/favicon.svg'), I.faviconSVG(S));
+writeFileSync(join(root, 'site/assets/apple-touch-icon.png'), png(I.iconSVG({ glyph: S, shape: 'square' }), 180));
+writeFileSync(join(root, 'site/assets/icon-192.png'), png(I.iconSVG({ glyph: S }), 192));
+writeFileSync(join(root, 'site/assets/icon-512.png'), png(I.iconSVG({ glyph: S }), 512));
+writeFileSync(join(root, 'site/assets/maskable-512.png'), png(I.maskableSVG(S), 512));
+writeFileSync(join(root, 'site/assets/og.png'), png(I.iconSVG({ glyph: S, shape: 'square' }), 1200));
 wr('site/manifest.webmanifest', JSON.stringify({
   name: 'Dominium Design System', short_name: 'Dominium', lang: 'fr', start_url: './', display: 'standalone',
   background_color: '#0A0A0A', theme_color: '#0A0A0A',
@@ -47,9 +47,9 @@ wr('site/manifest.webmanifest', JSON.stringify({
 }, null, 2) + '\n');
 for (const dir of ['brand/dominium']) {
   mkdirSync(join(root, dir), { recursive: true });
-  writeFileSync(join(root, dir, 'icon-dark.svg'), I.iconSVG({ glyph: D, variant: 'dark', title: 'Dominium' }));
-  writeFileSync(join(root, dir, 'icon-light.svg'), I.iconSVG({ glyph: D, variant: 'light', title: 'Dominium' }));
-  writeFileSync(join(root, dir, 'favicon.svg'), I.faviconSVG(D));
+  writeFileSync(join(root, dir, 'icon-dark.svg'), I.iconSVG({ glyph: S, variant: 'dark', title: 'Dominium design system' }));
+  writeFileSync(join(root, dir, 'icon-light.svg'), I.iconSVG({ glyph: S, variant: 'light', title: 'Dominium design system' }));
+  writeFileSync(join(root, dir, 'favicon.svg'), I.faviconSVG(S));
 }
 
 // ── 4. Pages ─────────────────────────────────────────────────────────────────

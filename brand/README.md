@@ -16,7 +16,7 @@ Every Dominium app is identified by **one DominiumFraktur letter**, white on bla
 
 - `glyphs.json`: outlines of A–Z, a–z, 0–9 and `&` extracted from `fonts/DominiumFraktur-Bold.ttf` (`npm run build`). Icons are real vector paths, so no font is needed on the device.
 - `icon-core.mjs`: the engine (pure functions) shared by the CLI and the docs site.
-- `dominium/`: the design system's own "D" icon.
+- `dominium/`: the design system's own "S" icon (D belongs to the Dominium app).
 
 ## Generate an icon set
 
