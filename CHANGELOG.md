@@ -2,6 +2,14 @@
 
 All notable changes. Versions follow [Semantic Versioning](https://semver.org): major = a token or class removed or renamed without alias, minor = additions, patch = fixes.
 
+## 2.4.0 (2026-12-30)
+
+### Changed
+- **Settings access**: a gear at the top right of the home screen in every app, same place and same size.
+- **DominiumFraktur** is always used for the app name (home, sign-in, lock screen), and also for the user's first name in a greeting.
+- **Lock screen**: the app name and the "Unlock" button, without a padlock or logo.
+- The `settings` interface icon is a gear, no longer sliders.
+
 ## 2.3.0 (2026-12-29)
 
 ### Added

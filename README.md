@@ -65,7 +65,7 @@ Edit sources only (`tokens/dominium.tokens.json`, `css/*.css`, `site/*.html`, `b
 1. No hue: greys only. Red only for danger and recording, always with text or an icon.
 2. Every size is a Fibonacci number (3 5 8 13 21 34 55 89 144 233 377) or a power of φ; durations too (89 / 144 / 233 / 377 ms).
 3. Never hard-code a colour or size: use a semantic token. Check light and dark.
-4. DominiumFraktur for the brand title, the settings page title and the app-icon letter only; Inter for all text.
+4. DominiumFraktur for the app name, the settings page title, the first name in a greeting and the app-icon letter only; Inter for all text.
 5. Touch targets 55, text contrast ≥ 4.5:1, control borders ≥ 3:1, works at 200 % text.
 
 ## En français

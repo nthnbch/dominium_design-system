@@ -114,7 +114,7 @@ private val AppTypography = Typography(
     labelSmall = TextStyle(fontFamily = InterFamily, fontSize = 11.sp, lineHeight = 16.sp),
 )
 
-/** Brand title: the app name on the home or top bar, and the title of the settings page. The only places DominiumFraktur is used. */
+/** Brand title: the app name on the home or top bar, and the title of the settings page. DominiumFraktur is used there and for the first name in a greeting, nowhere else. */
 val BrandTitle = TextStyle(fontFamily = BrandFamily, fontSize = 34.sp, lineHeight = 36.sp)
 
 /** Dominium radii: 5 / 13 (buttons, fields) / 21 (cards) / 34 (large blocks). */

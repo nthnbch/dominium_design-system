@@ -15,6 +15,7 @@ body { overflow: hidden; }
 .app-back { display: none; }
 .app-new { display: none; }
 .app-side { display: none; }
+[data-screen='settings'] .app-gear { display: none; }
 
 /* Android */
 [data-platform='android'] .d-topbar { padding-left: var(--d-f13); }

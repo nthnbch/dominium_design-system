@@ -25,9 +25,11 @@ Rules: user-facing wording (no commit hashes), bold lead-in per bullet, always s
 
 Every app has the same settings page, so knowing one is knowing them all. Reference: Picturium, Kalendium, Recordium and Dominium. Parts: `tokens/android/SettingsCards.kt` (Compose), `.d-settings` (web).
 
+**Access**: a gear at the **top right of the home screen**, always the last button of the bar, the same in every app: 24 dp icon, 55 dp target, `onSurfaceVariant`. Never a bottom tab nor a menu entry.
+
 **Layout**
 
-- **Title** in DominiumFraktur, 34 sp, with a back arrow when the page is not a tab.
+- **Title** in DominiumFraktur, 34 sp, with a back arrow.
 - One scrolling column, 21 side margins, 34 at the bottom. No sub-pages for a simple choice.
 - Settings are grouped in **titled cards**: title 14 sp Medium, muted, sentence case (no capitals), 34 above and 8 below, indented by 21. Card: `surface`, 1 px `border`, radius 21, 8 vertical padding.
 - No divider between rows and no icon in front of them: the words are enough.
@@ -47,6 +49,11 @@ Every app has the same settings page, so knowing one is knowing them all. Refere
 **Updates card**: the installed version, the status and the button ("Check for updates", then "Download and install"), the automatic check, "What's new", and **"Source code"** with the repository address. No "Download the latest version" link: the app updates itself.
 
 **Accessibility**: group titles are headings; each row is one single item for a screen reader; a disabled switch says why in its muted line; checked at 200% text.
+
+## Home bar and lock screen
+
+- **Home bar**: the app name in DominiumFraktur, 34 sp, on the left, the settings gear on the right. A calendar may show the month instead of its name; the name is then on the sign-in and lock screens.
+- **Lock screen**: the app name in DominiumFraktur, 34 sp, and the "Unlock" button. No padlock and no logo.
 
 ## In-app update (opt-in, GitHub releases)
 

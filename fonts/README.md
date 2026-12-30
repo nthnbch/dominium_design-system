@@ -2,7 +2,7 @@
 
 | File | Use | License |
 |---|---|---|
-| `DominiumFraktur-Bold.ttf` | **Brand title and settings page title only** (`--d-font-display`) | SIL OFL 1.1 |
+| `DominiumFraktur-Bold.ttf` | **App name, settings page title and first name in a greeting only** (`--d-font-display`) | SIL OFL 1.1 |
 | `library/DominiumFraktur-*.ttf` | Alternatives for posters and special editions: Impact, Slide, Realist, BisVertical | SIL OFL 1.1 |
 | `inter_variable.ttf` | All other text, weights 400-800 (`--d-font-sans`) | SIL OFL 1.1 |
 
