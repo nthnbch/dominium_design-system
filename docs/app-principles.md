@@ -68,7 +68,7 @@ Every app has the same settings page, so knowing one is knowing them all. Refere
 
 Apps are distributed as signed APKs on GitHub, so they update themselves from the **latest release**. The reference implementation is the Kalendium app (`data/Updater.kt` and its settings screen). The pattern:
 
-1. **Source of truth:** `GET https://api.github.com/repos/<owner>/<repo>/releases/latest` (header `Accept: application/vnd.github+json`). Read `tag_name` (strip the leading `v`) and the first asset whose name ends in `.apk` (`browser_download_url`). Any failure returns "unknown", never an error dialog.
+1. **Source of truth:** `HEAD https://github.com/<owner>/<repo>/releases/latest` without following redirects: `Location` ends in `/releases/tag/v<version>`. The APK is `/releases/download/v<version>/<App>-<version>.apk`, so every release must name its file that way. Do not use `api.github.com` without a token: it allows 60 requests an hour for a whole home network, then answers 403. A private repository needs the API and a token (Picturium). Any failure returns "unknown", never an error dialog.
 2. **Version compare:** split on `.` and `-`, compare numerically part by part against `BuildConfig.VERSION_NAME`.
 3. **Manual check:** in the Updates card of the settings, "Check for updates" moves through states `Idle -> Checking -> UpToDate | Available(version) | Failed`. When `Available`, the same button becomes "Download and install" and shows "Version X available".
 4. **Download:** stream the APK into `cacheDir/updates/` (old files wiped first) with OkHttp (120 s call timeout).
