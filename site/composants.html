@@ -77,7 +77,7 @@
     <span class="d-brand" aria-hidden="true">Dominium</span>
     <span class="site-logo__ds" aria-hidden="true">Design System</span>
   </a>
-  <span class="d-tag site-version">v2.4.0</span>
+  <span class="d-tag site-version">v2.5.0</span>
   <div class="site-theme d-segmented" role="radiogroup" aria-label="Thème">
     <label><input type="radio" name="site-theme" value="system" checked><span><svg class="d-icon" aria-hidden="true"><use href="#i-monitor"/></svg><span class="d-sr-only">Système</span></span></label>
     <label><input type="radio" name="site-theme" value="light"><span><svg class="d-icon" aria-hidden="true"><use href="#i-sun"/></svg><span class="d-sr-only">Clair</span></span></label>
@@ -369,12 +369,16 @@
   <ul class="d-list" aria-labelledby="set-safe">
     <li><div class="d-list__item"><label class="d-switch"><input type="checkbox" role="switch"><span class="d-switch__track" aria-hidden="true"></span><span class="d-list__text"><span class="d-list__primary">Verrouiller l’app</span><span class="d-list__secondary">Empreinte, visage ou code à chaque ouverture</span></span></label></div></li>
     <li><a class="d-list__item" href="#reglages"><span class="d-list__text"><span class="d-list__primary">Ce qui sort de l’app</span><span class="d-list__secondary">La liste complète des connexions</span></span><span class="d-list__trailing"><svg class="d-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li>
+  </ul>
+  <h3 class="d-settings__title" id="set-acc">Compte</h3>
+  <ul class="d-list" aria-labelledby="set-acc">
+    <li><div class="d-list__item"><span class="d-list__text"><span class="d-list__primary">Camille</span><span class="d-list__secondary">camille@example.org</span></span></div></li>
     <li><button class="d-list__item d-danger" type="button"><span class="d-list__text"><span class="d-list__primary">Se déconnecter</span></span></button></li>
   </ul>
   <h3 class="d-settings__title" id="set-upd">Mises à jour</h3>
   <ul class="d-list" aria-labelledby="set-upd">
-    <li><button class="d-list__item" type="button"><span class="d-list__text"><span class="d-list__primary">Rechercher une mise à jour</span><span class="d-list__secondary">Version 3.4 installée</span></span></button></li>
-    <li><div class="d-list__item"><label class="d-switch"><input type="checkbox" role="switch"><span class="d-switch__track" aria-hidden="true"></span><span class="d-list__text"><span class="d-list__primary">Vérifier chaque jour</span><span class="d-list__secondary">Une seule requête vers GitHub, rien d’autre</span></span></label></div></li>
+    <li class="d-settings__choice"><span class="d-list__text"><span class="d-list__primary">Version 3.4</span><span class="d-list__secondary">À jour</span></span><div><button class="d-btn d-btn--secondary" type="button">Rechercher une mise à jour</button></div></li>
+    <li><div class="d-list__item"><label class="d-switch"><input type="checkbox" role="switch"><span class="d-switch__track" aria-hidden="true"></span><span class="d-list__text"><span class="d-list__primary">Recherche automatique</span><span class="d-list__secondary">Une notification quand une nouvelle version sort</span></span></label></div></li>
     <li><a class="d-list__item" href="#reglages"><span class="d-list__text"><span class="d-list__primary">Code source</span><span class="d-list__secondary">github.com/nthnbch/kalendium</span></span><span class="d-list__trailing"><svg class="d-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></a></li>
   </ul>
 </div></div><div class="code"><pre><code>&lt;div class=&quot;d-settings&quot;&gt;
@@ -386,16 +390,21 @@
   &lt;ul class=&quot;d-list&quot; aria-labelledby=&quot;set-safe&quot;&gt;
     &lt;li&gt;&lt;div class=&quot;d-list__item&quot;&gt;&lt;label class=&quot;d-switch&quot;&gt;&lt;input type=&quot;checkbox&quot; role=&quot;switch&quot;&gt;&lt;span class=&quot;d-switch__track&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;d-list__text&quot;&gt;&lt;span class=&quot;d-list__primary&quot;&gt;Verrouiller l’app&lt;/span&gt;&lt;span class=&quot;d-list__secondary&quot;&gt;Empreinte, visage ou code à chaque ouverture&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;/div&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a class=&quot;d-list__item&quot; href=&quot;#reglages&quot;&gt;&lt;span class=&quot;d-list__text&quot;&gt;&lt;span class=&quot;d-list__primary&quot;&gt;Ce qui sort de l’app&lt;/span&gt;&lt;span class=&quot;d-list__secondary&quot;&gt;La liste complète des connexions&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;d-list__trailing&quot;&gt;&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-chevron-right&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;h3 class=&quot;d-settings__title&quot; id=&quot;set-acc&quot;&gt;Compte&lt;/h3&gt;
+  &lt;ul class=&quot;d-list&quot; aria-labelledby=&quot;set-acc&quot;&gt;
+    &lt;li&gt;&lt;div class=&quot;d-list__item&quot;&gt;&lt;span class=&quot;d-list__text&quot;&gt;&lt;span class=&quot;d-list__primary&quot;&gt;Camille&lt;/span&gt;&lt;span class=&quot;d-list__secondary&quot;&gt;camille@example.org&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/li&gt;
     &lt;li&gt;&lt;button class=&quot;d-list__item d-danger&quot; type=&quot;button&quot;&gt;&lt;span class=&quot;d-list__text&quot;&gt;&lt;span class=&quot;d-list__primary&quot;&gt;Se déconnecter&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
   &lt;/ul&gt;
   &lt;h3 class=&quot;d-settings__title&quot; id=&quot;set-upd&quot;&gt;Mises à jour&lt;/h3&gt;
   &lt;ul class=&quot;d-list&quot; aria-labelledby=&quot;set-upd&quot;&gt;
-    &lt;li&gt;&lt;button class=&quot;d-list__item&quot; type=&quot;button&quot;&gt;&lt;span class=&quot;d-list__text&quot;&gt;&lt;span class=&quot;d-list__primary&quot;&gt;Rechercher une mise à jour&lt;/span&gt;&lt;span class=&quot;d-list__secondary&quot;&gt;Version 3.4 installée&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;div class=&quot;d-list__item&quot;&gt;&lt;label class=&quot;d-switch&quot;&gt;&lt;input type=&quot;checkbox&quot; role=&quot;switch&quot;&gt;&lt;span class=&quot;d-switch__track&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;d-list__text&quot;&gt;&lt;span class=&quot;d-list__primary&quot;&gt;Vérifier chaque jour&lt;/span&gt;&lt;span class=&quot;d-list__secondary&quot;&gt;Une seule requête vers GitHub, rien d’autre&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;/div&gt;&lt;/li&gt;
+    &lt;li class=&quot;d-settings__choice&quot;&gt;&lt;span class=&quot;d-list__text&quot;&gt;&lt;span class=&quot;d-list__primary&quot;&gt;Version 3.4&lt;/span&gt;&lt;span class=&quot;d-list__secondary&quot;&gt;À jour&lt;/span&gt;&lt;/span&gt;&lt;div&gt;&lt;button class=&quot;d-btn d-btn--secondary&quot; type=&quot;button&quot;&gt;Rechercher une mise à jour&lt;/button&gt;&lt;/div&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;div class=&quot;d-list__item&quot;&gt;&lt;label class=&quot;d-switch&quot;&gt;&lt;input type=&quot;checkbox&quot; role=&quot;switch&quot;&gt;&lt;span class=&quot;d-switch__track&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;d-list__text&quot;&gt;&lt;span class=&quot;d-list__primary&quot;&gt;Recherche automatique&lt;/span&gt;&lt;span class=&quot;d-list__secondary&quot;&gt;Une notification quand une nouvelle version sort&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;&lt;/div&gt;&lt;/li&gt;
     &lt;li&gt;&lt;a class=&quot;d-list__item&quot; href=&quot;#reglages&quot;&gt;&lt;span class=&quot;d-list__text&quot;&gt;&lt;span class=&quot;d-list__primary&quot;&gt;Code source&lt;/span&gt;&lt;span class=&quot;d-list__secondary&quot;&gt;github.com/nthnbch/kalendium&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;d-list__trailing&quot;&gt;&lt;svg class=&quot;d-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-chevron-right&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/div&gt;</code></pre></div></div>
   <div class="callout"><svg class="d-icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Accessibilité.</strong> Chaque titre de carte est un vrai titre et nomme sa liste. Toute la ligne est l’interrupteur : un seul élément pour le lecteur d’écran. Le rouge est réservé à ce qui termine ou efface (« Se déconnecter »). Un réglage indisponible dit pourquoi.</p></div>
+  <div class="callout"><svg class="d-icon" aria-hidden="true"><use href="#i-edit"/></svg><p><strong>Textes.</strong> Une phrase courte sous le nom, et seulement si le nom ne suffit pas. Pas d’astuces, pas d’explications : les détails vont dans la fenêtre « Ce qui sort de l’app ».</p></div>
 </section>
 <section class="section" aria-labelledby="enregistrer">
   <h2 id="enregistrer">Bouton d’enregistrement <span class="d-tag d-tag--strong">Stable</span></h2>
@@ -418,7 +427,7 @@
   <a class="d-card site-pager__next" href="apercu.html"><span class="d-card__meta">Suivant</span><span class="site-pager__t">Aperçu multi-plateforme</span></a>
 </nav>
 <footer class="site-footer">
-  <p><span class="d-brand">Dominium</span> Design System v2.4.0. Code MIT, polices SIL OFL 1.1.</p>
+  <p><span class="d-brand">Dominium</span> Design System v2.5.0. Code MIT, polices SIL OFL 1.1.</p>
   <p class="d-muted">Aucun cookie, aucun traceur, aucune requête tierce. Cette page fonctionne hors-ligne.</p>
 </footer>
 <!-- /@footer -->

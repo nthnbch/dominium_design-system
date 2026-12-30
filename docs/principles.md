@@ -24,11 +24,11 @@ Everything derives from phi. Consecutive Fibonacci numbers have a ratio that ten
 | Layout columns | **1 : phi** (`--d-columns-golden: 1fr 1.618fr`), side menu 233 px, text measure 610 px |
 | Breakpoints | **610** (medium) and **987** (expanded, side menu appears), content max 1597 |
 | Motion | **89 / 144 / 233 / 377 ms** |
-| Size pairs | Pair a size with the next Fibonacci for its container: icon **34** in a touch target **55**; main button **89** with its glyph **55**; 21 text inside a 34 row |
+| Size pairs | Pair a size with the next Fibonacci for its container: icon **34** in a main or large control (55 and more); main button **89** with its glyph **55**; 21 text inside a 34 row |
 
 Typical roles: hero 2.618rem (phi squared), section title 1.618rem (phi), card title 1.272rem, body 0.887rem, caption 0.786rem. On Android: 13 / 16 / 21 / 34 sp for text.
 
-Touch targets must still be at least 48 dp: 55 satisfies it, 34 alone does not (put a 55 target around a 34 icon).
+Touch targets must still be at least 48 dp: 55 satisfies it. **Icons of bars, lists and row actions are 24**, the platform's own size, in a 55 target: the one size outside the scale, so that every app shows the same icon next to the system's.
 
 ## 3. Typography
 

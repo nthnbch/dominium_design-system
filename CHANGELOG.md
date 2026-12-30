@@ -2,6 +2,17 @@
 
 All notable changes. Versions follow [Semantic Versioning](https://semver.org): major = a token or class removed or renamed without alias, minor = additions, patch = fixes.
 
+## 2.5.0 (2026-12-30)
+
+### Added
+- `SettingsCards.kt`: `SettingsChoice` (name above the chips), `SettingsButton`, `SettingsProgress`, `SettingsTitle`. `SettingsChips` is gone.
+
+### Changed
+- **Settings page**: same order, same words and same buttons in every app; an Account card; one short sentence per setting at most.
+- `SettingsCards.kt` sets its own sizes, shapes and borders, whatever the app's theme.
+- **Icons** of bars, lists and row actions are 24 in a 55 target; 34 is for large controls only.
+- **Update notification**: default importance, opens the settings on the install button.
+
 ## 2.4.0 (2026-12-30)
 
 ### Changed

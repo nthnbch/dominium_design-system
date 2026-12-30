@@ -1,6 +1,6 @@
 {
   "$description": "Dominium design tokens, single source of truth (W3C Design Tokens Community Group format). Edit this file, then run `npm run tokens`. Every other token file is generated.",
-  "$extensions": { "ch.dominium": { "version": "2.4.0" } },
+  "$extensions": { "ch.dominium": { "version": "2.5.0" } },
 
   "primitive": {
     "color": {
@@ -103,7 +103,7 @@
   "size": {
     "$type": "dimension",
     "icon":        { "$value": "{primitive.fib.21}", "$description": "Inline icon." },
-    "icon-lg":     { "$value": "{primitive.fib.34}", "$description": "Toolbar / navigation icon." },
+    "icon-lg":     { "$value": "{primitive.fib.34}", "$description": "Icon of a main or large control (55 and more). Bars, lists and row actions use the platform size, 24." },
     "control-sm":  { "$value": "{primitive.fib.34}", "$description": "Compact control, desktop only (pointer: fine)." },
     "control":     { "$value": "{primitive.fib.55}", "$description": "Default control height and touch target (≥ 48)." },
     "control-xl":  { "$value": "{primitive.fib.89}", "$description": "Main action (record button)." },
